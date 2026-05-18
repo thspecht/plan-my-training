@@ -185,9 +185,9 @@ Enable cross-device sync via iCloud Drive.
 
 ## Current Status
 
-**Active Phase:** Phase 5 COMPLETE — ready to begin Phase 6 (React Frontend Setup).
+**Active Phase:** All backend phases (1–5) COMPLETE. Effectiveness enum refactoring COMPLETE. Ready to begin Phase 6 (React Frontend Setup).
 
-**What's done:** Full backend complete. REST API for exercises, routines, and volume calculations. Unit tests passing. Volume endpoint returns effective sets per muscle group sorted by highest volume.
+**What's done:** Full backend complete. REST API for exercises, routines, and volume calculations. Unit tests passing. All entities use UUIDs. Muscle group effectiveness uses a type-safe `Effectiveness` enum (ZERO/LOW/MEDIUM/HIGH/FULL) instead of raw integers.
 
 **Next step:** Phase 6 — Bootstrap the React frontend with Vite, TypeScript, Tailwind, and shadcn/ui.
 

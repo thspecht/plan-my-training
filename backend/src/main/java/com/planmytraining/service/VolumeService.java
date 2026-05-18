@@ -33,7 +33,7 @@ public class VolumeService {
             double totalSets = re.getSets();
 
             re.getExercise().getMuscleGroups().forEach(emg -> {
-                double effectiveVolume = totalSets * (emg.getEffectivenessPercent() / 100.0);
+                double effectiveVolume = totalSets * (emg.getEffectiveness().getPercent() / 100.0);
                 volumeMap.merge(emg.getMuscleGroup(), effectiveVolume, Double::sum);
             });
         }

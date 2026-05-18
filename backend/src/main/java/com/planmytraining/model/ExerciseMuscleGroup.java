@@ -25,15 +25,16 @@ public class ExerciseMuscleGroup {
     @Enumerated(EnumType.STRING)
     private MuscleGroup muscleGroup;
 
-    private int effectivenessPercent;
+    @Enumerated(EnumType.STRING)
+    private Effectiveness effectiveness;
 
     protected ExerciseMuscleGroup() {
     }
 
-    public ExerciseMuscleGroup(Exercise exercise, MuscleGroup muscleGroup, int effectivenessPercent) {
+    public ExerciseMuscleGroup(Exercise exercise, MuscleGroup muscleGroup, Effectiveness effectiveness) {
         this.exercise = exercise;
         this.muscleGroup = muscleGroup;
-        this.effectivenessPercent = effectivenessPercent;
+        this.effectiveness = effectiveness;
     }
 
     public UUID getId() {
@@ -48,11 +49,11 @@ public class ExerciseMuscleGroup {
         return muscleGroup;
     }
 
-    public int getEffectivenessPercent() {
-        return effectivenessPercent;
+    public Effectiveness getEffectiveness() {
+        return effectiveness;
     }
 
-    public void setEffectivenessPercent(int effectivenessPercent) {
-        this.effectivenessPercent = effectivenessPercent;
+    public void setEffectiveness(Effectiveness effectiveness) {
+        this.effectiveness = effectiveness;
     }
 }

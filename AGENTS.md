@@ -117,4 +117,5 @@ Record important technical decisions here as they are made during development.
 | Date | Decision | Rationale |
 |------|----------|-----------|
 | 2026-05-18 | Project plan created | Starting from scratch with clear phase breakdown |
+| 2026-05-18 | UUIDs for all entity IDs | Prevents ID collisions when SQLite syncs via iCloud across devices |
 | | | |

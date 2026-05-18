@@ -1,5 +1,6 @@
 package com.planmytraining;
 
+import com.planmytraining.model.Effectiveness;
 import com.planmytraining.model.Exercise;
 import com.planmytraining.model.MuscleGroup;
 import com.planmytraining.repository.ExerciseRepository;
@@ -22,75 +23,75 @@ public class DataInitializer implements CommandLineRunner {
         }
 
         createExercise("Bench Press",
-                MuscleGroup.CHEST, 100,
-                MuscleGroup.FRONT_DELT, 60,
-                MuscleGroup.TRICEPS, 40);
+                MuscleGroup.CHEST, Effectiveness.FULL,
+                MuscleGroup.FRONT_DELT, Effectiveness.HIGH,
+                MuscleGroup.TRICEPS, Effectiveness.MEDIUM);
 
         createExercise("Incline Bench Press",
-                MuscleGroup.CHEST, 80,
-                MuscleGroup.FRONT_DELT, 70,
-                MuscleGroup.TRICEPS, 40);
+                MuscleGroup.CHEST, Effectiveness.HIGH,
+                MuscleGroup.FRONT_DELT, Effectiveness.HIGH,
+                MuscleGroup.TRICEPS, Effectiveness.MEDIUM);
 
         createExercise("Overhead Press",
-                MuscleGroup.FRONT_DELT, 100,
-                MuscleGroup.SIDE_DELT, 50,
-                MuscleGroup.TRICEPS, 60);
+                MuscleGroup.FRONT_DELT, Effectiveness.FULL,
+                MuscleGroup.SIDE_DELT, Effectiveness.MEDIUM,
+                MuscleGroup.TRICEPS, Effectiveness.HIGH);
 
         createExercise("Squat",
-                MuscleGroup.QUADS, 100,
-                MuscleGroup.GLUTES, 80,
-                MuscleGroup.HAMSTRINGS, 40,
-                MuscleGroup.ABS, 30);
+                MuscleGroup.QUADS, Effectiveness.FULL,
+                MuscleGroup.GLUTES, Effectiveness.HIGH,
+                MuscleGroup.HAMSTRINGS, Effectiveness.MEDIUM,
+                MuscleGroup.ABS, Effectiveness.LOW);
 
         createExercise("Deadlift",
-                MuscleGroup.HAMSTRINGS, 80,
-                MuscleGroup.GLUTES, 100,
-                MuscleGroup.BACK, 70,
-                MuscleGroup.TRAPS, 50,
-                MuscleGroup.FOREARMS, 40);
+                MuscleGroup.HAMSTRINGS, Effectiveness.HIGH,
+                MuscleGroup.GLUTES, Effectiveness.FULL,
+                MuscleGroup.BACK, Effectiveness.HIGH,
+                MuscleGroup.TRAPS, Effectiveness.MEDIUM,
+                MuscleGroup.FOREARMS, Effectiveness.LOW);
 
         createExercise("Barbell Row",
-                MuscleGroup.LATS, 80,
-                MuscleGroup.BACK, 100,
-                MuscleGroup.BICEPS, 60,
-                MuscleGroup.REAR_DELT, 50);
+                MuscleGroup.LATS, Effectiveness.HIGH,
+                MuscleGroup.BACK, Effectiveness.FULL,
+                MuscleGroup.BICEPS, Effectiveness.HIGH,
+                MuscleGroup.REAR_DELT, Effectiveness.MEDIUM);
 
         createExercise("Pull-Up",
-                MuscleGroup.LATS, 100,
-                MuscleGroup.BICEPS, 70,
-                MuscleGroup.BACK, 60,
-                MuscleGroup.FOREARMS, 40);
+                MuscleGroup.LATS, Effectiveness.FULL,
+                MuscleGroup.BICEPS, Effectiveness.HIGH,
+                MuscleGroup.BACK, Effectiveness.HIGH,
+                MuscleGroup.FOREARMS, Effectiveness.LOW);
 
         createExercise("Lateral Raise",
-                MuscleGroup.SIDE_DELT, 100);
+                MuscleGroup.SIDE_DELT, Effectiveness.FULL);
 
         createExercise("Bicep Curl",
-                MuscleGroup.BICEPS, 100,
-                MuscleGroup.FOREARMS, 30);
+                MuscleGroup.BICEPS, Effectiveness.FULL,
+                MuscleGroup.FOREARMS, Effectiveness.LOW);
 
         createExercise("Tricep Pushdown",
-                MuscleGroup.TRICEPS, 100);
+                MuscleGroup.TRICEPS, Effectiveness.FULL);
 
         createExercise("Leg Curl",
-                MuscleGroup.HAMSTRINGS, 100);
+                MuscleGroup.HAMSTRINGS, Effectiveness.FULL);
 
         createExercise("Leg Extension",
-                MuscleGroup.QUADS, 100);
+                MuscleGroup.QUADS, Effectiveness.FULL);
 
         createExercise("Calf Raise",
-                MuscleGroup.CALVES, 100);
+                MuscleGroup.CALVES, Effectiveness.FULL);
 
         createExercise("Face Pull",
-                MuscleGroup.REAR_DELT, 100,
-                MuscleGroup.TRAPS, 40,
-                MuscleGroup.SIDE_DELT, 30);
+                MuscleGroup.REAR_DELT, Effectiveness.FULL,
+                MuscleGroup.TRAPS, Effectiveness.MEDIUM,
+                MuscleGroup.SIDE_DELT, Effectiveness.LOW);
     }
 
     private void createExercise(String name, Object... muscleGroupData) {
         Exercise exercise = new Exercise(name);
         for (int i = 0; i < muscleGroupData.length; i += 2) {
             MuscleGroup group = (MuscleGroup) muscleGroupData[i];
-            int effectiveness = (int) muscleGroupData[i + 1];
+            Effectiveness effectiveness = (Effectiveness) muscleGroupData[i + 1];
             exercise.addMuscleGroup(group, effectiveness);
         }
         exerciseRepository.save(exercise);

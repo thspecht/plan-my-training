@@ -46,8 +46,8 @@ public class Exercise {
         return muscleGroups;
     }
 
-    public void addMuscleGroup(MuscleGroup muscleGroup, int effectivenessPercent) {
-        ExerciseMuscleGroup emg = new ExerciseMuscleGroup(this, muscleGroup, effectivenessPercent);
+    public void addMuscleGroup(MuscleGroup muscleGroup, Effectiveness effectiveness) {
+        ExerciseMuscleGroup emg = new ExerciseMuscleGroup(this, muscleGroup, effectiveness);
         muscleGroups.add(emg);
     }
 }

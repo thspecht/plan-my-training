@@ -37,7 +37,7 @@ public class ExerciseService {
     public ExerciseDto create(CreateExerciseDto dto) {
         Exercise exercise = new Exercise(dto.name());
         for (MuscleGroupRatingDto rating : dto.muscleGroups()) {
-            exercise.addMuscleGroup(rating.muscleGroup(), rating.effectivenessPercent());
+            exercise.addMuscleGroup(rating.muscleGroup(), rating.effectiveness());
         }
         Exercise saved = exerciseRepository.save(exercise);
         return toDto(saved);
@@ -50,7 +50,7 @@ public class ExerciseService {
 
     private ExerciseDto toDto(Exercise exercise) {
         List<MuscleGroupRatingDto> ratings = exercise.getMuscleGroups().stream()
-                .map(emg -> new MuscleGroupRatingDto(emg.getMuscleGroup(), emg.getEffectivenessPercent()))
+                .map(emg -> new MuscleGroupRatingDto(emg.getMuscleGroup(), emg.getEffectiveness()))
                 .toList();
         return new ExerciseDto(exercise.getId(), exercise.getName(), ratings);
     }
