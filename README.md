@@ -65,16 +65,16 @@ Get a running backend with Gradle, Java 21, and SQLite.
 ---
 
 ### Phase 2: Data Model & JPA Entities
-**Status: NOT STARTED**
+**Status: COMPLETE**
 
 Define the core domain: exercises, muscle groups, routines, sets.
 
 - [x] Define `MuscleGroup` enum
-- [ ] Create `Exercise` entity with name and muscle group effectiveness ratings
-- [ ] Create `Routine` entity
-- [ ] Create `RoutineExercise` entity (exercise in a routine with sets/reps)
-- [ ] Create Spring Data repositories for each entity
-- [ ] Verify schema generation with SQLite
+- [x] Create `Exercise` entity with name and muscle group effectiveness ratings
+- [x] Create `Routine` entity
+- [x] Create `RoutineExercise` entity (exercise in a routine with sets/reps)
+- [x] Create Spring Data repositories for each entity
+- [x] Verify schema generation with SQLite
 
 **Learning goals:** JPA annotations (`@Entity`, `@Id`, `@OneToMany`, `@ManyToOne`, `@Enumerated`), entity relationships, Spring Data repositories, database schema generation
 
@@ -185,10 +185,10 @@ Enable cross-device sync via iCloud Drive.
 
 ## Current Status
 
-**Active Phase:** Phase 1 COMPLETE — ready to begin Phase 2 (Data Model & JPA Entities).
+**Active Phase:** Phase 2 COMPLETE — ready to begin Phase 3 (Seed Data).
 
-**What's done:** Full Spring Boot backend running with Gradle, Java 21 toolchain, SQLite database, JPA/Hibernate, and Actuator health check (`/actuator/health` returns `{"status":"UP"}`).
+**What's done:** All JPA entities defined (Exercise, ExerciseMuscleGroup, Routine, RoutineExercise). Spring Data repositories created. Hibernate auto-generates the SQLite schema on startup. Health check confirms everything works.
 
-**Next step:** Phase 2 — Define JPA entities for exercises, muscle groups, routines, and sets.
+**Next step:** Phase 3 — Seed default exercises (Bench Press, Squat, Deadlift, etc.) with muscle group ratings on first launch.
 
 **Last Updated:** 2026-05-18
