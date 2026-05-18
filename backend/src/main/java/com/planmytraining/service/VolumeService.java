@@ -1,0 +1,61 @@
+package com.planmytraining.service;
+
+import com.planmytraining.dto.MuscleGroupVolumeDto;
+import com.planmytraining.model.MuscleGroup;
+import com.planmytraining.model.Routine;
+import com.planmytraining.model.RoutineExercise;
+import com.planmytraining.repository.RoutineRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+
+@Service
+@Transactional(readOnly = true)
+public class VolumeService {
+
+    private final RoutineRepository routineRepository;
+
+    public VolumeService(RoutineRepository routineRepository) {
+        this.routineRepository = routineRepository;
+    }
+
+    public List<MuscleGroupVolumeDto> calculateForRoutine(Long routineId) {
+        Routine routine = routineRepository.findById(routineId)
+                .orElseThrow(() -> new IllegalArgumentException("Routine not found: " + routineId));
+
+        Map<MuscleGroup, Double> volumeMap = new EnumMap<>(MuscleGroup.class);
+
+        for (RoutineExercise re : routine.getExercises()) {
+            double totalSets = re.getSets();
+
+            re.getExercise().getMuscleGroups().forEach(emg -> {
+                double effectiveVolume = totalSets * (emg.getEffectivenessPercent() / 100.0);
+                volumeMap.merge(emg.getMuscleGroup(), effectiveVolume, Double::sum);
+            });
+        }
+
+        return volumeMap.entrySet().stream()
+                .map(entry -> new MuscleGroupVolumeDto(entry.getKey(), entry.getValue()))
+                .sorted((a, b) -> Double.compare(b.volume(), a.volume()))
+                .toList();
+    }
+
+    public List<MuscleGroupVolumeDto> calculateForWeek(List<Long> routineIds) {
+        Map<MuscleGroup, Double> weeklyVolumeMap = new EnumMap<>(MuscleGroup.class);
+
+        for (Long routineId : routineIds) {
+            List<MuscleGroupVolumeDto> routineVolume = calculateForRoutine(routineId);
+            for (MuscleGroupVolumeDto vol : routineVolume) {
+                weeklyVolumeMap.merge(vol.muscleGroup(), vol.volume(), Double::sum);
+            }
+        }
+
+        return weeklyVolumeMap.entrySet().stream()
+                .map(entry -> new MuscleGroupVolumeDto(entry.getKey(), entry.getValue()))
+                .sorted((a, b) -> Double.compare(b.volume(), a.volume()))
+                .toList();
+    }
+}

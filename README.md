@@ -111,14 +111,14 @@ Expose CRUD endpoints for the frontend to consume.
 ---
 
 ### Phase 5: Volume Calculation Logic
-**Status: NOT STARTED**
+**Status: COMPLETE**
 
 Compute training volume per muscle group.
 
-- [ ] Define volume calculation formula (sets × reps × effectiveness rating)
-- [ ] Create `VolumeService` with methods for per-routine and per-week calculations
-- [ ] Create `VolumeController` to expose calculations via API
-- [ ] Write unit tests for volume calculations
+- [x] Define volume calculation formula (sets × effectiveness rating / 100 = effective sets)
+- [x] Create `VolumeService` with methods for per-routine and per-week calculations
+- [x] Create `VolumeController` to expose calculations via API
+- [x] Write unit tests for volume calculations
 
 **Learning goals:** Business logic in service classes, unit testing with JUnit 5, test-driven development, separation of concerns
 
@@ -185,10 +185,10 @@ Enable cross-device sync via iCloud Drive.
 
 ## Current Status
 
-**Active Phase:** Phase 4 COMPLETE — ready to begin Phase 5 (Volume Calculation Logic).
+**Active Phase:** Phase 5 COMPLETE — ready to begin Phase 6 (React Frontend Setup).
 
-**What's done:** Full REST API with DTOs, service layer, validation, and controllers for exercises and routines. Tested with curl: list exercises, create routines, add exercises to routines.
+**What's done:** Full backend complete. REST API for exercises, routines, and volume calculations. Unit tests passing. Volume endpoint returns effective sets per muscle group sorted by highest volume.
 
-**Next step:** Phase 5 — Implement volume calculation logic (sets × reps × effectiveness per muscle group).
+**Next step:** Phase 6 — Bootstrap the React frontend with Vite, TypeScript, Tailwind, and shadcn/ui.
 
 **Last Updated:** 2026-05-18
