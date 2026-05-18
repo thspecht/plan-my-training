@@ -1,4 +1,6 @@
 package com.planmytraining.dto;
 
-public record RoutineExerciseDto(Long id, Long exerciseId, String exerciseName, int sets, int reps) {
+import java.util.UUID;
+
+public record RoutineExerciseDto(UUID id, UUID exerciseId, String exerciseName, int sets, int reps) {
 }

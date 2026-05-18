@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/routines")
@@ -33,7 +34,7 @@ public class RoutineController {
     }
 
     @GetMapping("/{id}")
-    public RoutineDto findById(@PathVariable Long id) {
+    public RoutineDto findById(@PathVariable UUID id) {
         return routineService.findById(id);
     }
 
@@ -45,19 +46,19 @@ public class RoutineController {
 
     @PostMapping("/{id}/exercises")
     @ResponseStatus(HttpStatus.CREATED)
-    public RoutineDto addExercise(@PathVariable Long id, @Valid @RequestBody AddExerciseToRoutineDto dto) {
+    public RoutineDto addExercise(@PathVariable UUID id, @Valid @RequestBody AddExerciseToRoutineDto dto) {
         return routineService.addExercise(id, dto);
     }
 
     @DeleteMapping("/{id}/exercises/{exerciseId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void removeExercise(@PathVariable Long id, @PathVariable Long exerciseId) {
+    public void removeExercise(@PathVariable UUID id, @PathVariable UUID exerciseId) {
         routineService.removeExercise(id, exerciseId);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) {
+    public void delete(@PathVariable UUID id) {
         routineService.delete(id);
     }
 }

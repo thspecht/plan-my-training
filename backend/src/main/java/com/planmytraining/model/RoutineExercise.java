@@ -7,12 +7,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.JoinColumn;
 
+import java.util.UUID;
+
 @Entity
 public class RoutineExercise {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     @ManyToOne
     @JoinColumn(name = "routine_id", nullable = false)
@@ -36,7 +38,7 @@ public class RoutineExercise {
         this.reps = reps;
     }
 
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 

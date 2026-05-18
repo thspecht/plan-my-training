@@ -13,6 +13,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -29,6 +30,8 @@ class VolumeServiceTest {
 
     @Test
     void calculateForRoutine_singleExercise() {
+        UUID routineId = UUID.randomUUID();
+
         Exercise benchPress = new Exercise("Bench Press");
         benchPress.addMuscleGroup(MuscleGroup.CHEST, 100);
         benchPress.addMuscleGroup(MuscleGroup.FRONT_DELT, 60);
@@ -37,9 +40,9 @@ class VolumeServiceTest {
         Routine routine = new Routine("Push Day");
         routine.addExercise(benchPress, 4, 8);
 
-        when(routineRepository.findById(1L)).thenReturn(Optional.of(routine));
+        when(routineRepository.findById(routineId)).thenReturn(Optional.of(routine));
 
-        List<MuscleGroupVolumeDto> result = volumeService.calculateForRoutine(1L);
+        List<MuscleGroupVolumeDto> result = volumeService.calculateForRoutine(routineId);
 
         // 4 sets * 100% = 4.0 effective sets for chest
         assertEquals(4.0, findVolume(result, MuscleGroup.CHEST), 0.001);
@@ -51,6 +54,8 @@ class VolumeServiceTest {
 
     @Test
     void calculateForRoutine_multipleExercisesAccumulate() {
+        UUID routineId = UUID.randomUUID();
+
         Exercise benchPress = new Exercise("Bench Press");
         benchPress.addMuscleGroup(MuscleGroup.CHEST, 100);
         benchPress.addMuscleGroup(MuscleGroup.TRICEPS, 40);
@@ -63,9 +68,9 @@ class VolumeServiceTest {
         routine.addExercise(benchPress, 4, 8);
         routine.addExercise(ohp, 3, 10);
 
-        when(routineRepository.findById(1L)).thenReturn(Optional.of(routine));
+        when(routineRepository.findById(routineId)).thenReturn(Optional.of(routine));
 
-        List<MuscleGroupVolumeDto> result = volumeService.calculateForRoutine(1L);
+        List<MuscleGroupVolumeDto> result = volumeService.calculateForRoutine(routineId);
 
         // Chest: 4 sets * 100% = 4.0
         assertEquals(4.0, findVolume(result, MuscleGroup.CHEST), 0.001);
@@ -77,16 +82,21 @@ class VolumeServiceTest {
 
     @Test
     void calculateForRoutine_emptyRoutine() {
-        Routine routine = new Routine("Empty");
-        when(routineRepository.findById(1L)).thenReturn(Optional.of(routine));
+        UUID routineId = UUID.randomUUID();
 
-        List<MuscleGroupVolumeDto> result = volumeService.calculateForRoutine(1L);
+        Routine routine = new Routine("Empty");
+        when(routineRepository.findById(routineId)).thenReturn(Optional.of(routine));
+
+        List<MuscleGroupVolumeDto> result = volumeService.calculateForRoutine(routineId);
 
         assertTrue(result.isEmpty());
     }
 
     @Test
     void calculateForWeek_combinesMultipleRoutines() {
+        UUID pushDayId = UUID.randomUUID();
+        UUID legDayId = UUID.randomUUID();
+
         Exercise benchPress = new Exercise("Bench Press");
         benchPress.addMuscleGroup(MuscleGroup.CHEST, 100);
 
@@ -99,10 +109,10 @@ class VolumeServiceTest {
         Routine legDay = new Routine("Leg Day");
         legDay.addExercise(squat, 5, 5);
 
-        when(routineRepository.findById(1L)).thenReturn(Optional.of(pushDay));
-        when(routineRepository.findById(2L)).thenReturn(Optional.of(legDay));
+        when(routineRepository.findById(pushDayId)).thenReturn(Optional.of(pushDay));
+        when(routineRepository.findById(legDayId)).thenReturn(Optional.of(legDay));
 
-        List<MuscleGroupVolumeDto> result = volumeService.calculateForWeek(List.of(1L, 2L));
+        List<MuscleGroupVolumeDto> result = volumeService.calculateForWeek(List.of(pushDayId, legDayId));
 
         assertEquals(4.0, findVolume(result, MuscleGroup.CHEST), 0.001);
         assertEquals(5.0, findVolume(result, MuscleGroup.QUADS), 0.001);

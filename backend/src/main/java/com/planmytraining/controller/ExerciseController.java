@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/exercises")
@@ -32,7 +33,7 @@ public class ExerciseController {
     }
 
     @GetMapping("/{id}")
-    public ExerciseDto findById(@PathVariable Long id) {
+    public ExerciseDto findById(@PathVariable UUID id) {
         return exerciseService.findById(id);
     }
 
@@ -44,7 +45,7 @@ public class ExerciseController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) {
+    public void delete(@PathVariable UUID id) {
         exerciseService.delete(id);
     }
 }

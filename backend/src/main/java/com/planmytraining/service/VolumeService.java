@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Service
 @Transactional(readOnly = true)
@@ -22,7 +23,7 @@ public class VolumeService {
         this.routineRepository = routineRepository;
     }
 
-    public List<MuscleGroupVolumeDto> calculateForRoutine(Long routineId) {
+    public List<MuscleGroupVolumeDto> calculateForRoutine(UUID routineId) {
         Routine routine = routineRepository.findById(routineId)
                 .orElseThrow(() -> new IllegalArgumentException("Routine not found: " + routineId));
 
@@ -43,10 +44,10 @@ public class VolumeService {
                 .toList();
     }
 
-    public List<MuscleGroupVolumeDto> calculateForWeek(List<Long> routineIds) {
+    public List<MuscleGroupVolumeDto> calculateForWeek(List<UUID> routineIds) {
         Map<MuscleGroup, Double> weeklyVolumeMap = new EnumMap<>(MuscleGroup.class);
 
-        for (Long routineId : routineIds) {
+        for (UUID routineId : routineIds) {
             List<MuscleGroupVolumeDto> routineVolume = calculateForRoutine(routineId);
             for (MuscleGroupVolumeDto vol : routineVolume) {
                 weeklyVolumeMap.merge(vol.muscleGroup(), vol.volume(), Double::sum);

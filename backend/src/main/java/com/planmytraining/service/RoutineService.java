@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @Transactional(readOnly = true)
@@ -37,7 +38,7 @@ public class RoutineService {
                 .toList();
     }
 
-    public RoutineDto findById(Long id) {
+    public RoutineDto findById(UUID id) {
         Routine routine = routineRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Routine not found: " + id));
         return toDto(routine);
@@ -51,7 +52,7 @@ public class RoutineService {
     }
 
     @Transactional
-    public RoutineDto addExercise(Long routineId, AddExerciseToRoutineDto dto) {
+    public RoutineDto addExercise(UUID routineId, AddExerciseToRoutineDto dto) {
         Routine routine = routineRepository.findById(routineId)
                 .orElseThrow(() -> new IllegalArgumentException("Routine not found: " + routineId));
         Exercise exercise = exerciseRepository.findById(dto.exerciseId())
@@ -63,7 +64,7 @@ public class RoutineService {
     }
 
     @Transactional
-    public void removeExercise(Long routineId, Long routineExerciseId) {
+    public void removeExercise(UUID routineId, UUID routineExerciseId) {
         Routine routine = routineRepository.findById(routineId)
                 .orElseThrow(() -> new IllegalArgumentException("Routine not found: " + routineId));
         routine.getExercises().removeIf(re -> re.getId().equals(routineExerciseId));
@@ -71,7 +72,7 @@ public class RoutineService {
     }
 
     @Transactional
-    public void delete(Long id) {
+    public void delete(UUID id) {
         routineRepository.deleteById(id);
     }
 

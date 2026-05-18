@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @Transactional(readOnly = true)
@@ -26,7 +27,7 @@ public class ExerciseService {
                 .toList();
     }
 
-    public ExerciseDto findById(Long id) {
+    public ExerciseDto findById(UUID id) {
         Exercise exercise = exerciseRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Exercise not found: " + id));
         return toDto(exercise);
@@ -43,7 +44,7 @@ public class ExerciseService {
     }
 
     @Transactional
-    public void delete(Long id) {
+    public void delete(UUID id) {
         exerciseRepository.deleteById(id);
     }
 

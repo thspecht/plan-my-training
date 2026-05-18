@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/volume")
@@ -21,12 +22,12 @@ public class VolumeController {
     }
 
     @GetMapping("/routine/{id}")
-    public List<MuscleGroupVolumeDto> calculateForRoutine(@PathVariable Long id) {
+    public List<MuscleGroupVolumeDto> calculateForRoutine(@PathVariable UUID id) {
         return volumeService.calculateForRoutine(id);
     }
 
     @GetMapping("/week")
-    public List<MuscleGroupVolumeDto> calculateForWeek(@RequestParam List<Long> routineIds) {
+    public List<MuscleGroupVolumeDto> calculateForWeek(@RequestParam List<UUID> routineIds) {
         return volumeService.calculateForWeek(routineIds);
     }
 }
