@@ -1,0 +1,25 @@
+# Java / Gradle
+backend/build/
+backend/bin/
+backend/.gradle/
+backend/planmytraining.db
+
+# Gradle wrapper JAR (use wrapper scripts only)
+!backend/gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+.DS_Store
+
+# Node (frontend/electron - for later)
+node_modules/
+dist/
+.env
+.env.local
