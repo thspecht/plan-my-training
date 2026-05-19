@@ -29,7 +29,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Plus, Trash2, BarChart3, X, Pencil, Check } from "lucide-react";
+import { Plus, Trash2, BarChart3, X, Pencil, Check, RotateCcw } from "lucide-react";
 
 const MUSCLE_GROUP_COLORS: Record<string, string> = {
   CHEST: "bg-rose-500",
@@ -48,6 +48,26 @@ const MUSCLE_GROUP_COLORS: Record<string, string> = {
   TRAPS: "bg-indigo-400",
   ABS: "bg-pink-400",
 };
+
+const MUSCLE_GROUP_TILE_COLORS: Record<string, { active: string; dot: string }> = {
+  CHEST: { active: "bg-rose-500/15 text-rose-700 ring-rose-500/30", dot: "bg-rose-500" },
+  BACK: { active: "bg-sky-500/15 text-sky-700 ring-sky-500/30", dot: "bg-sky-500" },
+  LATS: { active: "bg-sky-400/15 text-sky-600 ring-sky-400/30", dot: "bg-sky-400" },
+  QUADS: { active: "bg-emerald-500/15 text-emerald-700 ring-emerald-500/30", dot: "bg-emerald-500" },
+  HAMSTRINGS: { active: "bg-emerald-400/15 text-emerald-600 ring-emerald-400/30", dot: "bg-emerald-400" },
+  GLUTES: { active: "bg-teal-500/15 text-teal-700 ring-teal-500/30", dot: "bg-teal-500" },
+  CALVES: { active: "bg-teal-400/15 text-teal-600 ring-teal-400/30", dot: "bg-teal-400" },
+  FRONT_DELT: { active: "bg-violet-500/15 text-violet-700 ring-violet-500/30", dot: "bg-violet-500" },
+  SIDE_DELT: { active: "bg-violet-400/15 text-violet-600 ring-violet-400/30", dot: "bg-violet-400" },
+  REAR_DELT: { active: "bg-violet-300/15 text-violet-500 ring-violet-300/30", dot: "bg-violet-300" },
+  BICEPS: { active: "bg-amber-500/15 text-amber-700 ring-amber-500/30", dot: "bg-amber-500" },
+  TRICEPS: { active: "bg-amber-400/15 text-amber-600 ring-amber-400/30", dot: "bg-amber-400" },
+  FOREARMS: { active: "bg-orange-400/15 text-orange-600 ring-orange-400/30", dot: "bg-orange-400" },
+  TRAPS: { active: "bg-indigo-400/15 text-indigo-600 ring-indigo-400/30", dot: "bg-indigo-400" },
+  ABS: { active: "bg-pink-400/15 text-pink-600 ring-pink-400/30", dot: "bg-pink-400" },
+};
+
+const ALL_MUSCLE_GROUPS = Object.keys(MUSCLE_GROUP_COLORS);
 
 function formatMuscleGroup(name: string): string {
   return name
@@ -180,6 +200,7 @@ export function RoutinesPage() {
   const [volumeVersion, setVolumeVersion] = useState(0);
   const [editingRoutineId, setEditingRoutineId] = useState<string | null>(null);
   const [editingRoutineName, setEditingRoutineName] = useState("");
+  const [filterMuscleGroups, setFilterMuscleGroups] = useState<Set<string>>(new Set(ALL_MUSCLE_GROUPS));
 
   async function handleRenameRoutine(routineId: string) {
     const trimmed = editingRoutineName.trim();
@@ -335,7 +356,10 @@ export function RoutinesPage() {
                 </Button>
                 <Dialog
                   open={addingTo === routine.id}
-                  onOpenChange={(open) => setAddingTo(open ? routine.id ?? null : null)}
+                  onOpenChange={(open) => {
+                    setAddingTo(open ? routine.id ?? null : null);
+                    if (open) setFilterMuscleGroups(new Set(ALL_MUSCLE_GROUPS));
+                  }}
                 >
                   <DialogTrigger render={<Button variant="outline" size="sm" className="gap-1.5" />}>
                     <Plus className="h-3.5 w-3.5" />
@@ -347,6 +371,55 @@ export function RoutinesPage() {
                     </DialogHeader>
                     <div className="space-y-4 pt-4">
                       <div className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <Label>Filter by Muscle Group</Label>
+                          {filterMuscleGroups.size < ALL_MUSCLE_GROUPS.length && (
+                            <button
+                              onClick={() => setFilterMuscleGroups(new Set(ALL_MUSCLE_GROUPS))}
+                              className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                            >
+                              <RotateCcw className="h-3 w-3" />
+                              Reset
+                            </button>
+                          )}
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {ALL_MUSCLE_GROUPS.map((mg) => {
+                            const isAllSelected = filterMuscleGroups.size === ALL_MUSCLE_GROUPS.length;
+                            const isActive = filterMuscleGroups.has(mg);
+                            const tileColor = MUSCLE_GROUP_TILE_COLORS[mg];
+                            return (
+                              <button
+                                key={mg}
+                                onClick={() => {
+                                  if (isAllSelected) {
+                                    setFilterMuscleGroups(new Set([mg]));
+                                  } else if (isActive && filterMuscleGroups.size === 1) {
+                                    setFilterMuscleGroups(new Set(ALL_MUSCLE_GROUPS));
+                                  } else if (isActive) {
+                                    const next = new Set(filterMuscleGroups);
+                                    next.delete(mg);
+                                    setFilterMuscleGroups(next);
+                                  } else {
+                                    setFilterMuscleGroups(new Set([...filterMuscleGroups, mg]));
+                                  }
+                                  setSelectedExercise("");
+                                }}
+                                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium ring-1 ring-inset transition-all ${
+                                  isActive && !isAllSelected
+                                    ? tileColor.active
+                                    : "bg-muted/50 text-muted-foreground ring-transparent hover:bg-muted"
+                                }`}
+                              >
+                                <span className={`h-1.5 w-1.5 rounded-full ${tileColor.dot}`} />
+                                {formatMuscleGroup(mg)}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
                         <Label>Exercise</Label>
                         <Select value={selectedExercise} onValueChange={(v) => v && setSelectedExercise(v)}>
                           <SelectTrigger>
@@ -357,7 +430,14 @@ export function RoutinesPage() {
                             </SelectValue>
                           </SelectTrigger>
                           <SelectContent>
-                            {exercises.map((ex) => {
+                            {exercises
+                              .filter((ex) => {
+                                if (filterMuscleGroups.size === ALL_MUSCLE_GROUPS.length) return true;
+                                return ex.muscleGroups?.some((mg) =>
+                                  filterMuscleGroups.has(mg.muscleGroup ?? "")
+                                );
+                              })
+                              .map((ex) => {
                               const alreadyAdded = routine.exercises?.some((re) => re.exerciseId === ex.id) ?? false;
                               return (
                                 <SelectItem key={ex.id} value={ex.id ?? ""} disabled={alreadyAdded}>
