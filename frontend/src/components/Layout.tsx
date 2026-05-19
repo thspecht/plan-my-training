@@ -59,7 +59,7 @@ export function Layout() {
 
         {/* Scrollable content */}
         <main className="flex-1 overflow-y-auto px-10 pb-10">
-          <div className="mx-auto max-w-4xl">
+          <div className="mx-auto max-w-5xl">
             <Outlet />
           </div>
         </main>
