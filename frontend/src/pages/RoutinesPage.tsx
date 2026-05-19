@@ -299,11 +299,14 @@ export function RoutinesPage() {
                             <SelectValue placeholder="Select exercise" />
                           </SelectTrigger>
                           <SelectContent>
-                            {exercises.map((ex) => (
-                              <SelectItem key={ex.id} value={ex.id ?? ""}>
-                                {ex.name}
-                              </SelectItem>
-                            ))}
+                            {exercises.map((ex) => {
+                              const alreadyAdded = routine.exercises?.some((re) => re.exerciseId === ex.id) ?? false;
+                              return (
+                                <SelectItem key={ex.id} value={ex.id ?? ""} disabled={alreadyAdded}>
+                                  {ex.name}
+                                </SelectItem>
+                              );
+                            })}
                           </SelectContent>
                         </Select>
                       </div>

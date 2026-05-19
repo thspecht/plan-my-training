@@ -6,7 +6,6 @@ import com.planmytraining.dto.RoutineDto;
 import com.planmytraining.dto.RoutineExerciseDto;
 import com.planmytraining.model.Exercise;
 import com.planmytraining.model.Routine;
-import com.planmytraining.model.RoutineExercise;
 import com.planmytraining.repository.ExerciseRepository;
 import com.planmytraining.repository.RoutineRepository;
 import com.planmytraining.repository.RoutineExerciseRepository;
@@ -57,6 +56,12 @@ public class RoutineService {
                 .orElseThrow(() -> new IllegalArgumentException("Routine not found: " + routineId));
         Exercise exercise = exerciseRepository.findById(dto.exerciseId())
                 .orElseThrow(() -> new IllegalArgumentException("Exercise not found: " + dto.exerciseId()));
+
+        boolean alreadyExists = routine.getExercises().stream()
+                .anyMatch(re -> re.getExercise().getId().equals(dto.exerciseId()));
+        if (alreadyExists) {
+            throw new DuplicateExerciseException(exercise.getName(), routine.getName());
+        }
 
         routine.addExercise(exercise, dto.sets(), dto.reps());
         routineRepository.save(routine);
