@@ -1,5 +1,6 @@
 const { app, BrowserWindow } = require("electron");
 const path = require("path");
+const fs = require("fs");
 const { spawn } = require("child_process");
 
 let mainWindow = null;
@@ -8,6 +9,56 @@ let backendProcess = null;
 const BACKEND_PORT = 9090;
 const BACKEND_URL = `http://localhost:${BACKEND_PORT}`;
 const isDev = !app.isPackaged;
+
+/**
+ * Determines the best location for the SQLite database file.
+ *
+ * Priority:
+ * 1. iCloud Drive (~/Library/Mobile Documents/com~apple~CloudDocs/PlanMyTraining/)
+ *    → enables automatic cross-device sync on macOS
+ * 2. Local app data (~/Library/Application Support/plan-my-training/)
+ *    → fallback when iCloud Drive is unavailable
+ *
+ * If an existing local DB is found but no iCloud DB exists yet,
+ * the local file is copied to iCloud to migrate the user's data.
+ */
+function getDatabasePath() {
+  const dbFileName = "planmytraining.db";
+  const localDir = app.getPath("userData");
+  const localDbPath = path.join(localDir, dbFileName);
+
+  const homeDir = app.getPath("home");
+  const iCloudDriveDir = path.join(
+    homeDir,
+    "Library",
+    "Mobile Documents",
+    "com~apple~CloudDocs"
+  );
+
+  if (fs.existsSync(iCloudDriveDir)) {
+    const iCloudAppDir = path.join(iCloudDriveDir, "PlanMyTraining");
+    const iCloudDbPath = path.join(iCloudAppDir, dbFileName);
+
+    if (!fs.existsSync(iCloudAppDir)) {
+      fs.mkdirSync(iCloudAppDir, { recursive: true });
+    }
+
+    if (fs.existsSync(localDbPath) && !fs.existsSync(iCloudDbPath)) {
+      console.log("[DB] Migrating local database to iCloud Drive...");
+      fs.copyFileSync(localDbPath, iCloudDbPath);
+    }
+
+    console.log("[DB] Using iCloud Drive:", iCloudDbPath);
+    return iCloudDbPath;
+  }
+
+  if (!fs.existsSync(localDir)) {
+    fs.mkdirSync(localDir, { recursive: true });
+  }
+
+  console.log("[DB] iCloud Drive not available. Using local:", localDbPath);
+  return localDbPath;
+}
 
 async function createWindow() {
   mainWindow = new BrowserWindow({
@@ -49,7 +100,7 @@ function startBackend() {
     );
     const javaPath = path.join(process.resourcesPath, "runtime", "bin", "java");
     const frontendPath = path.join(process.resourcesPath, "frontend") + "/";
-    const dbPath = path.join(app.getPath("userData"), "planmytraining.db");
+    const dbPath = getDatabasePath();
 
     backendProcess = spawn(
       javaPath,

@@ -172,30 +172,48 @@ Package everything into a desktop application.
 ---
 
 ### Phase 9: iCloud Integration
-**Status: NOT STARTED**
+**Status: COMPLETE**
 
 Enable cross-device sync via iCloud Drive.
 
-- [ ] Detect iCloud Drive path on macOS
-- [ ] Configure SQLite database path to iCloud location
-- [ ] Handle cases where iCloud is not available (fallback to local)
-- [ ] Document sync limitations and conflict handling
+- [x] Detect iCloud Drive path on macOS
+- [x] Configure SQLite database path to iCloud location
+- [x] Handle cases where iCloud is not available (fallback to local)
+- [x] Document sync limitations and conflict handling
 
 **Learning goals:** Platform-specific file paths, graceful degradation, configuration profiles
+
+**Sync Limitations & Conflict Handling:**
+
+SQLite + iCloud Drive uses file-level sync (not row-level). This means:
+
+| Scenario | Behavior |
+|----------|----------|
+| One device at a time | Works perfectly — iCloud syncs the DB file after each session |
+| Two devices simultaneously | Risk of conflict — iCloud may create a duplicate file (`planmytraining 2.db`) |
+| Large DB changes | Sync may take a few seconds; app should not be opened on another device immediately after closing |
+
+**Mitigation strategy (current):**
+- Single-user desktop app — simultaneous writes are unlikely in practice
+- If iCloud detects a conflict, it preserves both versions as separate files (no data loss)
+- The app always opens the canonical `planmytraining.db` — the user can manually resolve conflicts if needed
+
+**Future improvements (not implemented):**
+- Detect iCloud conflict files on startup and warn the user
+- Switch to CloudKit or a CRDT-based approach for true multi-device real-time sync
 
 ---
 
 ## Current Status
 
-**Active Phase:** Phase 8 COMPLETE. Ready to begin Phase 9 (iCloud Integration).
+**Active Phase:** Phase 9 COMPLETE. All planned phases are done.
 
-**What's done:** Full backend with 22 tests passing. React frontend with all four feature screens, client-side routing, Orval-generated API client. Electron shell with bundled minimal JRE (53MB via jlink), automatic backend spawning, and macOS DMG packaging. The app is fully self-contained — no Java installation required. DMG: 199MB, .app: 378MB.
+**What's done:** Full backend with 22 tests passing. React frontend with all feature screens, client-side routing, Orval-generated API client. Electron shell with bundled minimal JRE (53MB via jlink), automatic backend spawning, and macOS DMG packaging. iCloud Drive integration for cross-device sync with automatic fallback to local storage.
 
 **Key packaging fixes applied:**
 - Frontend served by Spring Boot (not `file://` URLs) — SPA routing works correctly
-- SQLite DB path is absolute (`~/Library/Application Support/plan-my-training/planmytraining.db`) — works regardless of CWD
+- SQLite DB path uses iCloud Drive (`~/Library/Mobile Documents/com~apple~CloudDocs/PlanMyTraining/planmytraining.db`) when available, falls back to `~/Library/Application Support/plan-my-training/`
+- Existing local DB is automatically migrated to iCloud on first run
 - `SpaForwardController` forwards non-API, non-static routes to `index.html` for client-side routing
-
-**Next step:** Phase 9 — iCloud Integration (configure SQLite database path to iCloud Drive location).
 
 **Last Updated:** 2026-05-19
