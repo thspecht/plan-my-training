@@ -142,16 +142,17 @@ Bootstrap the frontend project.
 ---
 
 ### Phase 7: Frontend Features
-**Status: NOT STARTED**
+**Status: COMPLETE**
 
 Build the user-facing screens.
 
-- [ ] Exercise list view (browse, search, filter)
-- [ ] Exercise detail/edit view with muscle group ratings
-- [ ] Routine builder (create routine, add exercises, set reps/sets)
-- [ ] Volume dashboard (per routine, per week, per muscle group)
+- [x] Exercise list view (browse, search, filter)
+- [x] Exercise detail/edit view with muscle group ratings
+- [x] Routine builder (create routine, add exercises, set reps/sets)
+- [x] Volume dashboard (per routine, per week, per muscle group)
+- [x] App routing with React Router (Layout shell with navigation)
 
-**Learning goals:** React state management, data fetching patterns, TypeScript interfaces, reusable components
+**Learning goals:** React state management, data fetching patterns, TypeScript interfaces, reusable components, client-side routing
 
 ---
 
@@ -186,10 +187,10 @@ Enable cross-device sync via iCloud Drive.
 
 ## Current Status
 
-**Active Phase:** Phase 6 COMPLETE. Ready to begin Phase 7 (Frontend Features).
+**Active Phase:** Phase 7 COMPLETE. Ready to begin Phase 8 (Electron Shell).
 
-**What's done:** Full backend complete with integration tests. React frontend scaffolded with Vite, TypeScript, Tailwind CSS v4, and shadcn/ui. API client module with typed fetch functions for all backend endpoints. Vite dev proxy configured to forward `/api` requests to the backend.
+**What's done:** Full backend with 22 tests passing. React frontend with all four feature screens (exercises, exercise detail, routines, volume), client-side routing via React Router, Orval-generated API client, and production build passing. All pages wired up with navigation layout.
 
-**Next step:** Phase 7 — Build the user-facing screens (exercise list, routine builder, volume dashboard).
+**Next step:** Phase 8 — Package everything into a desktop application with Electron.
 
 **Last Updated:** 2026-05-19
