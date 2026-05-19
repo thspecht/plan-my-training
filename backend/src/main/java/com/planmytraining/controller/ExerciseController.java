@@ -3,6 +3,7 @@ package com.planmytraining.controller;
 import com.planmytraining.dto.CreateExerciseDto;
 import com.planmytraining.dto.ExerciseDto;
 import com.planmytraining.service.ExerciseService;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -28,23 +29,27 @@ public class ExerciseController {
     }
 
     @GetMapping
+    @Operation(operationId = "getExercises")
     public List<ExerciseDto> findAll() {
         return exerciseService.findAll();
     }
 
     @GetMapping("/{id}")
+    @Operation(operationId = "getExerciseById")
     public ExerciseDto findById(@PathVariable UUID id) {
         return exerciseService.findById(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @Operation(operationId = "createExercise")
     public ExerciseDto create(@Valid @RequestBody CreateExerciseDto dto) {
         return exerciseService.create(dto);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(operationId = "deleteExercise")
     public void delete(@PathVariable UUID id) {
         exerciseService.delete(id);
     }

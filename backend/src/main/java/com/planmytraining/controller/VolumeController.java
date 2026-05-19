@@ -2,6 +2,7 @@ package com.planmytraining.controller;
 
 import com.planmytraining.dto.MuscleGroupVolumeDto;
 import com.planmytraining.service.VolumeService;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,11 +23,13 @@ public class VolumeController {
     }
 
     @GetMapping("/routine/{id}")
+    @Operation(operationId = "getRoutineVolume")
     public List<MuscleGroupVolumeDto> calculateForRoutine(@PathVariable UUID id) {
         return volumeService.calculateForRoutine(id);
     }
 
     @GetMapping("/week")
+    @Operation(operationId = "getWeeklyVolume")
     public List<MuscleGroupVolumeDto> calculateForWeek(@RequestParam List<UUID> routineIds) {
         return volumeService.calculateForWeek(routineIds);
     }

@@ -126,16 +126,16 @@ Compute training volume per muscle group.
 ---
 
 ### Phase 6: React Frontend Setup
-**Status: NOT STARTED**
+**Status: COMPLETE**
 
 Bootstrap the frontend project.
 
-- [ ] Create React app with Vite + TypeScript
-- [ ] Install and configure Tailwind CSS
-- [ ] Install and configure shadcn/ui
-- [ ] Set up project structure (components, pages, api layer)
-- [ ] Create API client module pointing to `localhost:8080`
-- [ ] Verify frontend runs and can reach backend
+- [x] Create React app with Vite + TypeScript
+- [x] Install and configure Tailwind CSS
+- [x] Install and configure shadcn/ui
+- [x] Set up project structure (components, pages, api layer)
+- [x] Create API client module pointing to `localhost:8080`
+- [x] Verify frontend runs and can reach backend
 
 **Learning goals:** Modern frontend tooling (Vite), TypeScript basics, component architecture, API abstraction layer
 
@@ -186,10 +186,10 @@ Enable cross-device sync via iCloud Drive.
 
 ## Current Status
 
-**Active Phase:** All backend phases (1–5) COMPLETE. Effectiveness enum refactoring COMPLETE. Black-box API tests COMPLETE. Ready to begin Phase 6 (React Frontend Setup).
+**Active Phase:** Phase 6 COMPLETE. Ready to begin Phase 7 (Frontend Features).
 
-**What's done:** Full backend complete. REST API for exercises, routines, and volume calculations. All entities use UUIDs. Muscle group effectiveness uses a type-safe `Effectiveness` enum. Integration tests verify all endpoints as a black box (22 tests total).
+**What's done:** Full backend complete with integration tests. React frontend scaffolded with Vite, TypeScript, Tailwind CSS v4, and shadcn/ui. API client module with typed fetch functions for all backend endpoints. Vite dev proxy configured to forward `/api` requests to the backend.
 
-**Next step:** Phase 6 — Bootstrap the React frontend with Vite, TypeScript, Tailwind, and shadcn/ui.
+**Next step:** Phase 7 — Build the user-facing screens (exercise list, routine builder, volume dashboard).
 
 **Last Updated:** 2026-05-19

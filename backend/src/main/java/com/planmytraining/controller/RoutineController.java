@@ -4,6 +4,7 @@ import com.planmytraining.dto.AddExerciseToRoutineDto;
 import com.planmytraining.dto.CreateRoutineDto;
 import com.planmytraining.dto.RoutineDto;
 import com.planmytraining.service.RoutineService;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -29,35 +30,41 @@ public class RoutineController {
     }
 
     @GetMapping
+    @Operation(operationId = "getRoutines")
     public List<RoutineDto> findAll() {
         return routineService.findAll();
     }
 
     @GetMapping("/{id}")
+    @Operation(operationId = "getRoutineById")
     public RoutineDto findById(@PathVariable UUID id) {
         return routineService.findById(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @Operation(operationId = "createRoutine")
     public RoutineDto create(@Valid @RequestBody CreateRoutineDto dto) {
         return routineService.create(dto);
     }
 
     @PostMapping("/{id}/exercises")
     @ResponseStatus(HttpStatus.CREATED)
+    @Operation(operationId = "addExerciseToRoutine")
     public RoutineDto addExercise(@PathVariable UUID id, @Valid @RequestBody AddExerciseToRoutineDto dto) {
         return routineService.addExercise(id, dto);
     }
 
     @DeleteMapping("/{id}/exercises/{exerciseId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(operationId = "removeExerciseFromRoutine")
     public void removeExercise(@PathVariable UUID id, @PathVariable UUID exerciseId) {
         routineService.removeExercise(id, exerciseId);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(operationId = "deleteRoutine")
     public void delete(@PathVariable UUID id) {
         routineService.delete(id);
     }
