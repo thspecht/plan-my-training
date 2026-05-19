@@ -9,5 +9,6 @@ import type { RoutineDto } from './routineDto';
 export interface ProgramDto {
   id?: string;
   name?: string;
+  trainingDaysPerWeek?: number;
   routines?: RoutineDto[];
 }

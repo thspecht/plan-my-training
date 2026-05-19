@@ -40,7 +40,7 @@ public class ProgramService {
 
     @Transactional
     public ProgramDto create(CreateProgramDto dto) {
-        Program program = new Program(dto.name());
+        Program program = new Program(dto.name(), dto.trainingDaysPerWeek());
         Program saved = programRepository.save(program);
         return toDto(saved);
     }
@@ -50,6 +50,7 @@ public class ProgramService {
         Program program = programRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Program not found: " + id));
         program.setName(dto.name());
+        program.setTrainingDaysPerWeek(dto.trainingDaysPerWeek());
         programRepository.save(program);
         return toDto(program);
     }
@@ -91,7 +92,7 @@ public class ProgramService {
         List<RoutineDto> routines = program.getRoutines().stream()
                 .map(this::routineToDto)
                 .toList();
-        return new ProgramDto(program.getId(), program.getName(), routines);
+        return new ProgramDto(program.getId(), program.getName(), program.getTrainingDaysPerWeek(), routines);
     }
 
     private RoutineDto routineToDto(Routine routine) {

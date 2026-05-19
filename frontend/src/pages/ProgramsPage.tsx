@@ -27,7 +27,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Plus, Trash2, X, Pencil, Check, ListChecks } from "lucide-react";
+import { Plus, Trash2, X, Pencil, Check, ListChecks, Calendar } from "lucide-react";
 
 const MUSCLE_GROUP_COLORS: Record<string, string> = {
   CHEST: "bg-rose-500",
@@ -110,26 +110,33 @@ export function ProgramsPage() {
   const [allRoutines, setAllRoutines] = useState<RoutineDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [newProgramName, setNewProgramName] = useState("");
+  const [newProgramDays, setNewProgramDays] = useState("3");
   const [addingTo, setAddingTo] = useState<string | null>(null);
   const [selectedRoutine, setSelectedRoutine] = useState("");
   const [volumeVersion, setVolumeVersion] = useState(0);
   const [editingProgramId, setEditingProgramId] = useState<string | null>(null);
   const [editingProgramName, setEditingProgramName] = useState("");
+  const [committedDays, setCommittedDays] = useState<Record<string, number>>({});
 
   useEffect(() => {
     Promise.all([getPrograms(), getRoutines()])
       .then(([programsRes, routinesRes]) => {
         setPrograms(programsRes.data);
         setAllRoutines(routinesRes.data);
+        const days: Record<string, number> = {};
+        programsRes.data.forEach((p) => { days[p.id ?? ""] = p.trainingDaysPerWeek ?? 3; });
+        setCommittedDays(days);
       })
       .finally(() => setLoading(false));
   }, []);
 
   async function handleCreateProgram() {
     if (!newProgramName.trim()) return;
-    const res = await createProgram({ name: newProgramName });
+    const res = await createProgram({ name: newProgramName, trainingDaysPerWeek: parseInt(newProgramDays) || 3 });
     setPrograms([...programs, res.data]);
+    setCommittedDays({ ...committedDays, [res.data.id ?? ""]: res.data.trainingDaysPerWeek ?? 3 });
     setNewProgramName("");
+    setNewProgramDays("3");
   }
 
   async function handleRenameProgram(programId: string) {
@@ -143,9 +150,18 @@ export function ProgramsPage() {
       setEditingProgramId(null);
       return;
     }
-    const res = await updateProgram(programId, { name: trimmed });
+    const res = await updateProgram(programId, { name: trimmed, trainingDaysPerWeek: current?.trainingDaysPerWeek ?? 3 });
     setPrograms(programs.map((p) => (p.id === programId ? { ...p, name: res.data.name } : p)));
     setEditingProgramId(null);
+  }
+
+  async function handleUpdateTrainingDays(programId: string, days: number) {
+    const current = programs.find((p) => p.id === programId);
+    if (!current || days < 1) return;
+    const res = await updateProgram(programId, { name: current.name ?? "", trainingDaysPerWeek: days });
+    setPrograms(programs.map((p) => (p.id === programId ? { ...p, trainingDaysPerWeek: res.data.trainingDaysPerWeek } : p)));
+    setCommittedDays({ ...committedDays, [programId]: res.data.trainingDaysPerWeek ?? days });
+    setVolumeVersion((v) => v + 1);
   }
 
   async function handleDeleteProgram(id: string) {
@@ -189,7 +205,7 @@ export function ProgramsPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold tracking-tight">Programs</h1>
 
-      <div className="flex gap-3">
+      <div className="flex gap-3 items-center">
         <Input
           placeholder="New program name..."
           value={newProgramName}
@@ -197,6 +213,17 @@ export function ProgramsPage() {
           className="max-w-xs"
           onKeyDown={(e) => e.key === "Enter" && handleCreateProgram()}
         />
+        <div className="flex items-center gap-1.5">
+          <Input
+            type="number"
+            min="1"
+            max="7"
+            value={newProgramDays}
+            onChange={(e) => setNewProgramDays(e.target.value)}
+            className="w-16 text-center"
+          />
+          <span className="text-xs text-muted-foreground whitespace-nowrap">days/week</span>
+        </div>
         <Button onClick={handleCreateProgram} disabled={!newProgramName.trim()} size="sm" className="gap-1.5">
           <Plus className="h-4 w-4" />
           Create
@@ -213,42 +240,72 @@ export function ProgramsPage() {
         {programs.map((program) => (
           <div key={program.id} className="rounded-xl border bg-card overflow-hidden">
             <div className="flex items-center justify-between border-b px-5 py-4">
-              {editingProgramId === program.id ? (
-                <div className="flex items-center gap-2">
+              <div className="flex items-center gap-4">
+                {editingProgramId === program.id ? (
+                  <div className="flex items-center gap-2">
+                    <Input
+                      value={editingProgramName}
+                      onChange={(e) => setEditingProgramName(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") handleRenameProgram(program.id ?? "");
+                        if (e.key === "Escape") setEditingProgramId(null);
+                      }}
+                      onBlur={() => handleRenameProgram(program.id ?? "")}
+                      autoFocus
+                      className="h-8 max-w-[200px] text-sm font-semibold"
+                    />
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
+                      onClick={() => handleRenameProgram(program.id ?? "")}
+                    >
+                      <Check className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2 group">
+                    <h3 className="font-semibold">{program.name}</h3>
+                    <button
+                      className="rounded-md p-1 text-muted-foreground opacity-0 group-hover:opacity-100 hover:text-foreground transition-all"
+                      onClick={() => {
+                        setEditingProgramId(program.id ?? null);
+                        setEditingProgramName(program.name ?? "");
+                      }}
+                    >
+                      <Pencil className="h-3 w-3" />
+                    </button>
+                  </div>
+                )}
+                <div className="flex items-center gap-1.5 text-muted-foreground">
+                  <Calendar className="h-3.5 w-3.5" />
                   <Input
-                    value={editingProgramName}
-                    onChange={(e) => setEditingProgramName(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") handleRenameProgram(program.id ?? "");
-                      if (e.key === "Escape") setEditingProgramId(null);
+                    type="number"
+                    min="1"
+                    max="7"
+                    value={program.trainingDaysPerWeek ?? 3}
+                    onChange={(e) => {
+                      const days = parseInt(e.target.value);
+                      if (days >= 1 && days <= 7) {
+                        setPrograms(programs.map((p) => p.id === program.id ? { ...p, trainingDaysPerWeek: days } : p));
+                      }
                     }}
-                    onBlur={() => handleRenameProgram(program.id ?? "")}
-                    autoFocus
-                    className="h-8 max-w-[200px] text-sm font-semibold"
+                    className="h-7 w-16 text-center text-xs"
                   />
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
-                    onClick={() => handleRenameProgram(program.id ?? "")}
-                  >
-                    <Check className="h-3.5 w-3.5" />
-                  </Button>
+                  <span className="text-xs">days/week</span>
+                  {(program.trainingDaysPerWeek ?? 3) !== (committedDays[program.id ?? ""] ?? 3) && (
+                    <Button
+                      variant="default"
+                      size="sm"
+                      className="h-7 px-2 text-xs gap-1"
+                      onClick={() => handleUpdateTrainingDays(program.id ?? "", program.trainingDaysPerWeek ?? 3)}
+                    >
+                      <Check className="h-3 w-3" />
+                      Save
+                    </Button>
+                  )}
                 </div>
-              ) : (
-                <div className="flex items-center gap-2 group">
-                  <h3 className="font-semibold">{program.name}</h3>
-                  <button
-                    className="rounded-md p-1 text-muted-foreground opacity-0 group-hover:opacity-100 hover:text-foreground transition-all"
-                    onClick={() => {
-                      setEditingProgramId(program.id ?? null);
-                      setEditingProgramName(program.name ?? "");
-                    }}
-                  >
-                    <Pencil className="h-3 w-3" />
-                  </button>
-                </div>
-              )}
+              </div>
               <div className="flex items-center gap-2">
                 <Dialog
                   open={addingTo === program.id}

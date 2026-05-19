@@ -8,4 +8,6 @@
 export interface CreateProgramDto {
   /** @minLength 1 */
   name?: string;
+  /** @minimum 1 */
+  trainingDaysPerWeek?: number;
 }

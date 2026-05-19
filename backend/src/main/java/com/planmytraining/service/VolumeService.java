@@ -45,12 +45,16 @@ public class VolumeService {
     }
 
     public List<MuscleGroupVolumeDto> calculateForWeek(List<UUID> routineIds) {
+        return calculateForWeek(routineIds, 1.0);
+    }
+
+    public List<MuscleGroupVolumeDto> calculateForWeek(List<UUID> routineIds, double multiplier) {
         Map<MuscleGroup, Double> weeklyVolumeMap = new EnumMap<>(MuscleGroup.class);
 
         for (UUID routineId : routineIds) {
             List<MuscleGroupVolumeDto> routineVolume = calculateForRoutine(routineId);
             for (MuscleGroupVolumeDto vol : routineVolume) {
-                weeklyVolumeMap.merge(vol.muscleGroup(), vol.volume(), Double::sum);
+                weeklyVolumeMap.merge(vol.muscleGroup(), vol.volume() * multiplier, Double::sum);
             }
         }
 

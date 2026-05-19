@@ -1,5 +1,6 @@
 package com.planmytraining.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,6 +22,9 @@ public class Program {
 
     private String name;
 
+    @Column(columnDefinition = "integer default 3")
+    private int trainingDaysPerWeek = 3;
+
     @ManyToMany
     @JoinTable(
             name = "program_routine",
@@ -36,6 +40,11 @@ public class Program {
         this.name = name;
     }
 
+    public Program(String name, int trainingDaysPerWeek) {
+        this.name = name;
+        this.trainingDaysPerWeek = trainingDaysPerWeek;
+    }
+
     public UUID getId() {
         return id;
     }
@@ -46,6 +55,14 @@ public class Program {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public int getTrainingDaysPerWeek() {
+        return trainingDaysPerWeek;
+    }
+
+    public void setTrainingDaysPerWeek(int trainingDaysPerWeek) {
+        this.trainingDaysPerWeek = trainingDaysPerWeek;
     }
 
     public List<Routine> getRoutines() {

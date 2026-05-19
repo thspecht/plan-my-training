@@ -79,7 +79,9 @@ public class ProgramController {
         List<UUID> routineIds = program.routines().stream()
                 .map(r -> r.id())
                 .toList();
-        return volumeService.calculateForWeek(routineIds);
+        double multiplier = routineIds.isEmpty() ? 1.0
+                : (double) program.trainingDaysPerWeek() / routineIds.size();
+        return volumeService.calculateForWeek(routineIds, multiplier);
     }
 
     @DeleteMapping("/{id}")
