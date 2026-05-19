@@ -4,6 +4,7 @@ import com.planmytraining.dto.CreateExerciseDto;
 import com.planmytraining.dto.ExerciseDto;
 import com.planmytraining.dto.MuscleGroupRatingDto;
 import com.planmytraining.model.Effectiveness;
+import com.planmytraining.model.Equipment;
 import com.planmytraining.model.MuscleGroup;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,6 +57,7 @@ class ExerciseApiTest {
     void createExercise_returnsCreatedExercise() {
         CreateExerciseDto dto = new CreateExerciseDto(
                 "Dumbbell Fly",
+                Equipment.DUMBBELL,
                 List.of(
                         new MuscleGroupRatingDto(MuscleGroup.CHEST, Effectiveness.FULL),
                         new MuscleGroupRatingDto(MuscleGroup.FRONT_DELT, Effectiveness.LOW)
@@ -76,6 +78,7 @@ class ExerciseApiTest {
     void getExerciseById_returnsExercise() {
         CreateExerciseDto dto = new CreateExerciseDto(
                 "Romanian Deadlift",
+                Equipment.BARBELL,
                 List.of(new MuscleGroupRatingDto(MuscleGroup.HAMSTRINGS, Effectiveness.FULL))
         );
         ExerciseDto created = rest.postForEntity("/api/exercises", dto, ExerciseDto.class).getBody();
@@ -98,6 +101,7 @@ class ExerciseApiTest {
     void deleteExercise_removesExercise() {
         CreateExerciseDto dto = new CreateExerciseDto(
                 "To Be Deleted",
+                Equipment.DUMBBELL,
                 List.of(new MuscleGroupRatingDto(MuscleGroup.BICEPS, Effectiveness.FULL))
         );
         ExerciseDto created = rest.postForEntity("/api/exercises", dto, ExerciseDto.class).getBody();
@@ -112,6 +116,7 @@ class ExerciseApiTest {
     void createExercise_blankName_returnsBadRequest() {
         CreateExerciseDto dto = new CreateExerciseDto(
                 "",
+                Equipment.BARBELL,
                 List.of(new MuscleGroupRatingDto(MuscleGroup.CHEST, Effectiveness.FULL))
         );
 
@@ -122,7 +127,7 @@ class ExerciseApiTest {
 
     @Test
     void createExercise_emptyMuscleGroups_returnsBadRequest() {
-        CreateExerciseDto dto = new CreateExerciseDto("Invalid Exercise", List.of());
+        CreateExerciseDto dto = new CreateExerciseDto("Invalid Exercise", Equipment.BARBELL, List.of());
 
         ResponseEntity<String> response = rest.postForEntity("/api/exercises", dto, String.class);
 

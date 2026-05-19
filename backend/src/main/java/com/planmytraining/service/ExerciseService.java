@@ -35,7 +35,7 @@ public class ExerciseService {
 
     @Transactional
     public ExerciseDto create(CreateExerciseDto dto) {
-        Exercise exercise = new Exercise(dto.name());
+        Exercise exercise = new Exercise(dto.name(), dto.equipment());
         for (MuscleGroupRatingDto rating : dto.muscleGroups()) {
             exercise.addMuscleGroup(rating.muscleGroup(), rating.effectiveness());
         }
@@ -48,6 +48,7 @@ public class ExerciseService {
         Exercise exercise = exerciseRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Exercise not found: " + id));
         exercise.setName(dto.name());
+        exercise.setEquipment(dto.equipment());
         exercise.getMuscleGroups().clear();
         for (MuscleGroupRatingDto rating : dto.muscleGroups()) {
             exercise.addMuscleGroup(rating.muscleGroup(), rating.effectiveness());
@@ -65,6 +66,6 @@ public class ExerciseService {
         List<MuscleGroupRatingDto> ratings = exercise.getMuscleGroups().stream()
                 .map(emg -> new MuscleGroupRatingDto(emg.getMuscleGroup(), emg.getEffectiveness()))
                 .toList();
-        return new ExerciseDto(exercise.getId(), exercise.getName(), ratings);
+        return new ExerciseDto(exercise.getId(), exercise.getName(), exercise.getEquipment(), ratings);
     }
 }

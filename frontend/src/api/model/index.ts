@@ -10,6 +10,7 @@ export * from './createExerciseDto';
 export * from './createProgramDto';
 export * from './createRoutineDto';
 export * from './exerciseDto';
+export * from './exerciseDtoEquipment';
 export * from './getWeeklyVolumeParams';
 export * from './muscleGroupRatingDto';
 export * from './muscleGroupRatingDtoEffectiveness';

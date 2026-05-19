@@ -4,10 +4,12 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
+import type { ExerciseDtoEquipment } from './exerciseDtoEquipment';
 import type { MuscleGroupRatingDto } from './muscleGroupRatingDto';
 
 export interface ExerciseDto {
   id?: string;
   name?: string;
+  equipment?: ExerciseDtoEquipment;
   muscleGroups?: MuscleGroupRatingDto[];
 }

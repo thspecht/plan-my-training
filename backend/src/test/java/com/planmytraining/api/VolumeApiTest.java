@@ -8,6 +8,7 @@ import com.planmytraining.dto.MuscleGroupRatingDto;
 import com.planmytraining.dto.MuscleGroupVolumeDto;
 import com.planmytraining.dto.RoutineDto;
 import com.planmytraining.model.Effectiveness;
+import com.planmytraining.model.Equipment;
 import com.planmytraining.model.MuscleGroup;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -138,7 +139,7 @@ class VolumeApiTest {
     }
 
     private ExerciseDto createExercise(String name, List<MuscleGroupRatingDto> muscleGroups) {
-        CreateExerciseDto dto = new CreateExerciseDto(name, muscleGroups);
+        CreateExerciseDto dto = new CreateExerciseDto(name, Equipment.BARBELL, muscleGroups);
         return rest.postForEntity("/api/exercises", dto, ExerciseDto.class).getBody();
     }
 
