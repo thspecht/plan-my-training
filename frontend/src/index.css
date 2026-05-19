@@ -127,6 +127,22 @@
   html {
     @apply font-sans;
     }
+  button,
+  a,
+  [role="button"],
+  [role="option"],
+  [role="menuitem"],
+  select,
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  button:not(:disabled):hover,
+  a:hover,
+  [role="button"]:not(:disabled):hover,
+  [role="option"]:not([aria-disabled="true"]):hover {
+    opacity: 0.85;
+  }
 }
 
 @layer utilities {
