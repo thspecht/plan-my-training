@@ -296,7 +296,11 @@ export function RoutinesPage() {
                         <Label>Exercise</Label>
                         <Select value={selectedExercise} onValueChange={(v) => v && setSelectedExercise(v)}>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select exercise" />
+                            <SelectValue placeholder="Select exercise">
+                              {selectedExercise
+                                ? exercises.find((ex) => ex.id === selectedExercise)?.name
+                                : undefined}
+                            </SelectValue>
                           </SelectTrigger>
                           <SelectContent>
                             {exercises.map((ex) => {
