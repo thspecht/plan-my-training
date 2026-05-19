@@ -4,6 +4,7 @@ import {
   getRoutines,
   createRoutine,
   deleteRoutine,
+  updateRoutine,
   addExerciseToRoutine,
   removeExerciseFromRoutine,
   getExercises,
@@ -28,7 +29,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Plus, Trash2, BarChart3, X } from "lucide-react";
+import { Plus, Trash2, BarChart3, X, Pencil, Check } from "lucide-react";
 
 const MUSCLE_GROUP_COLORS: Record<string, string> = {
   CHEST: "bg-rose-500",
@@ -177,6 +178,24 @@ export function RoutinesPage() {
   const [sets, setSets] = useState("3");
   const [reps, setReps] = useState("10");
   const [volumeVersion, setVolumeVersion] = useState(0);
+  const [editingRoutineId, setEditingRoutineId] = useState<string | null>(null);
+  const [editingRoutineName, setEditingRoutineName] = useState("");
+
+  async function handleRenameRoutine(routineId: string) {
+    const trimmed = editingRoutineName.trim();
+    if (!trimmed) {
+      setEditingRoutineId(null);
+      return;
+    }
+    const current = routines.find((r) => r.id === routineId);
+    if (current?.name === trimmed) {
+      setEditingRoutineId(null);
+      return;
+    }
+    const res = await updateRoutine(routineId, { name: trimmed });
+    setRoutines(routines.map((r) => (r.id === routineId ? { ...r, name: res.data.name } : r)));
+    setEditingRoutineId(null);
+  }
 
   useEffect(() => {
     Promise.all([getRoutines(), getExercises()])
@@ -268,7 +287,42 @@ export function RoutinesPage() {
         {routines.map((routine) => (
           <div key={routine.id} className="rounded-xl border bg-card overflow-hidden">
             <div className="flex items-center justify-between border-b px-5 py-4">
-              <h3 className="font-semibold">{routine.name}</h3>
+              {editingRoutineId === routine.id ? (
+                <div className="flex items-center gap-2">
+                  <Input
+                    value={editingRoutineName}
+                    onChange={(e) => setEditingRoutineName(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") handleRenameRoutine(routine.id ?? "");
+                      if (e.key === "Escape") setEditingRoutineId(null);
+                    }}
+                    onBlur={() => handleRenameRoutine(routine.id ?? "")}
+                    autoFocus
+                    className="h-8 max-w-[200px] text-sm font-semibold"
+                  />
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
+                    onClick={() => handleRenameRoutine(routine.id ?? "")}
+                  >
+                    <Check className="h-3.5 w-3.5" />
+                  </Button>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2 group">
+                  <h3 className="font-semibold">{routine.name}</h3>
+                  <button
+                    className="rounded-md p-1 text-muted-foreground opacity-0 group-hover:opacity-100 hover:text-foreground transition-all"
+                    onClick={() => {
+                      setEditingRoutineId(routine.id ?? null);
+                      setEditingRoutineName(routine.name ?? "");
+                    }}
+                  >
+                    <Pencil className="h-3 w-3" />
+                  </button>
+                </div>
+              )}
               <div className="flex items-center gap-2">
                 <Button
                   variant="ghost"

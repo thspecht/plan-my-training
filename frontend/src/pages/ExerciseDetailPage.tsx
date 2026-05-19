@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { getExerciseById, createExercise, deleteExercise } from "@/api/generated";
+import { getExerciseById, createExercise, updateExercise, deleteExercise } from "@/api/generated";
 import type {
   MuscleGroupRatingDto,
   MuscleGroupRatingDtoMuscleGroup,
@@ -16,7 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ArrowLeft, Plus, Trash2, X } from "lucide-react";
+import { ArrowLeft, Plus, Save, Trash2, X } from "lucide-react";
 
 const MUSCLE_GROUPS: MuscleGroupRatingDtoMuscleGroup[] = [
   "CHEST", "BACK", "LATS", "QUADS", "HAMSTRINGS", "GLUTES", "CALVES",
@@ -44,6 +44,13 @@ export function ExerciseDetailPage() {
   const [muscleGroups, setMuscleGroups] = useState<MuscleGroupRatingDto[]>([]);
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
+  const [originalName, setOriginalName] = useState("");
+  const [originalMuscleGroups, setOriginalMuscleGroups] = useState<MuscleGroupRatingDto[]>([]);
+
+  const isDirty = isNew
+    ? true
+    : name !== originalName ||
+      JSON.stringify(muscleGroups) !== JSON.stringify(originalMuscleGroups);
 
   useEffect(() => {
     if (!isNew && id) {
@@ -51,6 +58,8 @@ export function ExerciseDetailPage() {
         .then((res) => {
           setName(res.data.name ?? "");
           setMuscleGroups(res.data.muscleGroups ?? []);
+          setOriginalName(res.data.name ?? "");
+          setOriginalMuscleGroups(res.data.muscleGroups ?? []);
         })
         .catch(() => navigate("/"))
         .finally(() => setLoading(false));
@@ -79,8 +88,16 @@ export function ExerciseDetailPage() {
     if (!name.trim() || muscleGroups.length === 0) return;
     setSaving(true);
     try {
-      await createExercise({ name, muscleGroups });
-      navigate("/");
+      if (isNew) {
+        await createExercise({ name, muscleGroups });
+        navigate("/");
+      } else if (id) {
+        const res = await updateExercise(id, { name, muscleGroups });
+        setName(res.data.name ?? "");
+        setMuscleGroups(res.data.muscleGroups ?? []);
+        setOriginalName(res.data.name ?? "");
+        setOriginalMuscleGroups(res.data.muscleGroups ?? []);
+      }
     } finally {
       setSaving(false);
     }
@@ -134,7 +151,6 @@ export function ExerciseDetailPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Bench Press"
-              disabled={!isNew}
               className="max-w-sm"
             />
           </div>
@@ -144,30 +160,26 @@ export function ExerciseDetailPage() {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Muscle Groups</h2>
-          {isNew && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={addMuscleGroup}
-              disabled={muscleGroups.length >= MUSCLE_GROUPS.length}
-              className="gap-1.5"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              Add
-            </Button>
-          )}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={addMuscleGroup}
+            disabled={muscleGroups.length >= MUSCLE_GROUPS.length}
+            className="gap-1.5"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add
+          </Button>
         </div>
 
         <div className="rounded-xl border bg-card">
           {muscleGroups.length === 0 ? (
             <div className="p-8 text-center">
               <p className="text-sm text-muted-foreground">No muscle groups assigned yet</p>
-              {isNew && (
-                <Button variant="outline" size="sm" onClick={addMuscleGroup} className="mt-3 gap-1.5">
-                  <Plus className="h-3.5 w-3.5" />
-                  Add muscle group
-                </Button>
-              )}
+              <Button variant="outline" size="sm" onClick={addMuscleGroup} className="mt-3 gap-1.5">
+                <Plus className="h-3.5 w-3.5" />
+                Add muscle group
+              </Button>
             </div>
           ) : (
             <div className="divide-y">
@@ -176,7 +188,6 @@ export function ExerciseDetailPage() {
                   <Select
                     value={mg.muscleGroup}
                     onValueChange={(v) => v && updateMuscleGroup(index, "muscleGroup", v)}
-                    disabled={!isNew}
                   >
                     <SelectTrigger className="w-[180px]">
                       <SelectValue />
@@ -194,7 +205,6 @@ export function ExerciseDetailPage() {
                     <Select
                       value={mg.effectiveness}
                       onValueChange={(v) => v && updateMuscleGroup(index, "effectiveness", v)}
-                      disabled={!isNew}
                     >
                       <SelectTrigger className="w-[120px]">
                         <SelectValue />
@@ -218,14 +228,12 @@ export function ExerciseDetailPage() {
                     </div>
                   </div>
 
-                  {isNew && (
-                    <button
-                      onClick={() => removeMuscleGroup(index)}
-                      className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  )}
+                  <button
+                    onClick={() => removeMuscleGroup(index)}
+                    className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
                 </div>
               ))}
             </div>
@@ -233,16 +241,27 @@ export function ExerciseDetailPage() {
         </div>
       </section>
 
-      {isNew && (
-        <div className="flex gap-3 pt-2">
-          <Button onClick={handleSave} disabled={saving || !name.trim() || muscleGroups.length === 0}>
-            {saving ? "Creating..." : "Create Exercise"}
+      <div className="flex gap-3 pt-2">
+        {isNew ? (
+          <>
+            <Button onClick={handleSave} disabled={saving || !name.trim() || muscleGroups.length === 0}>
+              {saving ? "Creating..." : "Create Exercise"}
+            </Button>
+            <Button variant="ghost" onClick={() => navigate("/")}>
+              Cancel
+            </Button>
+          </>
+        ) : (
+          <Button
+            onClick={handleSave}
+            disabled={saving || !isDirty || !name.trim() || muscleGroups.length === 0}
+            className="gap-1.5"
+          >
+            <Save className="h-4 w-4" />
+            {saving ? "Saving..." : "Save Changes"}
           </Button>
-          <Button variant="ghost" onClick={() => navigate("/")}>
-            Cancel
-          </Button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

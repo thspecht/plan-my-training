@@ -15,6 +15,206 @@ import type {
 } from './model';
 
 import { customFetch } from './fetcher';
+export type getRoutineByIdResponse200 = {
+  data: RoutineDto
+  status: 200
+}
+
+export type getRoutineByIdResponseSuccess = (getRoutineByIdResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getRoutineByIdResponse = (getRoutineByIdResponseSuccess)
+
+export const getGetRoutineByIdUrl = (id: string,) => {
+
+
+
+
+  return `/api/routines/${id}`
+}
+
+export const getRoutineById = async (id: string, options?: RequestInit): Promise<getRoutineByIdResponse> => {
+
+  return customFetch<getRoutineByIdResponse>(getGetRoutineByIdUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type updateRoutineResponse200 = {
+  data: RoutineDto
+  status: 200
+}
+
+export type updateRoutineResponseSuccess = (updateRoutineResponse200) & {
+  headers: Headers;
+};
+;
+
+export type updateRoutineResponse = (updateRoutineResponseSuccess)
+
+export const getUpdateRoutineUrl = (id: string,) => {
+
+
+
+
+  return `/api/routines/${id}`
+}
+
+export const updateRoutine = async (id: string,
+    createRoutineDto: CreateRoutineDto, options?: RequestInit): Promise<updateRoutineResponse> => {
+
+  return customFetch<updateRoutineResponse>(getUpdateRoutineUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(createRoutineDto)
+  }
+);}
+
+
+
+export type deleteRoutineResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteRoutineResponseSuccess = (deleteRoutineResponse204) & {
+  headers: Headers;
+};
+;
+
+export type deleteRoutineResponse = (deleteRoutineResponseSuccess)
+
+export const getDeleteRoutineUrl = (id: string,) => {
+
+
+
+
+  return `/api/routines/${id}`
+}
+
+export const deleteRoutine = async (id: string, options?: RequestInit): Promise<deleteRoutineResponse> => {
+
+  return customFetch<deleteRoutineResponse>(getDeleteRoutineUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getExerciseByIdResponse200 = {
+  data: ExerciseDto
+  status: 200
+}
+
+export type getExerciseByIdResponseSuccess = (getExerciseByIdResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getExerciseByIdResponse = (getExerciseByIdResponseSuccess)
+
+export const getGetExerciseByIdUrl = (id: string,) => {
+
+
+
+
+  return `/api/exercises/${id}`
+}
+
+export const getExerciseById = async (id: string, options?: RequestInit): Promise<getExerciseByIdResponse> => {
+
+  return customFetch<getExerciseByIdResponse>(getGetExerciseByIdUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type updateExerciseResponse200 = {
+  data: ExerciseDto
+  status: 200
+}
+
+export type updateExerciseResponseSuccess = (updateExerciseResponse200) & {
+  headers: Headers;
+};
+;
+
+export type updateExerciseResponse = (updateExerciseResponseSuccess)
+
+export const getUpdateExerciseUrl = (id: string,) => {
+
+
+
+
+  return `/api/exercises/${id}`
+}
+
+export const updateExercise = async (id: string,
+    createExerciseDto: CreateExerciseDto, options?: RequestInit): Promise<updateExerciseResponse> => {
+
+  return customFetch<updateExerciseResponse>(getUpdateExerciseUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(createExerciseDto)
+  }
+);}
+
+
+
+export type deleteExerciseResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteExerciseResponseSuccess = (deleteExerciseResponse204) & {
+  headers: Headers;
+};
+;
+
+export type deleteExerciseResponse = (deleteExerciseResponseSuccess)
+
+export const getDeleteExerciseUrl = (id: string,) => {
+
+
+
+
+  return `/api/exercises/${id}`
+}
+
+export const deleteExercise = async (id: string, options?: RequestInit): Promise<deleteExerciseResponse> => {
+
+  return customFetch<deleteExerciseResponse>(getDeleteExerciseUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
 export type getRoutinesResponse200 = {
   data: RoutineDto[]
   status: 200
@@ -247,138 +447,6 @@ export const getRoutineVolume = async (id: string, options?: RequestInit): Promi
   {
     ...options,
     method: 'GET'
-
-
-  }
-);}
-
-
-
-export type getRoutineByIdResponse200 = {
-  data: RoutineDto
-  status: 200
-}
-
-export type getRoutineByIdResponseSuccess = (getRoutineByIdResponse200) & {
-  headers: Headers;
-};
-;
-
-export type getRoutineByIdResponse = (getRoutineByIdResponseSuccess)
-
-export const getGetRoutineByIdUrl = (id: string,) => {
-
-
-
-
-  return `/api/routines/${id}`
-}
-
-export const getRoutineById = async (id: string, options?: RequestInit): Promise<getRoutineByIdResponse> => {
-
-  return customFetch<getRoutineByIdResponse>(getGetRoutineByIdUrl(id),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-export type deleteRoutineResponse204 = {
-  data: void
-  status: 204
-}
-
-export type deleteRoutineResponseSuccess = (deleteRoutineResponse204) & {
-  headers: Headers;
-};
-;
-
-export type deleteRoutineResponse = (deleteRoutineResponseSuccess)
-
-export const getDeleteRoutineUrl = (id: string,) => {
-
-
-
-
-  return `/api/routines/${id}`
-}
-
-export const deleteRoutine = async (id: string, options?: RequestInit): Promise<deleteRoutineResponse> => {
-
-  return customFetch<deleteRoutineResponse>(getDeleteRoutineUrl(id),
-  {
-    ...options,
-    method: 'DELETE'
-
-
-  }
-);}
-
-
-
-export type getExerciseByIdResponse200 = {
-  data: ExerciseDto
-  status: 200
-}
-
-export type getExerciseByIdResponseSuccess = (getExerciseByIdResponse200) & {
-  headers: Headers;
-};
-;
-
-export type getExerciseByIdResponse = (getExerciseByIdResponseSuccess)
-
-export const getGetExerciseByIdUrl = (id: string,) => {
-
-
-
-
-  return `/api/exercises/${id}`
-}
-
-export const getExerciseById = async (id: string, options?: RequestInit): Promise<getExerciseByIdResponse> => {
-
-  return customFetch<getExerciseByIdResponse>(getGetExerciseByIdUrl(id),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-export type deleteExerciseResponse204 = {
-  data: void
-  status: 204
-}
-
-export type deleteExerciseResponseSuccess = (deleteExerciseResponse204) & {
-  headers: Headers;
-};
-;
-
-export type deleteExerciseResponse = (deleteExerciseResponseSuccess)
-
-export const getDeleteExerciseUrl = (id: string,) => {
-
-
-
-
-  return `/api/exercises/${id}`
-}
-
-export const deleteExercise = async (id: string, options?: RequestInit): Promise<deleteExerciseResponse> => {
-
-  return customFetch<deleteExerciseResponse>(getDeleteExerciseUrl(id),
-  {
-    ...options,
-    method: 'DELETE'
 
 
   }

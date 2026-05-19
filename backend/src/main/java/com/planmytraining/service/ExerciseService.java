@@ -44,6 +44,19 @@ public class ExerciseService {
     }
 
     @Transactional
+    public ExerciseDto update(UUID id, CreateExerciseDto dto) {
+        Exercise exercise = exerciseRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Exercise not found: " + id));
+        exercise.setName(dto.name());
+        exercise.getMuscleGroups().clear();
+        for (MuscleGroupRatingDto rating : dto.muscleGroups()) {
+            exercise.addMuscleGroup(rating.muscleGroup(), rating.effectiveness());
+        }
+        Exercise saved = exerciseRepository.save(exercise);
+        return toDto(saved);
+    }
+
+    @Transactional
     public void delete(UUID id) {
         exerciseRepository.deleteById(id);
     }

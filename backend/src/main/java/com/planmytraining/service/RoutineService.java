@@ -51,6 +51,15 @@ public class RoutineService {
     }
 
     @Transactional
+    public RoutineDto update(UUID id, CreateRoutineDto dto) {
+        Routine routine = routineRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Routine not found: " + id));
+        routine.setName(dto.name());
+        routineRepository.save(routine);
+        return toDto(routine);
+    }
+
+    @Transactional
     public RoutineDto addExercise(UUID routineId, AddExerciseToRoutineDto dto) {
         Routine routine = routineRepository.findById(routineId)
                 .orElseThrow(() -> new IllegalArgumentException("Routine not found: " + routineId));

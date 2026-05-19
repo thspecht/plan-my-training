@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -45,6 +46,12 @@ public class ExerciseController {
     @Operation(operationId = "createExercise")
     public ExerciseDto create(@Valid @RequestBody CreateExerciseDto dto) {
         return exerciseService.create(dto);
+    }
+
+    @PutMapping("/{id}")
+    @Operation(operationId = "updateExercise")
+    public ExerciseDto update(@PathVariable UUID id, @Valid @RequestBody CreateExerciseDto dto) {
+        return exerciseService.update(id, dto);
     }
 
     @DeleteMapping("/{id}")
