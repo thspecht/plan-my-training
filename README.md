@@ -157,15 +157,15 @@ Build the user-facing screens.
 ---
 
 ### Phase 8: Electron Shell
-**Status: NOT STARTED**
+**Status: COMPLETE**
 
 Package everything into a desktop application.
 
-- [ ] Initialize Electron project
-- [ ] Configure Electron to spawn Spring Boot JAR as child process
-- [ ] Load React frontend in Electron BrowserWindow
-- [ ] Handle app lifecycle (startup, shutdown, error recovery)
-- [ ] Package for macOS
+- [x] Initialize Electron project
+- [x] Configure Electron to spawn Spring Boot JAR as child process
+- [x] Load React frontend in Electron BrowserWindow
+- [x] Handle app lifecycle (startup, shutdown, error recovery)
+- [x] Package for macOS
 
 **Learning goals:** Node.js child processes, IPC (Inter-Process Communication), app lifecycle management, desktop packaging
 
@@ -187,10 +187,15 @@ Enable cross-device sync via iCloud Drive.
 
 ## Current Status
 
-**Active Phase:** Phase 7 COMPLETE. Ready to begin Phase 8 (Electron Shell).
+**Active Phase:** Phase 8 COMPLETE. Ready to begin Phase 9 (iCloud Integration).
 
-**What's done:** Full backend with 22 tests passing. React frontend with all four feature screens (exercises, exercise detail, routines, volume), client-side routing via React Router, Orval-generated API client, and production build passing. All pages wired up with navigation layout.
+**What's done:** Full backend with 22 tests passing. React frontend with all four feature screens, client-side routing, Orval-generated API client. Electron shell with bundled minimal JRE (53MB via jlink), automatic backend spawning, and macOS DMG packaging. The app is fully self-contained — no Java installation required. DMG: 199MB, .app: 378MB.
 
-**Next step:** Phase 8 — Package everything into a desktop application with Electron.
+**Key packaging fixes applied:**
+- Frontend served by Spring Boot (not `file://` URLs) — SPA routing works correctly
+- SQLite DB path is absolute (`~/Library/Application Support/plan-my-training/planmytraining.db`) — works regardless of CWD
+- `SpaForwardController` forwards non-API, non-static routes to `index.html` for client-side routing
+
+**Next step:** Phase 9 — iCloud Integration (configure SQLite database path to iCloud Drive location).
 
 **Last Updated:** 2026-05-19

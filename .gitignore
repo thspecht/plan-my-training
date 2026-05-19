@@ -2,6 +2,7 @@
 backend/build/
 backend/bin/
 backend/.gradle/
+backend/runtime/
 backend/planmytraining.db
 backend/planmytraining-test.db
 
@@ -19,7 +20,7 @@ backend/planmytraining-test.db
 *.swo
 .DS_Store
 
-# Node (frontend/electron - for later)
+# Node (frontend/electron)
 node_modules/
 dist/
 .env

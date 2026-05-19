@@ -1,0 +1,46 @@
+{
+  "name": "plan-my-training",
+  "version": "1.0.0",
+  "description": "Plan My Training — Desktop strength training planner",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder --mac",
+    "pack": "electron-builder --dir"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.planmytraining.app",
+    "productName": "Plan My Training",
+    "mac": {
+      "category": "public.app-category.healthcare-fitness",
+      "target": "dmg"
+    },
+    "files": [
+      "main.js",
+      "preload.js"
+    ],
+    "extraResources": [
+      {
+        "from": "../backend/build/libs/plan-my-training.jar",
+        "to": "backend/plan-my-training.jar"
+      },
+      {
+        "from": "../backend/runtime",
+        "to": "runtime"
+      },
+      {
+        "from": "../frontend/dist",
+        "to": "frontend"
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  }
+}
