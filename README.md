@@ -119,8 +119,9 @@ Compute training volume per muscle group.
 - [x] Create `VolumeService` with methods for per-routine and per-week calculations
 - [x] Create `VolumeController` to expose calculations via API
 - [x] Write unit tests for volume calculations
+- [x] Write black-box API integration tests (Exercise, Routine, Volume endpoints)
 
-**Learning goals:** Business logic in service classes, unit testing with JUnit 5, test-driven development, separation of concerns
+**Learning goals:** Business logic in service classes, unit testing with JUnit 5, test-driven development, separation of concerns, `@SpringBootTest` integration testing with `TestRestTemplate`
 
 ---
 
@@ -185,10 +186,10 @@ Enable cross-device sync via iCloud Drive.
 
 ## Current Status
 
-**Active Phase:** All backend phases (1–5) COMPLETE. Effectiveness enum refactoring COMPLETE. Ready to begin Phase 6 (React Frontend Setup).
+**Active Phase:** All backend phases (1–5) COMPLETE. Effectiveness enum refactoring COMPLETE. Black-box API tests COMPLETE. Ready to begin Phase 6 (React Frontend Setup).
 
-**What's done:** Full backend complete. REST API for exercises, routines, and volume calculations. Unit tests passing. All entities use UUIDs. Muscle group effectiveness uses a type-safe `Effectiveness` enum (ZERO/LOW/MEDIUM/HIGH/FULL) instead of raw integers.
+**What's done:** Full backend complete. REST API for exercises, routines, and volume calculations. All entities use UUIDs. Muscle group effectiveness uses a type-safe `Effectiveness` enum. Integration tests verify all endpoints as a black box (22 tests total).
 
 **Next step:** Phase 6 — Bootstrap the React frontend with Vite, TypeScript, Tailwind, and shadcn/ui.
 
-**Last Updated:** 2026-05-18
+**Last Updated:** 2026-05-19
