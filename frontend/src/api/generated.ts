@@ -7,10 +7,12 @@
 import type {
   AddExerciseToRoutineDto,
   CreateExerciseDto,
+  CreateProgramDto,
   CreateRoutineDto,
   ExerciseDto,
   GetWeeklyVolumeParams,
   MuscleGroupVolumeDto,
+  ProgramDto,
   RoutineDto
 } from './model';
 
@@ -105,6 +107,106 @@ export const getDeleteRoutineUrl = (id: string,) => {
 export const deleteRoutine = async (id: string, options?: RequestInit): Promise<deleteRoutineResponse> => {
 
   return customFetch<deleteRoutineResponse>(getDeleteRoutineUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type getProgramByIdResponse200 = {
+  data: ProgramDto
+  status: 200
+}
+
+export type getProgramByIdResponseSuccess = (getProgramByIdResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getProgramByIdResponse = (getProgramByIdResponseSuccess)
+
+export const getGetProgramByIdUrl = (id: string,) => {
+
+
+
+
+  return `/api/programs/${id}`
+}
+
+export const getProgramById = async (id: string, options?: RequestInit): Promise<getProgramByIdResponse> => {
+
+  return customFetch<getProgramByIdResponse>(getGetProgramByIdUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type updateProgramResponse200 = {
+  data: ProgramDto
+  status: 200
+}
+
+export type updateProgramResponseSuccess = (updateProgramResponse200) & {
+  headers: Headers;
+};
+;
+
+export type updateProgramResponse = (updateProgramResponseSuccess)
+
+export const getUpdateProgramUrl = (id: string,) => {
+
+
+
+
+  return `/api/programs/${id}`
+}
+
+export const updateProgram = async (id: string,
+    createProgramDto: CreateProgramDto, options?: RequestInit): Promise<updateProgramResponse> => {
+
+  return customFetch<updateProgramResponse>(getUpdateProgramUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(createProgramDto)
+  }
+);}
+
+
+
+export type deleteProgramResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteProgramResponseSuccess = (deleteProgramResponse204) & {
+  headers: Headers;
+};
+;
+
+export type deleteProgramResponse = (deleteProgramResponseSuccess)
+
+export const getDeleteProgramUrl = (id: string,) => {
+
+
+
+
+  return `/api/programs/${id}`
+}
+
+export const deleteProgram = async (id: string, options?: RequestInit): Promise<deleteProgramResponse> => {
+
+  return customFetch<deleteProgramResponse>(getDeleteProgramUrl(id),
   {
     ...options,
     method: 'DELETE'
@@ -315,6 +417,142 @@ export const addExerciseToRoutine = async (id: string,
 
 
 
+export type getProgramsResponse200 = {
+  data: ProgramDto[]
+  status: 200
+}
+
+export type getProgramsResponseSuccess = (getProgramsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getProgramsResponse = (getProgramsResponseSuccess)
+
+export const getGetProgramsUrl = () => {
+
+
+
+
+  return `/api/programs`
+}
+
+export const getPrograms = async ( options?: RequestInit): Promise<getProgramsResponse> => {
+
+  return customFetch<getProgramsResponse>(getGetProgramsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type createProgramResponse201 = {
+  data: ProgramDto
+  status: 201
+}
+
+export type createProgramResponseSuccess = (createProgramResponse201) & {
+  headers: Headers;
+};
+;
+
+export type createProgramResponse = (createProgramResponseSuccess)
+
+export const getCreateProgramUrl = () => {
+
+
+
+
+  return `/api/programs`
+}
+
+export const createProgram = async (createProgramDto: CreateProgramDto, options?: RequestInit): Promise<createProgramResponse> => {
+
+  return customFetch<createProgramResponse>(getCreateProgramUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(createProgramDto)
+  }
+);}
+
+
+
+export type addRoutineToProgramResponse201 = {
+  data: ProgramDto
+  status: 201
+}
+
+export type addRoutineToProgramResponseSuccess = (addRoutineToProgramResponse201) & {
+  headers: Headers;
+};
+;
+
+export type addRoutineToProgramResponse = (addRoutineToProgramResponseSuccess)
+
+export const getAddRoutineToProgramUrl = (id: string,
+    routineId: string,) => {
+
+
+
+
+  return `/api/programs/${id}/routines/${routineId}`
+}
+
+export const addRoutineToProgram = async (id: string,
+    routineId: string, options?: RequestInit): Promise<addRoutineToProgramResponse> => {
+
+  return customFetch<addRoutineToProgramResponse>(getAddRoutineToProgramUrl(id,routineId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type removeRoutineFromProgramResponse204 = {
+  data: void
+  status: 204
+}
+
+export type removeRoutineFromProgramResponseSuccess = (removeRoutineFromProgramResponse204) & {
+  headers: Headers;
+};
+;
+
+export type removeRoutineFromProgramResponse = (removeRoutineFromProgramResponseSuccess)
+
+export const getRemoveRoutineFromProgramUrl = (id: string,
+    routineId: string,) => {
+
+
+
+
+  return `/api/programs/${id}/routines/${routineId}`
+}
+
+export const removeRoutineFromProgram = async (id: string,
+    routineId: string, options?: RequestInit): Promise<removeRoutineFromProgramResponse> => {
+
+  return customFetch<removeRoutineFromProgramResponse>(getRemoveRoutineFromProgramUrl(id,routineId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
 export type getExercisesResponse200 = {
   data: ExerciseDto[]
   status: 200
@@ -444,6 +682,39 @@ export const getGetRoutineVolumeUrl = (id: string,) => {
 export const getRoutineVolume = async (id: string, options?: RequestInit): Promise<getRoutineVolumeResponse> => {
 
   return customFetch<getRoutineVolumeResponse>(getGetRoutineVolumeUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getProgramVolumeResponse200 = {
+  data: MuscleGroupVolumeDto[]
+  status: 200
+}
+
+export type getProgramVolumeResponseSuccess = (getProgramVolumeResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getProgramVolumeResponse = (getProgramVolumeResponseSuccess)
+
+export const getGetProgramVolumeUrl = (id: string,) => {
+
+
+
+
+  return `/api/programs/${id}/volume`
+}
+
+export const getProgramVolume = async (id: string, options?: RequestInit): Promise<getProgramVolumeResponse> => {
+
+  return customFetch<getProgramVolumeResponse>(getGetProgramVolumeUrl(id),
   {
     ...options,
     method: 'GET'

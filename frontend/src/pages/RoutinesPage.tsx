@@ -9,7 +9,6 @@ import {
   removeExerciseFromRoutine,
   getExercises,
   getRoutineVolume,
-  getWeeklyVolume,
 } from "@/api/generated";
 import type { RoutineDto, ExerciseDto, MuscleGroupVolumeDto } from "@/api/model";
 import { Button } from "@/components/ui/button";
@@ -119,64 +118,6 @@ function VolumeIndicator({ routineId, exerciseCount, version }: { routineId: str
                 />
               </div>
               <span className="w-[40px] shrink-0 text-right text-[11px] tabular-nums font-medium text-foreground/70">
-                {(vol.volume ?? 0).toFixed(1)}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function TotalVolumeOverview({ routines, version }: { routines: RoutineDto[]; version: number }) {
-  const [volumes, setVolumes] = useState<MuscleGroupVolumeDto[]>([]);
-  const [loaded, setLoaded] = useState(false);
-
-  const routineIds = routines.map((r) => r.id ?? "").filter(Boolean);
-  const hasExercises = routines.some((r) => (r.exercises?.length ?? 0) > 0);
-
-  useEffect(() => {
-    if (routineIds.length === 0 || !hasExercises) {
-      setVolumes([]);
-      setLoaded(true);
-      return;
-    }
-    getWeeklyVolume({ routineIds })
-      .then((res) => setVolumes(res.data))
-      .finally(() => setLoaded(true));
-  }, [routineIds.join(","), hasExercises, version]);
-
-  if (!loaded || volumes.length === 0) return null;
-
-  const maxVolume = Math.max(...volumes.map((v) => v.volume ?? 0), 1);
-  const totalVolume = volumes.reduce((sum, v) => sum + (v.volume ?? 0), 0);
-  if (totalVolume === 0) return null;
-
-  const sorted = [...volumes].sort((a, b) => (b.volume ?? 0) - (a.volume ?? 0));
-
-  return (
-    <div className="space-y-3">
-      <div className="flex items-baseline justify-between">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Weekly Total</h3>
-        <span className="text-xs tabular-nums text-muted-foreground">{totalVolume.toFixed(1)} sets</span>
-      </div>
-      <div className="space-y-1">
-        {sorted.map((vol) => {
-          const pct = ((vol.volume ?? 0) / maxVolume) * 100;
-          const color = MUSCLE_GROUP_COLORS[vol.muscleGroup ?? ""] ?? "bg-gray-400";
-          return (
-            <div key={vol.muscleGroup} className="flex items-center gap-1.5">
-              <span className="w-[72px] shrink-0 text-[10px] text-muted-foreground truncate">
-                {formatMuscleGroup(vol.muscleGroup ?? "")}
-              </span>
-              <div className="flex-1 h-1.5 rounded-full bg-muted overflow-hidden">
-                <div
-                  className={`h-full rounded-full ${color} transition-all duration-500 ease-out`}
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-              <span className="w-[32px] shrink-0 text-right text-[10px] tabular-nums text-muted-foreground">
                 {(vol.volume ?? 0).toFixed(1)}
               </span>
             </div>
@@ -303,8 +244,7 @@ export function RoutinesPage() {
       )}
 
       {routines.length > 0 && (
-        <div className="flex gap-8 items-start">
-          <div className="flex-1 min-w-0 space-y-4">
+        <div className="space-y-4">
         {routines.map((routine) => (
           <div key={routine.id} className="rounded-xl border bg-card overflow-hidden">
             <div className="flex items-center justify-between border-b px-5 py-4">
@@ -526,11 +466,6 @@ export function RoutinesPage() {
             />
           </div>
         ))}
-          </div>
-
-          <aside className="sticky top-0 w-[200px] shrink-0 pt-1">
-            <TotalVolumeOverview routines={routines} version={volumeVersion} />
-          </aside>
         </div>
       )}
     </div>
