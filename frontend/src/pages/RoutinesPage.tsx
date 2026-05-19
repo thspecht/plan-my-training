@@ -10,7 +10,7 @@ import {
   getExercises,
   getRoutineVolume,
 } from "@/api/generated";
-import type { RoutineDto, ExerciseDto, MuscleGroupVolumeDto } from "@/api/model";
+import type { RoutineDto, ExerciseDto, MuscleGroupVolumeDto, RoutineExerciseDto } from "@/api/model";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -28,7 +28,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Plus, Trash2, BarChart3, X, Pencil, Check, RotateCcw } from "lucide-react";
+import { Plus, Trash2, BarChart3, X, Pencil, Check, RotateCcw, Dumbbell } from "lucide-react";
+import { MuscleGroupIcon } from "@/components/MuscleGroupIcon";
 
 const MUSCLE_GROUP_COLORS: Record<string, string> = {
   CHEST: "bg-rose-500",
@@ -48,22 +49,22 @@ const MUSCLE_GROUP_COLORS: Record<string, string> = {
   ABS: "bg-pink-400",
 };
 
-const MUSCLE_GROUP_TILE_COLORS: Record<string, { active: string; dot: string }> = {
-  CHEST: { active: "bg-rose-500/15 text-rose-700 ring-rose-500/30", dot: "bg-rose-500" },
-  BACK: { active: "bg-sky-500/15 text-sky-700 ring-sky-500/30", dot: "bg-sky-500" },
-  LATS: { active: "bg-sky-400/15 text-sky-600 ring-sky-400/30", dot: "bg-sky-400" },
-  QUADS: { active: "bg-emerald-500/15 text-emerald-700 ring-emerald-500/30", dot: "bg-emerald-500" },
-  HAMSTRINGS: { active: "bg-emerald-400/15 text-emerald-600 ring-emerald-400/30", dot: "bg-emerald-400" },
-  GLUTES: { active: "bg-teal-500/15 text-teal-700 ring-teal-500/30", dot: "bg-teal-500" },
-  CALVES: { active: "bg-teal-400/15 text-teal-600 ring-teal-400/30", dot: "bg-teal-400" },
-  FRONT_DELT: { active: "bg-violet-500/15 text-violet-700 ring-violet-500/30", dot: "bg-violet-500" },
-  SIDE_DELT: { active: "bg-violet-400/15 text-violet-600 ring-violet-400/30", dot: "bg-violet-400" },
-  REAR_DELT: { active: "bg-violet-300/15 text-violet-500 ring-violet-300/30", dot: "bg-violet-300" },
-  BICEPS: { active: "bg-amber-500/15 text-amber-700 ring-amber-500/30", dot: "bg-amber-500" },
-  TRICEPS: { active: "bg-amber-400/15 text-amber-600 ring-amber-400/30", dot: "bg-amber-400" },
-  FOREARMS: { active: "bg-orange-400/15 text-orange-600 ring-orange-400/30", dot: "bg-orange-400" },
-  TRAPS: { active: "bg-indigo-400/15 text-indigo-600 ring-indigo-400/30", dot: "bg-indigo-400" },
-  ABS: { active: "bg-pink-400/15 text-pink-600 ring-pink-400/30", dot: "bg-pink-400" },
+const MUSCLE_GROUP_TILE_COLORS: Record<string, { active: string; dot: string; icon: string }> = {
+  CHEST: { active: "bg-rose-500/15 text-rose-700 ring-rose-500/30", dot: "bg-rose-500", icon: "text-rose-500" },
+  BACK: { active: "bg-sky-500/15 text-sky-700 ring-sky-500/30", dot: "bg-sky-500", icon: "text-sky-500" },
+  LATS: { active: "bg-sky-400/15 text-sky-600 ring-sky-400/30", dot: "bg-sky-400", icon: "text-sky-400" },
+  QUADS: { active: "bg-emerald-500/15 text-emerald-700 ring-emerald-500/30", dot: "bg-emerald-500", icon: "text-emerald-500" },
+  HAMSTRINGS: { active: "bg-emerald-400/15 text-emerald-600 ring-emerald-400/30", dot: "bg-emerald-400", icon: "text-emerald-400" },
+  GLUTES: { active: "bg-teal-500/15 text-teal-700 ring-teal-500/30", dot: "bg-teal-500", icon: "text-teal-500" },
+  CALVES: { active: "bg-teal-400/15 text-teal-600 ring-teal-400/30", dot: "bg-teal-400", icon: "text-teal-400" },
+  FRONT_DELT: { active: "bg-violet-500/15 text-violet-700 ring-violet-500/30", dot: "bg-violet-500", icon: "text-violet-500" },
+  SIDE_DELT: { active: "bg-violet-400/15 text-violet-600 ring-violet-400/30", dot: "bg-violet-400", icon: "text-violet-400" },
+  REAR_DELT: { active: "bg-violet-300/15 text-violet-500 ring-violet-300/30", dot: "bg-violet-300", icon: "text-violet-300" },
+  BICEPS: { active: "bg-amber-500/15 text-amber-700 ring-amber-500/30", dot: "bg-amber-500", icon: "text-amber-500" },
+  TRICEPS: { active: "bg-amber-400/15 text-amber-600 ring-amber-400/30", dot: "bg-amber-400", icon: "text-amber-400" },
+  FOREARMS: { active: "bg-orange-400/15 text-orange-600 ring-orange-400/30", dot: "bg-orange-400", icon: "text-orange-400" },
+  TRAPS: { active: "bg-indigo-400/15 text-indigo-600 ring-indigo-400/30", dot: "bg-indigo-400", icon: "text-indigo-400" },
+  ABS: { active: "bg-pink-400/15 text-pink-600 ring-pink-400/30", dot: "bg-pink-400", icon: "text-pink-400" },
 };
 
 const ALL_MUSCLE_GROUPS = Object.keys(MUSCLE_GROUP_COLORS);
@@ -73,6 +74,48 @@ function formatMuscleGroup(name: string): string {
     .replace(/_/g, " ")
     .toLowerCase()
     .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function formatEquipment(name: string): string {
+  return name
+    .replace(/_/g, " ")
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function EquipmentSummary({ exercises, routineExercises }: { exercises: ExerciseDto[]; routineExercises: RoutineExerciseDto[] }) {
+  if (routineExercises.length === 0) return null;
+
+  const neededEquipment = new Set<string>();
+  for (const re of routineExercises) {
+    const exerciseData = exercises.find((ex) => ex.id === re.exerciseId);
+    if (exerciseData?.equipment) {
+      neededEquipment.add(exerciseData.equipment);
+    }
+  }
+
+  if (neededEquipment.size === 0) return null;
+
+  const sorted = [...neededEquipment].sort();
+
+  return (
+    <div className="border-t px-5 py-3">
+      <div className="flex items-center gap-2">
+        <Dumbbell className="h-3.5 w-3.5 text-muted-foreground" />
+        <span className="text-xs font-medium text-muted-foreground">Equipment:</span>
+        <div className="flex flex-wrap gap-1.5">
+          {sorted.map((eq) => (
+            <span
+              key={eq}
+              className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
+            >
+              {formatEquipment(eq)}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function VolumeIndicator({ routineId, exerciseCount, version }: { routineId: string; exerciseCount: number; version: number }) {
@@ -351,7 +394,7 @@ export function RoutinesPage() {
                                     : "bg-muted/50 text-muted-foreground ring-transparent hover:bg-muted"
                                 }`}
                               >
-                                <span className={`h-1.5 w-1.5 rounded-full ${tileColor.dot}`} />
+                                <MuscleGroupIcon muscleGroup={mg} size={20} className={tileColor.icon} />
                                 {formatMuscleGroup(mg)}
                               </button>
                             );
@@ -436,28 +479,40 @@ export function RoutinesPage() {
                 </p>
               ) : (
                 <div className="divide-y">
-                  {routine.exercises.map((re) => (
-                    <div
-                      key={re.id}
-                      className="flex items-center justify-between py-2.5"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="font-medium text-sm">{re.exerciseName}</span>
-                        <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                          {re.sets} &times; {re.reps}
-                        </span>
-                      </div>
-                      <button
-                        className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-                        onClick={() => handleRemoveExercise(routine.id ?? "", re.id ?? "")}
+                  {routine.exercises.map((re) => {
+                    const exerciseData = exercises.find((ex) => ex.id === re.exerciseId);
+                    return (
+                      <div
+                        key={re.id}
+                        className="flex items-center justify-between py-2.5"
                       >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  ))}
+                        <div className="flex items-center gap-3">
+                          <div>
+                            <span className="font-medium text-sm">{re.exerciseName}</span>
+                            {exerciseData?.equipment && (
+                              <p className="text-[11px] text-muted-foreground">
+                                {formatEquipment(exerciseData.equipment)}
+                              </p>
+                            )}
+                          </div>
+                          <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                            {re.sets} &times; {re.reps}
+                          </span>
+                        </div>
+                        <button
+                          className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                          onClick={() => handleRemoveExercise(routine.id ?? "", re.id ?? "")}
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
+
+            <EquipmentSummary exercises={exercises} routineExercises={routine.exercises ?? []} />
 
             <VolumeIndicator
               routineId={routine.id ?? ""}

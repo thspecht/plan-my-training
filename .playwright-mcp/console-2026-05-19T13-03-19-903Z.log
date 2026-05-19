@@ -1,0 +1,8 @@
+[     114ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=4fb1b8a5:14336
+[     132ms] [WARNING] No routes matched location "/exercises"  @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=4fb1b8a5:163
+[     132ms] [WARNING] No routes matched location "/exercises"  @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=4fb1b8a5:163
+[   23384ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=4fb1b8a5:14336
+[   23405ms] [WARNING] No routes matched location "/exercises"  @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=4fb1b8a5:163
+[   23405ms] [WARNING] No routes matched location "/exercises"  @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=4fb1b8a5:163
+[   33668ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:968
+[   48714ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2:0

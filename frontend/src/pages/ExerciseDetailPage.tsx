@@ -5,6 +5,7 @@ import type {
   MuscleGroupRatingDto,
   MuscleGroupRatingDtoMuscleGroup,
   MuscleGroupRatingDtoEffectiveness,
+  ExerciseDtoEquipment,
 } from "@/api/model";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,6 +28,10 @@ const EFFECTIVENESS_VALUES: MuscleGroupRatingDtoEffectiveness[] = [
   "FULL", "HIGH", "MEDIUM", "LOW", "ZERO",
 ];
 
+const EQUIPMENT_VALUES: ExerciseDtoEquipment[] = [
+  "BARBELL", "DUMBBELL", "CABLE", "MACHINE", "BODYWEIGHT", "EZ_BAR",
+];
+
 const EFFECTIVENESS_BAR_COLORS: Record<string, string> = {
   FULL: "bg-emerald-500",
   HIGH: "bg-sky-500",
@@ -41,15 +46,18 @@ export function ExerciseDetailPage() {
   const isNew = id === "new";
 
   const [name, setName] = useState("");
+  const [equipment, setEquipment] = useState<ExerciseDtoEquipment>("BARBELL");
   const [muscleGroups, setMuscleGroups] = useState<MuscleGroupRatingDto[]>([]);
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
   const [originalName, setOriginalName] = useState("");
+  const [originalEquipment, setOriginalEquipment] = useState<ExerciseDtoEquipment>("BARBELL");
   const [originalMuscleGroups, setOriginalMuscleGroups] = useState<MuscleGroupRatingDto[]>([]);
 
   const isDirty = isNew
     ? true
     : name !== originalName ||
+      equipment !== originalEquipment ||
       JSON.stringify(muscleGroups) !== JSON.stringify(originalMuscleGroups);
 
   useEffect(() => {
@@ -57,8 +65,10 @@ export function ExerciseDetailPage() {
       getExerciseById(id)
         .then((res) => {
           setName(res.data.name ?? "");
+          setEquipment(res.data.equipment ?? "BARBELL");
           setMuscleGroups(res.data.muscleGroups ?? []);
           setOriginalName(res.data.name ?? "");
+          setOriginalEquipment(res.data.equipment ?? "BARBELL");
           setOriginalMuscleGroups(res.data.muscleGroups ?? []);
         })
         .catch(() => navigate("/"))
@@ -89,13 +99,15 @@ export function ExerciseDetailPage() {
     setSaving(true);
     try {
       if (isNew) {
-        await createExercise({ name, muscleGroups });
+        await createExercise({ name, equipment, muscleGroups });
         navigate("/");
       } else if (id) {
-        const res = await updateExercise(id, { name, muscleGroups });
+        const res = await updateExercise(id, { name, equipment, muscleGroups });
         setName(res.data.name ?? "");
+        setEquipment(res.data.equipment ?? "BARBELL");
         setMuscleGroups(res.data.muscleGroups ?? []);
         setOriginalName(res.data.name ?? "");
+        setOriginalEquipment(res.data.equipment ?? "BARBELL");
         setOriginalMuscleGroups(res.data.muscleGroups ?? []);
       }
     } finally {
@@ -143,7 +155,7 @@ export function ExerciseDetailPage() {
 
       <section className="space-y-4">
         <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Details</h2>
-        <div className="rounded-xl border bg-card p-5">
+        <div className="rounded-xl border bg-card p-5 space-y-4">
           <div className="space-y-2">
             <Label htmlFor="name">Exercise Name</Label>
             <Input
@@ -153,6 +165,24 @@ export function ExerciseDetailPage() {
               placeholder="e.g. Bench Press"
               className="max-w-sm"
             />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="equipment">Equipment</Label>
+            <Select
+              value={equipment}
+              onValueChange={(v) => v && setEquipment(v as ExerciseDtoEquipment)}
+            >
+              <SelectTrigger id="equipment" className="max-w-sm">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {EQUIPMENT_VALUES.map((e) => (
+                  <SelectItem key={e} value={e}>
+                    {formatEquipment(e)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
         </div>
       </section>
@@ -281,4 +311,11 @@ function effectivenessToPercent(effectiveness: string | undefined): string {
     case "LOW": return "25%";
     default: return "0%";
   }
+}
+
+function formatEquipment(name: string): string {
+  return name
+    .replace(/_/g, " ")
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase());
 }
