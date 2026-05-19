@@ -1,3 +1,6 @@
+server:
+  port: 9090
+
 spring:
   datasource:
     url: ${DATASOURCE_URL:jdbc:sqlite:planmytraining.db}

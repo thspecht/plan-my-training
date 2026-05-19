@@ -3,7 +3,7 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-echo "=== Starting Backend (Spring Boot on :8080) ==="
+echo "=== Starting Backend (Spring Boot on :9090) ==="
 cd "$SCRIPT_DIR/backend"
 ./gradlew bootRun &
 BACKEND_PID=$!
@@ -24,7 +24,7 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 echo ""
-echo "  Backend:  http://localhost:8080"
+echo "  Backend:  http://localhost:9090"
 echo "  Frontend: http://localhost:5173"
 echo ""
 echo "Press Ctrl+C to stop both."

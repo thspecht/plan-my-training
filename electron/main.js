@@ -5,7 +5,7 @@ const { spawn } = require("child_process");
 let mainWindow = null;
 let backendProcess = null;
 
-const BACKEND_PORT = 8080;
+const BACKEND_PORT = 9090;
 const BACKEND_URL = `http://localhost:${BACKEND_PORT}`;
 const isDev = !app.isPackaged;
 
