@@ -215,12 +215,12 @@ export function RoutinesPage() {
     setVolumeVersion((v) => v + 1);
   }
 
-  async function handleRemoveExercise(routineId: string, exerciseId: string) {
-    await removeExerciseFromRoutine(routineId, exerciseId);
+  async function handleRemoveExercise(routineId: string, routineExerciseId: string) {
+    await removeExerciseFromRoutine(routineId, routineExerciseId);
     setRoutines(
       routines.map((r) =>
         r.id === routineId
-          ? { ...r, exercises: r.exercises?.filter((e) => e.exerciseId !== exerciseId) }
+          ? { ...r, exercises: r.exercises?.filter((e) => e.id !== routineExerciseId) }
           : r
       )
     );
@@ -375,7 +375,7 @@ export function RoutinesPage() {
                       </div>
                       <button
                         className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-                        onClick={() => handleRemoveExercise(routine.id ?? "", re.exerciseId ?? "")}
+                        onClick={() => handleRemoveExercise(routine.id ?? "", re.id ?? "")}
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
