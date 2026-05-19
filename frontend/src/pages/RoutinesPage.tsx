@@ -11,7 +11,6 @@ import {
 import type { RoutineDto, ExerciseDto } from "@/api/model";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -27,6 +26,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
+import { Plus, Trash2, BarChart3, X } from "lucide-react";
 
 export function RoutinesPage() {
   const navigate = useNavigate();
@@ -85,11 +85,20 @@ export function RoutinesPage() {
     );
   }
 
-  if (loading) return <p className="text-muted-foreground">Loading routines...</p>;
+  if (loading) {
+    return (
+      <div className="space-y-4">
+        <div className="h-8 w-48 animate-pulse rounded-md bg-muted" />
+        {Array.from({ length: 3 }).map((_, i) => (
+          <div key={i} className="h-40 animate-pulse rounded-xl bg-muted" />
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold tracking-tight">Routines</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Routines</h1>
 
       <div className="flex gap-3">
         <Input
@@ -99,33 +108,39 @@ export function RoutinesPage() {
           className="max-w-xs"
           onKeyDown={(e) => e.key === "Enter" && handleCreateRoutine()}
         />
-        <Button onClick={handleCreateRoutine} disabled={!newRoutineName.trim()}>
+        <Button onClick={handleCreateRoutine} disabled={!newRoutineName.trim()} size="sm" className="gap-1.5">
+          <Plus className="h-4 w-4" />
           Create
         </Button>
       </div>
 
       {routines.length === 0 && (
-        <p className="text-muted-foreground">No routines yet. Create one above.</p>
+        <div className="rounded-xl border border-dashed bg-card p-12 text-center">
+          <p className="text-muted-foreground">No routines yet. Create your first one above.</p>
+        </div>
       )}
 
       <div className="space-y-4">
         {routines.map((routine) => (
-          <Card key={routine.id}>
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>{routine.name}</CardTitle>
-              <div className="flex gap-2">
+          <div key={routine.id} className="rounded-xl border bg-card overflow-hidden">
+            <div className="flex items-center justify-between border-b px-5 py-4">
+              <h3 className="font-semibold">{routine.name}</h3>
+              <div className="flex items-center gap-2">
                 <Button
-                  variant="outline"
+                  variant="ghost"
                   size="sm"
+                  className="gap-1.5 text-muted-foreground"
                   onClick={() => navigate(`/volume?routineId=${routine.id}`)}
                 >
+                  <BarChart3 className="h-3.5 w-3.5" />
                   Volume
                 </Button>
                 <Dialog
                   open={addingTo === routine.id}
                   onOpenChange={(open) => setAddingTo(open ? routine.id ?? null : null)}
                 >
-                  <DialogTrigger render={<Button variant="outline" size="sm" />}>
+                  <DialogTrigger render={<Button variant="outline" size="sm" className="gap-1.5" />}>
+                    <Plus className="h-3.5 w-3.5" />
                     Add Exercise
                   </DialogTrigger>
                   <DialogContent>
@@ -173,50 +188,52 @@ export function RoutinesPage() {
                         disabled={!selectedExercise}
                         className="w-full"
                       >
-                        Add
+                        Add to Routine
                       </Button>
                     </div>
                   </DialogContent>
                 </Dialog>
                 <Button
-                  variant="destructive"
+                  variant="ghost"
                   size="sm"
+                  className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                   onClick={() => handleDeleteRoutine(routine.id ?? "")}
                 >
-                  Delete
+                  <Trash2 className="h-3.5 w-3.5" />
                 </Button>
               </div>
-            </CardHeader>
-            <CardContent>
-              {(!routine.exercises || routine.exercises.length === 0) && (
-                <p className="text-muted-foreground text-sm">No exercises added yet</p>
-              )}
-              {routine.exercises && routine.exercises.length > 0 && (
-                <div className="space-y-2">
+            </div>
+
+            <div className="px-5 py-3">
+              {(!routine.exercises || routine.exercises.length === 0) ? (
+                <p className="py-4 text-center text-sm text-muted-foreground">
+                  No exercises added yet
+                </p>
+              ) : (
+                <div className="divide-y">
                   {routine.exercises.map((re) => (
                     <div
                       key={re.id}
-                      className="flex items-center justify-between rounded-md border p-3"
+                      className="flex items-center justify-between py-2.5"
                     >
-                      <div>
-                        <span className="font-medium">{re.exerciseName}</span>
-                        <span className="text-muted-foreground ml-2 text-sm">
-                          {re.sets} × {re.reps}
+                      <div className="flex items-center gap-3">
+                        <span className="font-medium text-sm">{re.exerciseName}</span>
+                        <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                          {re.sets} &times; {re.reps}
                         </span>
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
+                      <button
+                        className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
                         onClick={() => handleRemoveExercise(routine.id ?? "", re.exerciseId ?? "")}
                       >
-                        Remove
-                      </Button>
+                        <X className="h-3.5 w-3.5" />
+                      </button>
                     </div>
                   ))}
                 </div>
               )}
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         ))}
       </div>
     </div>

@@ -9,7 +9,6 @@ import type {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Select,
   SelectContent,
@@ -17,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ArrowLeft, Plus, Trash2, X } from "lucide-react";
 
 const MUSCLE_GROUPS: MuscleGroupRatingDtoMuscleGroup[] = [
   "CHEST", "BACK", "LATS", "QUADS", "HAMSTRINGS", "GLUTES", "CALVES",
@@ -26,6 +26,14 @@ const MUSCLE_GROUPS: MuscleGroupRatingDtoMuscleGroup[] = [
 const EFFECTIVENESS_VALUES: MuscleGroupRatingDtoEffectiveness[] = [
   "FULL", "HIGH", "MEDIUM", "LOW", "ZERO",
 ];
+
+const EFFECTIVENESS_BAR_COLORS: Record<string, string> = {
+  FULL: "bg-emerald-500",
+  HIGH: "bg-sky-500",
+  MEDIUM: "bg-amber-500",
+  LOW: "bg-orange-400",
+  ZERO: "bg-gray-300",
+};
 
 export function ExerciseDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -84,122 +92,156 @@ export function ExerciseDetailPage() {
     navigate("/");
   }
 
-  if (loading) return <p className="text-muted-foreground">Loading...</p>;
+  if (loading) {
+    return (
+      <div className="max-w-2xl space-y-4">
+        <div className="h-8 w-64 animate-pulse rounded-md bg-muted" />
+        <div className="h-48 animate-pulse rounded-xl bg-muted" />
+        <div className="h-64 animate-pulse rounded-xl bg-muted" />
+      </div>
+    );
+  }
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-2xl space-y-8">
+      <button
+        onClick={() => navigate("/")}
+        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        Back to exercises
+      </button>
+
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight">
+        <h1 className="text-2xl font-semibold tracking-tight">
           {isNew ? "New Exercise" : name}
         </h1>
         {!isNew && (
-          <Button variant="destructive" onClick={handleDelete}>
+          <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive hover:bg-destructive/10" onClick={handleDelete}>
+            <Trash2 className="h-4 w-4 mr-1.5" />
             Delete
           </Button>
         )}
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Details</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
+      <section className="space-y-4">
+        <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Details</h2>
+        <div className="rounded-xl border bg-card p-5">
           <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name">Exercise Name</Label>
             <Input
               id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Exercise name"
+              placeholder="e.g. Bench Press"
               disabled={!isNew}
+              className="max-w-sm"
             />
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>Muscle Groups</CardTitle>
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Muscle Groups</h2>
           {isNew && (
             <Button
               variant="outline"
               size="sm"
               onClick={addMuscleGroup}
               disabled={muscleGroups.length >= MUSCLE_GROUPS.length}
+              className="gap-1.5"
             >
+              <Plus className="h-3.5 w-3.5" />
               Add
             </Button>
           )}
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {muscleGroups.length === 0 && (
-            <p className="text-muted-foreground text-sm">No muscle groups assigned</p>
-          )}
-          {muscleGroups.map((mg, index) => (
-            <div key={index} className="flex items-center gap-3">
-              <Select
-                value={mg.muscleGroup}
-                onValueChange={(v) => v && updateMuscleGroup(index, "muscleGroup", v)}
-                disabled={!isNew}
-              >
-                <SelectTrigger className="w-[180px]">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {MUSCLE_GROUPS.map((g) => (
-                    <SelectItem key={g} value={g}>
-                      {formatMuscleGroup(g)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+        </div>
 
-              <Select
-                value={mg.effectiveness}
-                onValueChange={(v) => v && updateMuscleGroup(index, "effectiveness", v)}
-                disabled={!isNew}
-              >
-                <SelectTrigger className="w-[130px]">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {EFFECTIVENESS_VALUES.map((e) => (
-                    <SelectItem key={e} value={e}>
-                      {e}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
+        <div className="rounded-xl border bg-card">
+          {muscleGroups.length === 0 ? (
+            <div className="p-8 text-center">
+              <p className="text-sm text-muted-foreground">No muscle groups assigned yet</p>
               {isNew && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => removeMuscleGroup(index)}
-                >
-                  Remove
+                <Button variant="outline" size="sm" onClick={addMuscleGroup} className="mt-3 gap-1.5">
+                  <Plus className="h-3.5 w-3.5" />
+                  Add muscle group
                 </Button>
               )}
             </div>
-          ))}
-        </CardContent>
-      </Card>
+          ) : (
+            <div className="divide-y">
+              {muscleGroups.map((mg, index) => (
+                <div key={index} className="flex items-center gap-4 px-5 py-3">
+                  <Select
+                    value={mg.muscleGroup}
+                    onValueChange={(v) => v && updateMuscleGroup(index, "muscleGroup", v)}
+                    disabled={!isNew}
+                  >
+                    <SelectTrigger className="w-[180px]">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {MUSCLE_GROUPS.map((g) => (
+                        <SelectItem key={g} value={g}>
+                          {formatMuscleGroup(g)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+
+                  <div className="flex flex-1 items-center gap-3">
+                    <Select
+                      value={mg.effectiveness}
+                      onValueChange={(v) => v && updateMuscleGroup(index, "effectiveness", v)}
+                      disabled={!isNew}
+                    >
+                      <SelectTrigger className="w-[120px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {EFFECTIVENESS_VALUES.map((e) => (
+                          <SelectItem key={e} value={e}>
+                            {e.charAt(0) + e.slice(1).toLowerCase()}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+
+                    <div className="hidden sm:flex flex-1 items-center gap-2">
+                      <div className="h-2 flex-1 rounded-full bg-muted overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all ${EFFECTIVENESS_BAR_COLORS[mg.effectiveness ?? "ZERO"]}`}
+                          style={{ width: effectivenessToPercent(mg.effectiveness) }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {isNew && (
+                    <button
+                      onClick={() => removeMuscleGroup(index)}
+                      className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
 
       {isNew && (
-        <div className="flex gap-3">
+        <div className="flex gap-3 pt-2">
           <Button onClick={handleSave} disabled={saving || !name.trim() || muscleGroups.length === 0}>
-            {saving ? "Saving..." : "Create Exercise"}
+            {saving ? "Creating..." : "Create Exercise"}
           </Button>
-          <Button variant="outline" onClick={() => navigate("/")}>
+          <Button variant="ghost" onClick={() => navigate("/")}>
             Cancel
           </Button>
         </div>
-      )}
-
-      {!isNew && (
-        <Button variant="outline" onClick={() => navigate("/")}>
-          Back to Exercises
-        </Button>
       )}
     </div>
   );
@@ -210,4 +252,14 @@ function formatMuscleGroup(name: string): string {
     .replace(/_/g, " ")
     .toLowerCase()
     .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function effectivenessToPercent(effectiveness: string | undefined): string {
+  switch (effectiveness) {
+    case "FULL": return "100%";
+    case "HIGH": return "75%";
+    case "MEDIUM": return "50%";
+    case "LOW": return "25%";
+    default: return "0%";
+  }
 }
