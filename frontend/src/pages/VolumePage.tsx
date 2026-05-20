@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getRoutines, getRoutineVolume, getWeeklyVolume, getVolumeLandmarks } from "@/api/generated";
-import type { RoutineDto, MuscleGroupVolumeDto, VolumeLandmarkDto } from "@/api/model";
+import { getRoutines, getPrograms, getRoutineVolume, getWeeklyVolume, getProgramVolume, getVolumeLandmarks } from "@/api/generated";
+import type { RoutineDto, ProgramDto, MuscleGroupVolumeDto, VolumeLandmarkDto } from "@/api/model";
 import { Button } from "@/components/ui/button";
 
 const MUSCLE_GROUP_COLORS: Record<string, string> = {
@@ -45,16 +45,19 @@ export function VolumePage() {
   const routineIdFromUrl = searchParams.get("routineId");
 
   const [routines, setRoutines] = useState<RoutineDto[]>([]);
+  const [programs, setPrograms] = useState<ProgramDto[]>([]);
   const [landmarks, setLandmarks] = useState<VolumeLandmarkDto[]>([]);
   const [selectedRoutineIds, setSelectedRoutineIds] = useState<string[]>([]);
+  const [selectedProgramId, setSelectedProgramId] = useState<string | null>(null);
   const [volumes, setVolumes] = useState<MuscleGroupVolumeDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [calculatingVolume, setCalculatingVolume] = useState(false);
 
   useEffect(() => {
-    Promise.all([getRoutines(), getVolumeLandmarks()])
-      .then(([routinesRes, landmarksRes]) => {
+    Promise.all([getRoutines(), getPrograms(), getVolumeLandmarks()])
+      .then(([routinesRes, programsRes, landmarksRes]) => {
         setRoutines(routinesRes.data);
+        setPrograms(programsRes.data);
         setLandmarks(landmarksRes.data);
         if (routineIdFromUrl) {
           setSelectedRoutineIds([routineIdFromUrl]);
@@ -64,6 +67,13 @@ export function VolumePage() {
   }, [routineIdFromUrl]);
 
   useEffect(() => {
+    if (selectedProgramId) {
+      setCalculatingVolume(true);
+      getProgramVolume(selectedProgramId)
+        .then((res) => setVolumes(res.data))
+        .finally(() => setCalculatingVolume(false));
+      return;
+    }
     if (selectedRoutineIds.length === 0) {
       setVolumes([]);
       return;
@@ -77,12 +87,22 @@ export function VolumePage() {
     promise
       .then((res) => setVolumes(res.data))
       .finally(() => setCalculatingVolume(false));
-  }, [selectedRoutineIds]);
+  }, [selectedRoutineIds, selectedProgramId]);
 
   function toggleRoutine(id: string) {
+    setSelectedProgramId(null);
     setSelectedRoutineIds((prev) =>
       prev.includes(id) ? prev.filter((r) => r !== id) : [...prev, id]
     );
+  }
+
+  function selectProgram(id: string) {
+    if (selectedProgramId === id) {
+      setSelectedProgramId(null);
+    } else {
+      setSelectedProgramId(id);
+      setSelectedRoutineIds([]);
+    }
   }
 
   function findLandmark(muscleGroup: string): VolumeLandmarkDto | undefined {
@@ -104,7 +124,38 @@ export function VolumePage() {
       <h1 className="text-2xl font-semibold tracking-tight">Volume Dashboard</h1>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Select Routines</h2>
+        <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Select Program</h2>
+        <div className="rounded-xl border bg-card p-5">
+          {programs.length === 0 ? (
+            <p className="text-sm text-muted-foreground">No programs created yet.</p>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              {programs.map((program) => {
+                const isSelected = selectedProgramId === program.id;
+                return (
+                  <Button
+                    key={program.id}
+                    variant={isSelected ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => selectProgram(program.id ?? "")}
+                    className={isSelected ? "" : "border-dashed"}
+                  >
+                    {program.name}
+                  </Button>
+                );
+              })}
+            </div>
+          )}
+          {selectedProgramId && (
+            <p className="text-xs text-muted-foreground mt-3">
+              Showing aggregated volume for all routines in this program
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Or Select Routines</h2>
         <div className="rounded-xl border bg-card p-5">
           {routines.length === 0 ? (
             <p className="text-sm text-muted-foreground">No routines created yet.</p>
@@ -204,15 +255,15 @@ export function VolumePage() {
         </section>
       )}
 
-      {!calculatingVolume && selectedRoutineIds.length > 0 && volumes.length === 0 && (
+      {!calculatingVolume && (selectedRoutineIds.length > 0 || selectedProgramId) && volumes.length === 0 && (
         <div className="rounded-xl border border-dashed bg-card p-12 text-center">
-          <p className="text-muted-foreground">Selected routines have no exercises yet.</p>
+          <p className="text-muted-foreground">Selected {selectedProgramId ? "program has no routines with exercises" : "routines have no exercises"} yet.</p>
         </div>
       )}
 
-      {!calculatingVolume && selectedRoutineIds.length === 0 && (
+      {!calculatingVolume && selectedRoutineIds.length === 0 && !selectedProgramId && (
         <div className="rounded-xl border border-dashed bg-card p-12 text-center">
-          <p className="text-muted-foreground">Select one or more routines above to see volume breakdown.</p>
+          <p className="text-muted-foreground">Select a program or one or more routines above to see volume breakdown.</p>
         </div>
       )}
     </div>

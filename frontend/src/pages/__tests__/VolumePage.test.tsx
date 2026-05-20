@@ -6,12 +6,14 @@ import { VolumePage } from "../VolumePage";
 
 vi.mock("@/api/generated", () => ({
   getRoutines: vi.fn(),
+  getPrograms: vi.fn(),
   getVolumeLandmarks: vi.fn(),
   getRoutineVolume: vi.fn(),
   getWeeklyVolume: vi.fn(),
+  getProgramVolume: vi.fn(),
 }));
 
-import { getRoutines, getVolumeLandmarks, getRoutineVolume } from "@/api/generated";
+import { getRoutines, getPrograms, getVolumeLandmarks, getRoutineVolume } from "@/api/generated";
 
 const mockRoutines = [
   { id: "r1", name: "Push Day", exercises: [] },
@@ -30,6 +32,10 @@ const mockVolumes = [
   { muscleGroup: "FRONT_DELT", volume: 18 },
 ];
 
+const mockPrograms = [
+  { id: "p1", name: "PPL Program", trainingDaysPerWeek: 6, routines: mockRoutines },
+];
+
 function renderVolumePage() {
   return render(
     <MemoryRouter>
@@ -40,6 +46,7 @@ function renderVolumePage() {
 
 beforeEach(() => {
   vi.mocked(getRoutines).mockResolvedValue({ data: mockRoutines, status: 200, headers: new Headers() });
+  vi.mocked(getPrograms).mockResolvedValue({ data: mockPrograms, status: 200, headers: new Headers() });
   vi.mocked(getVolumeLandmarks).mockResolvedValue({ data: mockLandmarks, status: 200, headers: new Headers() });
   vi.mocked(getRoutineVolume).mockResolvedValue({ data: mockVolumes, status: 200, headers: new Headers() });
 });
@@ -104,6 +111,6 @@ describe("VolumePage", () => {
   it("shows empty state when no routines are selected", async () => {
     renderVolumePage();
     await waitFor(() => expect(screen.getByText("Push Day")).toBeInTheDocument());
-    expect(screen.getByText("Select one or more routines above to see volume breakdown.")).toBeInTheDocument();
+    expect(screen.getByText("Select a program or one or more routines above to see volume breakdown.")).toBeInTheDocument();
   });
 });
