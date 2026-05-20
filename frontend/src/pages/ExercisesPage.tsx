@@ -26,21 +26,21 @@ const ALL_MUSCLE_GROUPS = [
 ];
 
 const MUSCLE_GROUP_TILE_COLORS: Record<string, { active: string; dot: string; icon: string }> = {
-  CHEST: { active: "bg-rose-500/15 text-rose-700 ring-rose-500/30", dot: "bg-rose-500", icon: "text-rose-500" },
-  BACK: { active: "bg-sky-500/15 text-sky-700 ring-sky-500/30", dot: "bg-sky-500", icon: "text-sky-500" },
-  LATS: { active: "bg-sky-400/15 text-sky-600 ring-sky-400/30", dot: "bg-sky-400", icon: "text-sky-400" },
-  QUADS: { active: "bg-emerald-500/15 text-emerald-700 ring-emerald-500/30", dot: "bg-emerald-500", icon: "text-emerald-500" },
-  HAMSTRINGS: { active: "bg-emerald-400/15 text-emerald-600 ring-emerald-400/30", dot: "bg-emerald-400", icon: "text-emerald-400" },
-  GLUTES: { active: "bg-teal-500/15 text-teal-700 ring-teal-500/30", dot: "bg-teal-500", icon: "text-teal-500" },
-  CALVES: { active: "bg-teal-400/15 text-teal-600 ring-teal-400/30", dot: "bg-teal-400", icon: "text-teal-400" },
-  FRONT_DELT: { active: "bg-violet-500/15 text-violet-700 ring-violet-500/30", dot: "bg-violet-500", icon: "text-violet-500" },
-  SIDE_DELT: { active: "bg-violet-400/15 text-violet-600 ring-violet-400/30", dot: "bg-violet-400", icon: "text-violet-400" },
-  REAR_DELT: { active: "bg-violet-300/15 text-violet-500 ring-violet-300/30", dot: "bg-violet-300", icon: "text-violet-300" },
-  BICEPS: { active: "bg-amber-500/15 text-amber-700 ring-amber-500/30", dot: "bg-amber-500", icon: "text-amber-500" },
-  TRICEPS: { active: "bg-amber-400/15 text-amber-600 ring-amber-400/30", dot: "bg-amber-400", icon: "text-amber-400" },
-  FOREARMS: { active: "bg-orange-400/15 text-orange-600 ring-orange-400/30", dot: "bg-orange-400", icon: "text-orange-400" },
-  TRAPS: { active: "bg-indigo-400/15 text-indigo-600 ring-indigo-400/30", dot: "bg-indigo-400", icon: "text-indigo-400" },
-  ABS: { active: "bg-pink-400/15 text-pink-600 ring-pink-400/30", dot: "bg-pink-400", icon: "text-pink-400" },
+  CHEST: { active: "bg-rose-100 text-rose-900 ring-rose-300", dot: "bg-rose-500", icon: "text-rose-600" },
+  BACK: { active: "bg-sky-100 text-sky-900 ring-sky-300", dot: "bg-sky-500", icon: "text-sky-600" },
+  LATS: { active: "bg-sky-100 text-sky-900 ring-sky-300", dot: "bg-sky-500", icon: "text-sky-600" },
+  QUADS: { active: "bg-emerald-100 text-emerald-900 ring-emerald-300", dot: "bg-emerald-500", icon: "text-emerald-600" },
+  HAMSTRINGS: { active: "bg-emerald-100 text-emerald-900 ring-emerald-300", dot: "bg-emerald-500", icon: "text-emerald-600" },
+  GLUTES: { active: "bg-teal-100 text-teal-900 ring-teal-300", dot: "bg-teal-500", icon: "text-teal-600" },
+  CALVES: { active: "bg-teal-100 text-teal-900 ring-teal-300", dot: "bg-teal-500", icon: "text-teal-600" },
+  FRONT_DELT: { active: "bg-violet-100 text-violet-900 ring-violet-300", dot: "bg-violet-500", icon: "text-violet-600" },
+  SIDE_DELT: { active: "bg-violet-100 text-violet-900 ring-violet-300", dot: "bg-violet-500", icon: "text-violet-600" },
+  REAR_DELT: { active: "bg-purple-100 text-purple-900 ring-purple-300", dot: "bg-purple-500", icon: "text-purple-600" },
+  BICEPS: { active: "bg-amber-100 text-amber-900 ring-amber-300", dot: "bg-amber-500", icon: "text-amber-600" },
+  TRICEPS: { active: "bg-amber-100 text-amber-900 ring-amber-300", dot: "bg-amber-500", icon: "text-amber-600" },
+  FOREARMS: { active: "bg-orange-100 text-orange-900 ring-orange-300", dot: "bg-orange-500", icon: "text-orange-600" },
+  TRAPS: { active: "bg-indigo-100 text-indigo-900 ring-indigo-300", dot: "bg-indigo-500", icon: "text-indigo-600" },
+  ABS: { active: "bg-pink-100 text-pink-900 ring-pink-300", dot: "bg-pink-500", icon: "text-pink-600" },
 };
 
 export function ExercisesPage() {
@@ -111,10 +111,10 @@ export function ExercisesPage() {
         />
       </div>
 
-      <div className="space-y-3 rounded-lg border bg-muted/30 p-3">
+      <div className="space-y-3 rounded-lg border bg-muted/30 p-4">
         <div className="flex items-center gap-3">
           <span className="text-xs font-medium text-muted-foreground shrink-0">Equipment</span>
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-1.5">
             {ALL_EQUIPMENT.map((eq) => {
               const isAllSelected = filterEquipment.size === ALL_EQUIPMENT.length;
               const isActive = filterEquipment.has(eq);
@@ -134,7 +134,7 @@ export function ExercisesPage() {
                       setFilterEquipment(new Set([...filterEquipment, eq]));
                     }
                   }}
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
                     isActive && !isAllSelected
                       ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/30"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -148,16 +148,16 @@ export function ExercisesPage() {
           {filterEquipment.size < ALL_EQUIPMENT.length && (
             <button
               onClick={() => setFilterEquipment(new Set(ALL_EQUIPMENT))}
-              className="ml-auto inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors shrink-0"
+              className="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0"
             >
-              <RotateCcw className="h-3 w-3" />
+              <RotateCcw className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
 
         <div className="flex items-start gap-3">
-          <span className="text-xs font-medium text-muted-foreground shrink-0 pt-0.5">Muscles</span>
-          <div className="flex flex-wrap gap-1">
+          <span className="text-xs font-medium text-muted-foreground shrink-0 pt-1">Muscles</span>
+          <div className="flex flex-wrap gap-1.5">
             {ALL_MUSCLE_GROUPS.map((mg) => {
               const isAllSelected = filterMuscleGroups.size === ALL_MUSCLE_GROUPS.length;
               const isActive = filterMuscleGroups.has(mg);
@@ -178,13 +178,13 @@ export function ExercisesPage() {
                       setFilterMuscleGroups(new Set([...filterMuscleGroups, mg]));
                     }
                   }}
-                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
                     isActive && !isAllSelected
                       ? tileColor.active + " ring-1 ring-inset"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
-                  <MuscleGroupIcon muscleGroup={mg} size={14} className={isActive && !isAllSelected ? tileColor.icon : "text-muted-foreground/50"} />
+                  <MuscleGroupIcon muscleGroup={mg} size={16} className={isActive && !isAllSelected ? tileColor.icon : "text-muted-foreground/50"} />
                   {formatMuscleGroup(mg)}
                 </button>
               );
@@ -193,9 +193,9 @@ export function ExercisesPage() {
           {filterMuscleGroups.size < ALL_MUSCLE_GROUPS.length && (
             <button
               onClick={() => setFilterMuscleGroups(new Set(ALL_MUSCLE_GROUPS))}
-              className="ml-auto inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors shrink-0"
+              className="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0"
             >
-              <RotateCcw className="h-3 w-3" />
+              <RotateCcw className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
@@ -229,31 +229,31 @@ export function ExercisesPage() {
           {groupByPrimaryMuscle(filtered).map(([group, groupExercises]) => (
             <section key={group}>
               <div className="mb-4 flex items-center gap-2.5 border-b pb-2">
-                <MuscleGroupIcon muscleGroup={group} size={18} className={MUSCLE_GROUP_TILE_COLORS[group]?.icon ?? "text-gray-400"} />
-                <h2 className="text-sm font-semibold tracking-wide text-foreground">
+                <MuscleGroupIcon muscleGroup={group} size={20} className={MUSCLE_GROUP_TILE_COLORS[group]?.icon ?? "text-gray-400"} />
+                <h2 className="text-base font-semibold tracking-wide text-foreground">
                   {formatMuscleGroup(group)}
                 </h2>
-                <span className="text-xs text-muted-foreground">({groupExercises.length})</span>
+                <span className="text-sm text-muted-foreground">({groupExercises.length})</span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {groupExercises.map((exercise) => (
                   <Link key={exercise.id} to={`/exercises/${exercise.id}`}>
                     <div className="group rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-md hover:-translate-y-0.5">
-                      <p className="text-sm font-semibold text-card-foreground group-hover:text-primary transition-colors">
+                      <p className="font-semibold text-card-foreground group-hover:text-primary transition-colors">
                         {exercise.name}
                       </p>
                       {exercise.equipment && (
-                        <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-muted-foreground/70">
-                          <Dumbbell className="h-2.5 w-2.5" />
+                        <span className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground/70">
+                          <Dumbbell className="h-3 w-3" />
                           {formatEquipment(exercise.equipment)}
                         </span>
                       )}
-                      <div className="mt-2.5 flex flex-wrap gap-1">
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
                         {exercise.muscleGroups?.map((mg) => (
                           <Badge
                             key={mg.muscleGroup}
                             variant="secondary"
-                            className={`text-[10px] border ${EFFECTIVENESS_COLORS[mg.effectiveness ?? "ZERO"]}`}
+                            className={`text-[11px] border ${EFFECTIVENESS_COLORS[mg.effectiveness ?? "ZERO"]}`}
                           >
                             {formatMuscleGroup(mg.muscleGroup ?? "")}
                           </Badge>

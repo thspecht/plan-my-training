@@ -50,21 +50,21 @@ const MUSCLE_GROUP_COLORS: Record<string, string> = {
 };
 
 const MUSCLE_GROUP_TILE_COLORS: Record<string, { active: string; dot: string; icon: string }> = {
-  CHEST: { active: "bg-rose-500/15 text-rose-700 ring-rose-500/30", dot: "bg-rose-500", icon: "text-rose-500" },
-  BACK: { active: "bg-sky-500/15 text-sky-700 ring-sky-500/30", dot: "bg-sky-500", icon: "text-sky-500" },
-  LATS: { active: "bg-sky-400/15 text-sky-600 ring-sky-400/30", dot: "bg-sky-400", icon: "text-sky-400" },
-  QUADS: { active: "bg-emerald-500/15 text-emerald-700 ring-emerald-500/30", dot: "bg-emerald-500", icon: "text-emerald-500" },
-  HAMSTRINGS: { active: "bg-emerald-400/15 text-emerald-600 ring-emerald-400/30", dot: "bg-emerald-400", icon: "text-emerald-400" },
-  GLUTES: { active: "bg-teal-500/15 text-teal-700 ring-teal-500/30", dot: "bg-teal-500", icon: "text-teal-500" },
-  CALVES: { active: "bg-teal-400/15 text-teal-600 ring-teal-400/30", dot: "bg-teal-400", icon: "text-teal-400" },
-  FRONT_DELT: { active: "bg-violet-500/15 text-violet-700 ring-violet-500/30", dot: "bg-violet-500", icon: "text-violet-500" },
-  SIDE_DELT: { active: "bg-violet-400/15 text-violet-600 ring-violet-400/30", dot: "bg-violet-400", icon: "text-violet-400" },
-  REAR_DELT: { active: "bg-violet-300/15 text-violet-500 ring-violet-300/30", dot: "bg-violet-300", icon: "text-violet-300" },
-  BICEPS: { active: "bg-amber-500/15 text-amber-700 ring-amber-500/30", dot: "bg-amber-500", icon: "text-amber-500" },
-  TRICEPS: { active: "bg-amber-400/15 text-amber-600 ring-amber-400/30", dot: "bg-amber-400", icon: "text-amber-400" },
-  FOREARMS: { active: "bg-orange-400/15 text-orange-600 ring-orange-400/30", dot: "bg-orange-400", icon: "text-orange-400" },
-  TRAPS: { active: "bg-indigo-400/15 text-indigo-600 ring-indigo-400/30", dot: "bg-indigo-400", icon: "text-indigo-400" },
-  ABS: { active: "bg-pink-400/15 text-pink-600 ring-pink-400/30", dot: "bg-pink-400", icon: "text-pink-400" },
+  CHEST: { active: "bg-rose-100 text-rose-900 ring-rose-300", dot: "bg-rose-500", icon: "text-rose-600" },
+  BACK: { active: "bg-sky-100 text-sky-900 ring-sky-300", dot: "bg-sky-500", icon: "text-sky-600" },
+  LATS: { active: "bg-sky-100 text-sky-900 ring-sky-300", dot: "bg-sky-500", icon: "text-sky-600" },
+  QUADS: { active: "bg-emerald-100 text-emerald-900 ring-emerald-300", dot: "bg-emerald-500", icon: "text-emerald-600" },
+  HAMSTRINGS: { active: "bg-emerald-100 text-emerald-900 ring-emerald-300", dot: "bg-emerald-500", icon: "text-emerald-600" },
+  GLUTES: { active: "bg-teal-100 text-teal-900 ring-teal-300", dot: "bg-teal-500", icon: "text-teal-600" },
+  CALVES: { active: "bg-teal-100 text-teal-900 ring-teal-300", dot: "bg-teal-500", icon: "text-teal-600" },
+  FRONT_DELT: { active: "bg-violet-100 text-violet-900 ring-violet-300", dot: "bg-violet-500", icon: "text-violet-600" },
+  SIDE_DELT: { active: "bg-violet-100 text-violet-900 ring-violet-300", dot: "bg-violet-500", icon: "text-violet-600" },
+  REAR_DELT: { active: "bg-purple-100 text-purple-900 ring-purple-300", dot: "bg-purple-500", icon: "text-purple-600" },
+  BICEPS: { active: "bg-amber-100 text-amber-900 ring-amber-300", dot: "bg-amber-500", icon: "text-amber-600" },
+  TRICEPS: { active: "bg-amber-100 text-amber-900 ring-amber-300", dot: "bg-amber-500", icon: "text-amber-600" },
+  FOREARMS: { active: "bg-orange-100 text-orange-900 ring-orange-300", dot: "bg-orange-500", icon: "text-orange-600" },
+  TRAPS: { active: "bg-indigo-100 text-indigo-900 ring-indigo-300", dot: "bg-indigo-500", icon: "text-indigo-600" },
+  ABS: { active: "bg-pink-100 text-pink-900 ring-pink-300", dot: "bg-pink-500", icon: "text-pink-600" },
 };
 
 const ALL_MUSCLE_GROUPS = Object.keys(MUSCLE_GROUP_COLORS);
@@ -388,13 +388,13 @@ export function RoutinesPage() {
                                   }
                                   setSelectedExercise("");
                                 }}
-                                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium ring-1 ring-inset transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
+                                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
                                   isActive && !isAllSelected
                                     ? tileColor.active
                                     : "bg-muted/50 text-muted-foreground ring-transparent hover:bg-muted"
                                 }`}
                               >
-                                <MuscleGroupIcon muscleGroup={mg} size={20} className={tileColor.icon} />
+                                <MuscleGroupIcon muscleGroup={mg} size={16} className={tileColor.icon} />
                                 {formatMuscleGroup(mg)}
                               </button>
                             );
