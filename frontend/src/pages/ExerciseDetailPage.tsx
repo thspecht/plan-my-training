@@ -40,6 +40,14 @@ const EFFECTIVENESS_BAR_COLORS: Record<string, string> = {
   ZERO: "bg-gray-300",
 };
 
+const EFFECTIVENESS_SEGMENT_COLORS: Record<string, string> = {
+  FULL: "bg-emerald-500 text-white border-emerald-500",
+  HIGH: "bg-sky-500 text-white border-sky-500",
+  MEDIUM: "bg-amber-500 text-white border-amber-500",
+  LOW: "bg-orange-400 text-white border-orange-400",
+  ZERO: "bg-zinc-200 text-zinc-600 border-zinc-200",
+};
+
 export function ExerciseDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -232,21 +240,22 @@ export function ExerciseDetailPage() {
                   </Select>
 
                   <div className="flex flex-1 items-center gap-3">
-                    <Select
-                      value={mg.effectiveness}
-                      onValueChange={(v) => v && updateMuscleGroup(index, "effectiveness", v)}
-                    >
-                      <SelectTrigger className="w-[120px]">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {EFFECTIVENESS_VALUES.map((e) => (
-                          <SelectItem key={e} value={e}>
-                            {e.charAt(0) + e.slice(1).toLowerCase()}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <div className="inline-flex rounded-lg border overflow-hidden">
+                      {EFFECTIVENESS_VALUES.map((e) => (
+                        <button
+                          key={e}
+                          type="button"
+                          onClick={() => updateMuscleGroup(index, "effectiveness", e)}
+                          className={`px-2.5 py-1 text-[11px] font-medium border-r last:border-r-0 transition-colors ${
+                            mg.effectiveness === e
+                              ? EFFECTIVENESS_SEGMENT_COLORS[e]
+                              : "bg-background text-muted-foreground hover:bg-muted border-transparent"
+                          }`}
+                        >
+                          {e === "ZERO" ? "None" : e.charAt(0) + e.slice(1).toLowerCase()}
+                        </button>
+                      ))}
+                    </div>
 
                     <div className="hidden sm:flex flex-1 items-center gap-2">
                       <div className="h-2 flex-1 rounded-full bg-muted overflow-hidden">
