@@ -10,10 +10,10 @@ import { MuscleGroupIcon } from "@/components/MuscleGroupIcon";
 
 const EFFECTIVENESS_COLORS: Record<string, string> = {
   FULL: "bg-emerald-100 text-emerald-700 border-emerald-200",
-  HIGH: "bg-sky-100 text-sky-700 border-sky-200",
-  MEDIUM: "bg-amber-100 text-amber-700 border-amber-200",
-  LOW: "bg-orange-100 text-orange-700 border-orange-200",
-  ZERO: "bg-gray-100 text-gray-500 border-gray-200",
+  HIGH: "bg-zinc-100 text-zinc-600 border-zinc-200",
+  MEDIUM: "bg-zinc-50 text-zinc-500 border-zinc-150",
+  LOW: "bg-zinc-50 text-zinc-400 border-zinc-100",
+  ZERO: "bg-zinc-50 text-zinc-400 border-zinc-100",
 };
 
 const ALL_EQUIPMENT: ExerciseDtoEquipment[] = [
