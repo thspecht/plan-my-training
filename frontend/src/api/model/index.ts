@@ -7,10 +7,13 @@
 
 export * from './addExerciseToRoutineDto';
 export * from './createExerciseDto';
+export * from './createExerciseDtoEquipment';
 export * from './createProgramDto';
 export * from './createRoutineDto';
+export * from './exerciseAlternativeDto';
 export * from './exerciseDto';
 export * from './exerciseDtoEquipment';
+export * from './exerciseTemplateDto';
 export * from './getWeeklyVolumeParams';
 export * from './muscleGroupRatingDto';
 export * from './muscleGroupRatingDtoEffectiveness';
@@ -18,5 +21,10 @@ export * from './muscleGroupRatingDtoMuscleGroup';
 export * from './muscleGroupVolumeDto';
 export * from './muscleGroupVolumeDtoMuscleGroup';
 export * from './programDto';
+export * from './programTemplateDto';
+export * from './reorderRoutineExercisesDto';
 export * from './routineDto';
 export * from './routineExerciseDto';
+export * from './routineTemplateDto';
+export * from './volumeLandmarkDto';
+export * from './volumeLandmarkDtoMuscleGroup';

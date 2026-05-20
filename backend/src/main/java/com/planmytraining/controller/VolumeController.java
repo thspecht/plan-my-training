@@ -1,6 +1,8 @@
 package com.planmytraining.controller;
 
 import com.planmytraining.dto.MuscleGroupVolumeDto;
+import com.planmytraining.dto.VolumeLandmarkDto;
+import com.planmytraining.service.VolumeLandmarkService;
 import com.planmytraining.service.VolumeService;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,9 +19,11 @@ import java.util.UUID;
 public class VolumeController {
 
     private final VolumeService volumeService;
+    private final VolumeLandmarkService volumeLandmarkService;
 
-    public VolumeController(VolumeService volumeService) {
+    public VolumeController(VolumeService volumeService, VolumeLandmarkService volumeLandmarkService) {
         this.volumeService = volumeService;
+        this.volumeLandmarkService = volumeLandmarkService;
     }
 
     @GetMapping("/routine/{id}")
@@ -32,5 +36,11 @@ public class VolumeController {
     @Operation(operationId = "getWeeklyVolume")
     public List<MuscleGroupVolumeDto> calculateForWeek(@RequestParam List<UUID> routineIds) {
         return volumeService.calculateForWeek(routineIds);
+    }
+
+    @GetMapping("/landmarks")
+    @Operation(operationId = "getVolumeLandmarks")
+    public List<VolumeLandmarkDto> getLandmarks() {
+        return volumeLandmarkService.getAllLandmarks();
     }
 }

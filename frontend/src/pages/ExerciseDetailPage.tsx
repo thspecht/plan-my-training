@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { getExerciseById, createExercise, updateExercise, deleteExercise } from "@/api/generated";
+import { useParams, useNavigate, Link } from "react-router-dom";
+import { getExerciseById, createExercise, updateExercise, deleteExercise, getExerciseAlternatives } from "@/api/generated";
 import type {
   MuscleGroupRatingDto,
   MuscleGroupRatingDtoMuscleGroup,
   MuscleGroupRatingDtoEffectiveness,
   ExerciseDtoEquipment,
+  ExerciseAlternativeDto,
 } from "@/api/model";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -61,6 +62,7 @@ export function ExerciseDetailPage() {
   const [originalName, setOriginalName] = useState("");
   const [originalEquipment, setOriginalEquipment] = useState<ExerciseDtoEquipment>("BARBELL");
   const [originalMuscleGroups, setOriginalMuscleGroups] = useState<MuscleGroupRatingDto[]>([]);
+  const [alternatives, setAlternatives] = useState<ExerciseAlternativeDto[]>([]);
 
   const isDirty = isNew
     ? true
@@ -81,6 +83,10 @@ export function ExerciseDetailPage() {
         })
         .catch(() => navigate("/"))
         .finally(() => setLoading(false));
+
+      getExerciseAlternatives(id)
+        .then((res) => setAlternatives(res.data))
+        .catch(() => setAlternatives([]));
     }
   }, [id, isNew, navigate]);
 
@@ -283,6 +289,39 @@ export function ExerciseDetailPage() {
           )}
         </div>
       </section>
+
+      {!isNew && alternatives.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Similar Exercises</h2>
+          <div className="rounded-xl border bg-card divide-y">
+            {alternatives.map((alt) => (
+              <Link
+                key={alt.exercise?.id}
+                to={`/exercises/${alt.exercise?.id}`}
+                className="flex items-center justify-between px-5 py-3 hover:bg-muted/50 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="font-medium">{alt.exercise?.name}</span>
+                  <span className="text-xs text-muted-foreground px-2 py-0.5 rounded-full bg-muted">
+                    {formatEquipment(alt.exercise?.equipment ?? "")}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="h-2 w-16 rounded-full bg-muted overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-emerald-500 transition-all"
+                      style={{ width: `${Math.round((alt.similarityScore ?? 0) * 100)}%` }}
+                    />
+                  </div>
+                  <span className="text-xs text-muted-foreground w-8 text-right">
+                    {Math.round((alt.similarityScore ?? 0) * 100)}%
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="flex gap-3 pt-2">
         {isNew ? (

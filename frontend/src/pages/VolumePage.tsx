@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getRoutines, getRoutineVolume, getWeeklyVolume } from "@/api/generated";
-import type { RoutineDto, MuscleGroupVolumeDto } from "@/api/model";
+import { getRoutines, getRoutineVolume, getWeeklyVolume, getVolumeLandmarks } from "@/api/generated";
+import type { RoutineDto, MuscleGroupVolumeDto, VolumeLandmarkDto } from "@/api/model";
 import { Button } from "@/components/ui/button";
 
 const MUSCLE_GROUP_COLORS: Record<string, string> = {
@@ -22,20 +22,40 @@ const MUSCLE_GROUP_COLORS: Record<string, string> = {
   ABS: "bg-pink-400",
 };
 
+function getVolumeZone(volume: number, landmark: VolumeLandmarkDto | undefined): "below" | "optimal" | "high" | "excessive" {
+  if (!landmark) return "optimal";
+  const mev = landmark.mev ?? 0;
+  const mav = landmark.mav ?? 0;
+  const mrv = landmark.mrv ?? 0;
+  if (volume < mev) return "below";
+  if (volume <= mav) return "optimal";
+  if (volume <= mrv) return "high";
+  return "excessive";
+}
+
+const ZONE_STYLES: Record<string, { bar: string; label: string; text: string }> = {
+  below: { bar: "bg-amber-500", label: "Below MEV", text: "text-amber-400" },
+  optimal: { bar: "bg-emerald-500", label: "Optimal", text: "text-emerald-400" },
+  high: { bar: "bg-yellow-500", label: "Above MAV", text: "text-yellow-400" },
+  excessive: { bar: "bg-red-500", label: "Above MRV", text: "text-red-400" },
+};
+
 export function VolumePage() {
   const [searchParams] = useSearchParams();
   const routineIdFromUrl = searchParams.get("routineId");
 
   const [routines, setRoutines] = useState<RoutineDto[]>([]);
+  const [landmarks, setLandmarks] = useState<VolumeLandmarkDto[]>([]);
   const [selectedRoutineIds, setSelectedRoutineIds] = useState<string[]>([]);
   const [volumes, setVolumes] = useState<MuscleGroupVolumeDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [calculatingVolume, setCalculatingVolume] = useState(false);
 
   useEffect(() => {
-    getRoutines()
-      .then((res) => {
-        setRoutines(res.data);
+    Promise.all([getRoutines(), getVolumeLandmarks()])
+      .then(([routinesRes, landmarksRes]) => {
+        setRoutines(routinesRes.data);
+        setLandmarks(landmarksRes.data);
         if (routineIdFromUrl) {
           setSelectedRoutineIds([routineIdFromUrl]);
         }
@@ -65,7 +85,9 @@ export function VolumePage() {
     );
   }
 
-  const maxVolume = Math.max(...volumes.map((v) => v.volume ?? 0), 1);
+  function findLandmark(muscleGroup: string): VolumeLandmarkDto | undefined {
+    return landmarks.find((l) => l.muscleGroup === muscleGroup);
+  }
 
   if (loading) {
     return (
@@ -123,26 +145,61 @@ export function VolumePage() {
       {!calculatingVolume && volumes.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Volume per Muscle Group</h2>
-          <div className="rounded-xl border bg-card p-5 space-y-4">
+          <div className="rounded-xl border bg-card p-5 space-y-5">
             {volumes.map((vol) => {
-              const barColor = MUSCLE_GROUP_COLORS[vol.muscleGroup ?? ""] ?? "bg-primary";
+              const landmark = findLandmark(vol.muscleGroup ?? "");
+              const zone = getVolumeZone(vol.volume ?? 0, landmark);
+              const zoneStyle = ZONE_STYLES[zone];
+              const mrv = landmark?.mrv ?? 25;
+              const barPercent = Math.min(((vol.volume ?? 0) / mrv) * 100, 100);
+              const mevPercent = landmark ? ((landmark.mev ?? 0) / mrv) * 100 : 0;
+              const mavPercent = landmark ? ((landmark.mav ?? 0) / mrv) * 100 : 0;
+
               return (
                 <div key={vol.muscleGroup} className="space-y-1.5">
                   <div className="flex justify-between text-sm">
                     <span className="font-medium">{formatMuscleGroup(vol.muscleGroup ?? "")}</span>
-                    <span className="tabular-nums text-muted-foreground">
-                      {(vol.volume ?? 0).toFixed(1)} sets
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className={`text-xs font-medium ${zoneStyle.text}`}>{zoneStyle.label}</span>
+                      <span className="tabular-nums text-muted-foreground">
+                        {(vol.volume ?? 0).toFixed(1)} sets
+                      </span>
+                    </div>
                   </div>
-                  <div className="h-3 rounded-full bg-muted overflow-hidden">
+                  <div className="relative h-3 rounded-full bg-muted overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-500 ease-out ${barColor}`}
-                      style={{ width: `${((vol.volume ?? 0) / maxVolume) * 100}%` }}
+                      className={`h-full rounded-full transition-all duration-500 ease-out ${zoneStyle.bar}`}
+                      style={{ width: `${barPercent}%` }}
                     />
+                    {landmark && (
+                      <>
+                        <div
+                          className="absolute top-0 h-full w-px bg-foreground/30"
+                          style={{ left: `${mevPercent}%` }}
+                        />
+                        <div
+                          className="absolute top-0 h-full w-px bg-foreground/30"
+                          style={{ left: `${mavPercent}%` }}
+                        />
+                      </>
+                    )}
                   </div>
+                  {landmark && (
+                    <div className="relative flex text-[10px] text-muted-foreground/60 h-3">
+                      <span className="absolute" style={{ left: `${mevPercent}%`, transform: "translateX(-50%)" }}>MEV</span>
+                      <span className="absolute" style={{ left: `${mavPercent}%`, transform: "translateX(-50%)" }}>MAV</span>
+                      <span className="absolute right-0">MRV</span>
+                    </div>
+                  )}
                 </div>
               );
             })}
+          </div>
+          <div className="flex items-center gap-4 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-amber-500" />Below MEV</span>
+            <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-500" />Optimal (MEV–MAV)</span>
+            <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-yellow-500" />Above MAV</span>
+            <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-red-500" />Above MRV</span>
           </div>
         </section>
       )}

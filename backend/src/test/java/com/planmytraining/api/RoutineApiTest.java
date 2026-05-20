@@ -5,6 +5,7 @@ import com.planmytraining.dto.CreateExerciseDto;
 import com.planmytraining.dto.CreateRoutineDto;
 import com.planmytraining.dto.ExerciseDto;
 import com.planmytraining.dto.MuscleGroupRatingDto;
+import com.planmytraining.dto.ReorderRoutineExercisesDto;
 import com.planmytraining.dto.RoutineDto;
 import com.planmytraining.model.Effectiveness;
 import com.planmytraining.model.Equipment;
@@ -17,6 +18,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -135,5 +137,58 @@ class RoutineApiTest {
                 List.of(new MuscleGroupRatingDto(MuscleGroup.CHEST, Effectiveness.FULL))
         );
         return rest.postForEntity("/api/exercises", dto, ExerciseDto.class).getBody();
+    }
+
+    @Test
+    void reorderExercises_changesOrder() {
+        ExerciseDto ex1 = createExercise("Reorder A");
+        ExerciseDto ex2 = createExercise("Reorder B");
+        ExerciseDto ex3 = createExercise("Reorder C");
+        RoutineDto routine = createRoutine("Reorder Routine");
+
+        rest.postForEntity("/api/routines/" + routine.id() + "/exercises",
+                new AddExerciseToRoutineDto(ex1.id(), 3, 10), RoutineDto.class);
+        rest.postForEntity("/api/routines/" + routine.id() + "/exercises",
+                new AddExerciseToRoutineDto(ex2.id(), 3, 10), RoutineDto.class);
+        ResponseEntity<RoutineDto> addRes = rest.postForEntity("/api/routines/" + routine.id() + "/exercises",
+                new AddExerciseToRoutineDto(ex3.id(), 3, 10), RoutineDto.class);
+
+        RoutineDto routineWithExercises = addRes.getBody();
+        assertNotNull(routineWithExercises);
+        assertEquals(3, routineWithExercises.exercises().size());
+
+        UUID reId1 = routineWithExercises.exercises().get(0).id();
+        UUID reId2 = routineWithExercises.exercises().get(1).id();
+        UUID reId3 = routineWithExercises.exercises().get(2).id();
+
+        ReorderRoutineExercisesDto reorderDto = new ReorderRoutineExercisesDto(List.of(reId3, reId1, reId2));
+        rest.put("/api/routines/" + routine.id() + "/exercises/reorder", reorderDto);
+
+        ResponseEntity<RoutineDto> response = rest.getForEntity(
+                "/api/routines/" + routine.id(), RoutineDto.class);
+
+        RoutineDto reordered = response.getBody();
+        assertNotNull(reordered);
+        assertEquals(3, reordered.exercises().size());
+        assertEquals(reId3, reordered.exercises().get(0).id());
+        assertEquals(reId1, reordered.exercises().get(1).id());
+        assertEquals(reId2, reordered.exercises().get(2).id());
+    }
+
+    @Test
+    void addExercise_assignsIncrementingSortOrder() {
+        ExerciseDto ex1 = createExercise("Order Test A");
+        ExerciseDto ex2 = createExercise("Order Test B");
+        RoutineDto routine = createRoutine("Order Test Routine");
+
+        rest.postForEntity("/api/routines/" + routine.id() + "/exercises",
+                new AddExerciseToRoutineDto(ex1.id(), 3, 10), RoutineDto.class);
+        ResponseEntity<RoutineDto> response = rest.postForEntity("/api/routines/" + routine.id() + "/exercises",
+                new AddExerciseToRoutineDto(ex2.id(), 3, 10), RoutineDto.class);
+
+        RoutineDto result = response.getBody();
+        assertNotNull(result);
+        assertEquals("Order Test A", result.exercises().get(0).exerciseName());
+        assertEquals("Order Test B", result.exercises().get(1).exerciseName());
     }
 }

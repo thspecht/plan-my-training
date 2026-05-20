@@ -7,7 +7,7 @@
 
 export type ExerciseDtoEquipment = typeof ExerciseDtoEquipment[keyof typeof ExerciseDtoEquipment];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
+
 export const ExerciseDtoEquipment = {
   BARBELL: 'BARBELL',
   DUMBBELL: 'DUMBBELL',

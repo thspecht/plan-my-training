@@ -118,6 +118,7 @@ Compute training volume per muscle group.
 - [x] Define volume calculation formula (sets × effectiveness rating / 100 = effective sets)
 - [x] Create `VolumeService` with methods for per-routine and per-week calculations
 - [x] Create `VolumeController` to expose calculations via API
+- [x] Add static volume landmark API for MEV, MAV, and MRV per muscle group
 - [x] Write unit tests for volume calculations
 - [x] Write black-box API integration tests (Exercise, Routine, Volume endpoints)
 
@@ -206,9 +207,16 @@ SQLite + iCloud Drive uses file-level sync (not row-level). This means:
 
 ## Current Status
 
-**Active Phase:** Phase 9 COMPLETE. All planned phases are done.
+**Active Phase:** Phase 10 — Feature Enhancements (IN PROGRESS)
 
-**What's done:** Full backend with 22 tests passing. React frontend with all feature screens, client-side routing, Orval-generated API client. Electron shell with bundled minimal JRE (53MB via jlink), automatic backend spawning, and macOS DMG packaging. iCloud Drive integration for cross-device sync with automatic fallback to local storage.
+**What's done:** Full backend with 40+ tests passing (JUnit 5). React frontend with all feature screens, client-side routing, Orval-generated API client, 23 component tests (Vitest). Electron shell with bundled minimal JRE (53MB via jlink), automatic backend spawning, and macOS DMG packaging. iCloud Drive integration for cross-device sync with automatic fallback to local storage. Frontend test infrastructure (Vitest + React Testing Library) configured. All 5 feature enhancements complete.
+
+**Completed (feature/volume-landmarks branch):**
+- [x] Volume Landmarks (MEV/MAV/MRV) — backend endpoint + frontend visualization
+- [x] Exercise Substitution/Alternatives — cosine similarity scoring + frontend UI
+- [x] Drag-and-Drop Routine Reordering — sortOrder field + @dnd-kit frontend
+- [x] Calendar/Schedule View
+- [x] Pre-Built Program Templates — 4 templates (PPL, Upper/Lower, Full Body, Bro Split) with import
 
 **Key packaging fixes applied:**
 - Frontend served by Spring Boot (not `file://` URLs) — SPA routing works correctly
@@ -216,4 +224,7 @@ SQLite + iCloud Drive uses file-level sync (not row-level). This means:
 - Existing local DB is automatically migrated to iCloud on first run
 - `SpaForwardController` forwards non-API, non-static routes to `index.html` for client-side routing
 
-**Last Updated:** 2026-05-19
+**Last Updated:** 2026-05-20
+
+### Known Issues (Pre-existing)
+- `RoutineApiTest.removeExerciseFromRoutine_removesIt` — test passes `exerciseId` but the API expects `routineExerciseId`; discovered when `useJUnitPlatform()` was added to Gradle (tests were previously not running)

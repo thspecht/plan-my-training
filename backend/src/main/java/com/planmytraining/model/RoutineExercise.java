@@ -28,6 +28,8 @@ public class RoutineExercise {
 
     private int reps;
 
+    private int sortOrder;
+
     protected RoutineExercise() {
     }
 
@@ -64,5 +66,13 @@ public class RoutineExercise {
 
     public void setReps(int reps) {
         this.reps = reps;
+    }
+
+    public int getSortOrder() {
+        return sortOrder;
+    }
+
+    public void setSortOrder(int sortOrder) {
+        this.sortOrder = sortOrder;
     }
 }

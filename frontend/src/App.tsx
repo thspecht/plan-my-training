@@ -7,6 +7,8 @@ import { ExerciseDetailPage } from "@/pages/ExerciseDetailPage";
 import { RoutinesPage } from "@/pages/RoutinesPage";
 import { ProgramsPage } from "@/pages/ProgramsPage";
 import { VolumePage } from "@/pages/VolumePage";
+import { SchedulePage } from "@/pages/SchedulePage";
+import { TemplatesPage } from "@/pages/TemplatesPage";
 
 function App() {
   const backendReady = useBackendReady();
@@ -24,6 +26,8 @@ function App() {
           <Route path="/routines" element={<RoutinesPage />} />
           <Route path="/programs" element={<ProgramsPage />} />
           <Route path="/volume" element={<VolumePage />} />
+          <Route path="/schedule" element={<SchedulePage />} />
+          <Route path="/templates" element={<TemplatesPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
