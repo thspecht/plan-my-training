@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { getPrograms } from "@/api/generated";
 import type { ProgramDto, RoutineDto } from "@/api/model";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const DAYS_OF_WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -49,9 +48,9 @@ export function SchedulePage() {
           <h1 className="text-3xl font-bold tracking-tight">Schedule</h1>
           <p className="text-muted-foreground mt-2">Loading your training schedule...</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-7 gap-4">
+        <div className="space-y-2">
           {Array.from({ length: 7 }).map((_, i) => (
-            <Card key={i} className="animate-pulse bg-muted h-48" />
+            <div key={i} className="h-12 animate-pulse rounded-xl bg-muted" />
           ))}
         </div>
       </div>
@@ -113,42 +112,43 @@ export function SchedulePage() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-7 gap-4">
+      <div className="space-y-2">
         {weekSchedule.map((day, i) => (
-          <Card key={i} className={`flex flex-col h-full ${day.isRest ? 'bg-muted/30 border-dashed' : 'bg-card'}`}>
-            <CardHeader className="p-4 pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
+          <div
+            key={i}
+            className={`flex items-center gap-4 rounded-xl border px-5 py-3 ${day.isRest ? 'bg-muted/30 border-dashed' : 'bg-card'}`}
+          >
+            <div className="w-24 shrink-0">
+              <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
                 {day.dayName}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-4 pt-0 flex-1 flex flex-col">
-              {day.isRest ? (
-                <div className="flex-1 flex items-center justify-center text-muted-foreground text-sm font-medium">
-                  REST
-                </div>
-              ) : (
-                <div className="flex flex-col gap-3 h-full">
-                  <div className="font-semibold text-base border-b pb-2">
-                    {day.routine?.name || "Workout"}
-                  </div>
-                  <div className="flex-1 overflow-y-auto pr-1 space-y-2">
+              </span>
+            </div>
+
+            {day.isRest ? (
+              <span className="text-sm font-medium text-muted-foreground">REST</span>
+            ) : (
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-3">
+                  <span className="font-semibold text-sm shrink-0">{day.routine?.name || "Workout"}</span>
+                  <div className="flex flex-wrap gap-2">
                     {day.routine?.exercises && day.routine.exercises.length > 0 ? (
                       day.routine.exercises.map((ex) => (
-                        <div key={ex.id} className="text-sm bg-muted/50 p-2 rounded-md">
-                          <div className="font-medium truncate" title={ex.exerciseName}>{ex.exerciseName}</div>
-                          <div className="text-xs text-muted-foreground mt-1">
-                            {ex.sets} sets × {ex.reps} reps
-                          </div>
-                        </div>
+                        <span
+                          key={ex.id}
+                          className="inline-flex items-center gap-1.5 text-xs bg-muted/50 px-2.5 py-1 rounded-md"
+                        >
+                          <span className="font-medium">{ex.exerciseName}</span>
+                          <span className="text-muted-foreground">{ex.sets}×{ex.reps}</span>
+                        </span>
                       ))
                     ) : (
-                      <div className="text-sm text-muted-foreground italic">No exercises added.</div>
+                      <span className="text-xs text-muted-foreground italic">No exercises</span>
                     )}
                   </div>
                 </div>
-              )}
-            </CardContent>
-          </Card>
+              </div>
+            )}
+          </div>
         ))}
       </div>
     </div>
