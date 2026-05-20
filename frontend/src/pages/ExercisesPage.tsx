@@ -208,12 +208,12 @@ export function ExercisesPage() {
           </p>
         </div>
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-10">
           {groupByPrimaryMuscle(filtered).map(([group, groupExercises]) => (
             <section key={group}>
-              <div className="mb-3 flex items-center gap-2">
-                <MuscleGroupIcon muscleGroup={group} size={24} className={MUSCLE_GROUP_TILE_COLORS[group]?.icon ?? "text-gray-400"} />
-                <h2 className="text-sm font-semibold tracking-wide text-foreground/80">
+              <div className="mb-4 flex items-center gap-2.5 border-b pb-2">
+                <MuscleGroupIcon muscleGroup={group} size={18} className={MUSCLE_GROUP_TILE_COLORS[group]?.icon ?? "text-gray-400"} />
+                <h2 className="text-sm font-semibold tracking-wide text-foreground">
                   {formatMuscleGroup(group)}
                 </h2>
                 <span className="text-xs text-muted-foreground">({groupExercises.length})</span>
