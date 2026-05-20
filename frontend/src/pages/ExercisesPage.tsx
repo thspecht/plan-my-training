@@ -202,10 +202,27 @@ export function ExercisesPage() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="py-12 text-center">
-          <p className="text-muted-foreground">
-            No exercises found matching your filters.
+        <div className="flex flex-col items-center justify-center py-20 text-center">
+          <Search className="h-12 w-12 text-muted-foreground/30" />
+          <p className="mt-4 text-lg font-medium text-foreground">No exercises found</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Try adjusting your filters or search term.
           </p>
+          {(filterEquipment.size < ALL_EQUIPMENT.length || filterMuscleGroups.size < ALL_MUSCLE_GROUPS.length || search) && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-4 gap-1.5"
+              onClick={() => {
+                setFilterEquipment(new Set(ALL_EQUIPMENT));
+                setFilterMuscleGroups(new Set(ALL_MUSCLE_GROUPS));
+                setSearch("");
+              }}
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Clear all filters
+            </Button>
+          )}
         </div>
       ) : (
         <div className="space-y-10">
