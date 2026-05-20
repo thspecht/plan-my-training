@@ -1,5 +1,6 @@
 package com.planmytraining.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -27,6 +28,9 @@ public class RoutineExercise {
     private int sets;
 
     private int reps;
+
+    @Column(columnDefinition = "integer default 0")
+    private int sortOrder;
 
     protected RoutineExercise() {
     }
@@ -64,5 +68,13 @@ public class RoutineExercise {
 
     public void setReps(int reps) {
         this.reps = reps;
+    }
+
+    public int getSortOrder() {
+        return sortOrder;
+    }
+
+    public void setSortOrder(int sortOrder) {
+        this.sortOrder = sortOrder;
     }
 }

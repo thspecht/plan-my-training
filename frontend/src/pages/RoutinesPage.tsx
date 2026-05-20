@@ -1,6 +1,23 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import type { DragEndEvent } from "@dnd-kit/core";
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+  useSortable,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import {
   getRoutines,
   createRoutine,
   deleteRoutine,
@@ -9,6 +26,7 @@ import {
   removeExerciseFromRoutine,
   getExercises,
   getRoutineVolume,
+  reorderRoutineExercises,
 } from "@/api/generated";
 import type { RoutineDto, ExerciseDto, MuscleGroupVolumeDto, RoutineExerciseDto } from "@/api/model";
 import { Button } from "@/components/ui/button";
@@ -28,7 +46,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Plus, Trash2, BarChart3, X, Pencil, Check, RotateCcw, Dumbbell } from "lucide-react";
+import { Plus, Trash2, BarChart3, X, Pencil, Check, RotateCcw, Dumbbell, GripVertical } from "lucide-react";
 import { MuscleGroupIcon } from "@/components/MuscleGroupIcon";
 
 const MUSCLE_GROUP_COLORS: Record<string, string> = {
@@ -171,6 +189,65 @@ function VolumeIndicator({ routineId, exerciseCount, version }: { routineId: str
   );
 }
 
+function SortableExerciseRow({
+  re,
+  exerciseData,
+  onRemove,
+}: {
+  re: RoutineExerciseDto;
+  exerciseData?: ExerciseDto;
+  onRemove: (id: string) => void;
+}) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: re.id ?? "" });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={`flex items-center justify-between py-2.5 bg-card ${isDragging ? "opacity-50 z-10 relative" : ""}`}
+    >
+      <div className="flex items-center gap-3">
+        <button
+          className="cursor-grab p-1 text-muted-foreground hover:text-foreground touch-none"
+          {...attributes}
+          {...listeners}
+        >
+          <GripVertical className="h-4 w-4" />
+        </button>
+        <div>
+          <span className="font-medium text-sm">{re.exerciseName}</span>
+          {exerciseData?.equipment && (
+            <p className="text-[11px] text-muted-foreground">
+              {formatEquipment(exerciseData.equipment)}
+            </p>
+          )}
+        </div>
+        <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+          {re.sets} &times; {re.reps}
+        </span>
+      </div>
+      <button
+        className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+        onClick={() => onRemove(re.id ?? "")}
+      >
+        <X className="h-3.5 w-3.5" />
+      </button>
+    </div>
+  );
+}
+
 export function RoutinesPage() {
   const navigate = useNavigate();
   const [routines, setRoutines] = useState<RoutineDto[]>([]);
@@ -185,6 +262,39 @@ export function RoutinesPage() {
   const [editingRoutineId, setEditingRoutineId] = useState<string | null>(null);
   const [editingRoutineName, setEditingRoutineName] = useState("");
   const [filterMuscleGroups, setFilterMuscleGroups] = useState<Set<string>>(new Set(ALL_MUSCLE_GROUPS));
+
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
+  async function handleDragEnd(event: DragEndEvent, routineId: string) {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+
+    const routine = routines.find((r) => r.id === routineId);
+    if (!routine || !routine.exercises) return;
+
+    const oldIndex = routine.exercises.findIndex((ex) => ex.id === active.id);
+    const newIndex = routine.exercises.findIndex((ex) => ex.id === over.id);
+
+    const newExercises = arrayMove(routine.exercises, oldIndex, newIndex);
+    const newOrderIds = newExercises.map((e) => e.id ?? "").filter(Boolean);
+
+    setRoutines(
+      routines.map((r) =>
+        r.id === routineId ? { ...r, exercises: newExercises } : r
+      )
+    );
+
+    try {
+      await reorderRoutineExercises(routineId, { exerciseIds: newOrderIds });
+    } catch (e) {
+      getRoutines().then((res) => setRoutines(res.data));
+    }
+  }
 
   async function handleRenameRoutine(routineId: string) {
     const trimmed = editingRoutineName.trim();
@@ -478,37 +588,30 @@ export function RoutinesPage() {
                   No exercises added yet
                 </p>
               ) : (
-                <div className="divide-y">
-                  {routine.exercises.map((re) => {
-                    const exerciseData = exercises.find((ex) => ex.id === re.exerciseId);
-                    return (
-                      <div
-                        key={re.id}
-                        className="flex items-center justify-between py-2.5"
-                      >
-                        <div className="flex items-center gap-3">
-                          <div>
-                            <span className="font-medium text-sm">{re.exerciseName}</span>
-                            {exerciseData?.equipment && (
-                              <p className="text-[11px] text-muted-foreground">
-                                {formatEquipment(exerciseData.equipment)}
-                              </p>
-                            )}
-                          </div>
-                          <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                            {re.sets} &times; {re.reps}
-                          </span>
-                        </div>
-                        <button
-                          className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-                          onClick={() => handleRemoveExercise(routine.id ?? "", re.id ?? "")}
-                        >
-                          <X className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
+                <DndContext
+                  sensors={sensors}
+                  collisionDetection={closestCenter}
+                  onDragEnd={(e) => handleDragEnd(e, routine.id ?? "")}
+                >
+                  <SortableContext
+                    items={routine.exercises.map((e) => e.id ?? "")}
+                    strategy={verticalListSortingStrategy}
+                  >
+                    <div className="divide-y">
+                      {routine.exercises.map((re) => {
+                        const exerciseData = exercises.find((ex) => ex.id === re.exerciseId);
+                        return (
+                          <SortableExerciseRow
+                            key={re.id}
+                            re={re}
+                            exerciseData={exerciseData}
+                            onRemove={(id) => handleRemoveExercise(routine.id ?? "", id)}
+                          />
+                        );
+                      })}
+                    </div>
+                  </SortableContext>
+                </DndContext>
               )}
             </div>
 

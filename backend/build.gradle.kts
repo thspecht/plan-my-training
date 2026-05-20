@@ -31,3 +31,7 @@ dependencies {
     runtimeOnly("org.hibernate.orm:hibernate-community-dialects")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
 }
+
+tasks.withType<Test> {
+    useJUnitPlatform()
+}

@@ -1,12 +1,14 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Dumbbell, ListChecks, FolderOpen, BarChart3 } from "lucide-react";
+import { Dumbbell, ListChecks, FolderOpen, BarChart3, CalendarDays, LayoutTemplate } from "lucide-react";
 
 const navItems = [
   { path: "/", label: "Exercises", icon: Dumbbell },
   { path: "/routines", label: "Routines", icon: ListChecks },
   { path: "/programs", label: "Programs", icon: FolderOpen },
+  { path: "/schedule", label: "Schedule", icon: CalendarDays },
   { path: "/volume", label: "Volume", icon: BarChart3 },
+  { path: "/templates", label: "Templates", icon: LayoutTemplate },
 ];
 
 export function Layout() {

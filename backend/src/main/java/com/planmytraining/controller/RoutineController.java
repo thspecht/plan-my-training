@@ -2,6 +2,7 @@ package com.planmytraining.controller;
 
 import com.planmytraining.dto.AddExerciseToRoutineDto;
 import com.planmytraining.dto.CreateRoutineDto;
+import com.planmytraining.dto.ReorderRoutineExercisesDto;
 import com.planmytraining.dto.RoutineDto;
 import com.planmytraining.service.RoutineService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -67,6 +68,12 @@ public class RoutineController {
     @Operation(operationId = "removeExerciseFromRoutine")
     public void removeExercise(@PathVariable UUID id, @PathVariable UUID exerciseId) {
         routineService.removeExercise(id, exerciseId);
+    }
+
+    @PutMapping("/{id}/exercises/reorder")
+    @Operation(operationId = "reorderRoutineExercises")
+    public RoutineDto reorderExercises(@PathVariable UUID id, @Valid @RequestBody ReorderRoutineExercisesDto dto) {
+        return routineService.reorderExercises(id, dto);
     }
 
     @DeleteMapping("/{id}")

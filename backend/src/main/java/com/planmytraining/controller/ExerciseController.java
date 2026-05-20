@@ -1,6 +1,7 @@
 package com.planmytraining.controller;
 
 import com.planmytraining.dto.CreateExerciseDto;
+import com.planmytraining.dto.ExerciseAlternativeDto;
 import com.planmytraining.dto.ExerciseDto;
 import com.planmytraining.service.ExerciseService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -39,6 +40,12 @@ public class ExerciseController {
     @Operation(operationId = "getExerciseById")
     public ExerciseDto findById(@PathVariable UUID id) {
         return exerciseService.findById(id);
+    }
+
+    @GetMapping("/{id}/alternatives")
+    @Operation(operationId = "getExerciseAlternatives")
+    public List<ExerciseAlternativeDto> findAlternatives(@PathVariable UUID id) {
+        return exerciseService.findAlternatives(id);
     }
 
     @PostMapping

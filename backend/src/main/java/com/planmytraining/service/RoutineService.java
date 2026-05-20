@@ -2,10 +2,12 @@ package com.planmytraining.service;
 
 import com.planmytraining.dto.AddExerciseToRoutineDto;
 import com.planmytraining.dto.CreateRoutineDto;
+import com.planmytraining.dto.ReorderRoutineExercisesDto;
 import com.planmytraining.dto.RoutineDto;
 import com.planmytraining.dto.RoutineExerciseDto;
 import com.planmytraining.model.Exercise;
 import com.planmytraining.model.Routine;
+import com.planmytraining.model.RoutineExercise;
 import com.planmytraining.repository.ExerciseRepository;
 import com.planmytraining.repository.RoutineRepository;
 import com.planmytraining.repository.RoutineExerciseRepository;
@@ -15,7 +17,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional(readOnly = true)
@@ -74,7 +79,14 @@ public class RoutineService {
             throw new DuplicateExerciseException(exercise.getName(), routine.getName());
         }
 
-        routine.addExercise(exercise, dto.sets(), dto.reps());
+        int nextOrder = routine.getExercises().stream()
+                .mapToInt(RoutineExercise::getSortOrder)
+                .max()
+                .orElse(-1) + 1;
+
+        RoutineExercise re = new RoutineExercise(routine, exercise, dto.sets(), dto.reps());
+        re.setSortOrder(nextOrder);
+        routine.getExercises().add(re);
         routineRepository.save(routine);
         return toDto(routine);
     }
@@ -88,13 +100,32 @@ public class RoutineService {
     }
 
     @Transactional
+    public RoutineDto reorderExercises(UUID routineId, ReorderRoutineExercisesDto dto) {
+        Routine routine = routineRepository.findById(routineId)
+                .orElseThrow(() -> new IllegalArgumentException("Routine not found: " + routineId));
+
+        Map<UUID, RoutineExercise> exerciseMap = routine.getExercises().stream()
+                .collect(Collectors.toMap(RoutineExercise::getId, Function.identity()));
+
+        for (int i = 0; i < dto.exerciseIds().size(); i++) {
+            RoutineExercise re = exerciseMap.get(dto.exerciseIds().get(i));
+            if (re != null) {
+                re.setSortOrder(i);
+            }
+        }
+
+        routineRepository.save(routine);
+        return toDto(routine);
+    }
+
+    @Transactional
     public void delete(UUID id) {
         routineRepository.deleteById(id);
     }
 
     private RoutineDto toDto(Routine routine) {
         List<RoutineExerciseDto> exercises = routine.getExercises().stream()
-                .sorted(Comparator.comparing(re -> re.getExercise().getName(), String.CASE_INSENSITIVE_ORDER))
+                .sorted(Comparator.comparingInt(RoutineExercise::getSortOrder))
                 .map(re -> new RoutineExerciseDto(
                         re.getId(),
                         re.getExercise().getId(),

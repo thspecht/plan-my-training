@@ -9,11 +9,15 @@ import type {
   CreateExerciseDto,
   CreateProgramDto,
   CreateRoutineDto,
+  ExerciseAlternativeDto,
   ExerciseDto,
   GetWeeklyVolumeParams,
   MuscleGroupVolumeDto,
   ProgramDto,
-  RoutineDto
+  ProgramTemplateDto,
+  ReorderRoutineExercisesDto,
+  RoutineDto,
+  VolumeLandmarkDto
 } from './model';
 
 import { customFetch } from './fetcher';
@@ -112,6 +116,40 @@ export const deleteRoutine = async (id: string, options?: RequestInit): Promise<
     method: 'DELETE'
 
 
+  }
+);}
+
+
+
+export type reorderRoutineExercisesResponse200 = {
+  data: RoutineDto
+  status: 200
+}
+
+export type reorderRoutineExercisesResponseSuccess = (reorderRoutineExercisesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type reorderRoutineExercisesResponse = (reorderRoutineExercisesResponseSuccess)
+
+export const getReorderRoutineExercisesUrl = (id: string,) => {
+
+
+
+
+  return `/api/routines/${id}/exercises/reorder`
+}
+
+export const reorderRoutineExercises = async (id: string,
+    reorderRoutineExercisesDto: ReorderRoutineExercisesDto, options?: RequestInit): Promise<reorderRoutineExercisesResponse> => {
+
+  return customFetch<reorderRoutineExercisesResponse>(getReorderRoutineExercisesUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(reorderRoutineExercisesDto)
   }
 );}
 
@@ -310,6 +348,39 @@ export const deleteExercise = async (id: string, options?: RequestInit): Promise
   {
     ...options,
     method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export type importTemplateResponse201 = {
+  data: ProgramDto
+  status: 201
+}
+
+export type importTemplateResponseSuccess = (importTemplateResponse201) & {
+  headers: Headers;
+};
+;
+
+export type importTemplateResponse = (importTemplateResponseSuccess)
+
+export const getImportTemplateUrl = (templateId: string,) => {
+
+
+
+
+  return `/api/templates/${templateId}/import`
+}
+
+export const importTemplate = async (templateId: string, options?: RequestInit): Promise<importTemplateResponse> => {
+
+  return customFetch<importTemplateResponse>(getImportTemplateUrl(templateId),
+  {
+    ...options,
+    method: 'POST'
 
 
   }
@@ -692,6 +763,72 @@ export const getRoutineVolume = async (id: string, options?: RequestInit): Promi
 
 
 
+export type getVolumeLandmarksResponse200 = {
+  data: VolumeLandmarkDto[]
+  status: 200
+}
+
+export type getVolumeLandmarksResponseSuccess = (getVolumeLandmarksResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getVolumeLandmarksResponse = (getVolumeLandmarksResponseSuccess)
+
+export const getGetVolumeLandmarksUrl = () => {
+
+
+
+
+  return `/api/volume/landmarks`
+}
+
+export const getVolumeLandmarks = async ( options?: RequestInit): Promise<getVolumeLandmarksResponse> => {
+
+  return customFetch<getVolumeLandmarksResponse>(getGetVolumeLandmarksUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getTemplatesResponse200 = {
+  data: ProgramTemplateDto[]
+  status: 200
+}
+
+export type getTemplatesResponseSuccess = (getTemplatesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getTemplatesResponse = (getTemplatesResponseSuccess)
+
+export const getGetTemplatesUrl = () => {
+
+
+
+
+  return `/api/templates`
+}
+
+export const getTemplates = async ( options?: RequestInit): Promise<getTemplatesResponse> => {
+
+  return customFetch<getTemplatesResponse>(getGetTemplatesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
 export type getProgramVolumeResponse200 = {
   data: MuscleGroupVolumeDto[]
   status: 200
@@ -715,6 +852,39 @@ export const getGetProgramVolumeUrl = (id: string,) => {
 export const getProgramVolume = async (id: string, options?: RequestInit): Promise<getProgramVolumeResponse> => {
 
   return customFetch<getProgramVolumeResponse>(getGetProgramVolumeUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getExerciseAlternativesResponse200 = {
+  data: ExerciseAlternativeDto[]
+  status: 200
+}
+
+export type getExerciseAlternativesResponseSuccess = (getExerciseAlternativesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getExerciseAlternativesResponse = (getExerciseAlternativesResponseSuccess)
+
+export const getGetExerciseAlternativesUrl = (id: string,) => {
+
+
+
+
+  return `/api/exercises/${id}/alternatives`
+}
+
+export const getExerciseAlternatives = async (id: string, options?: RequestInit): Promise<getExerciseAlternativesResponse> => {
+
+  return customFetch<getExerciseAlternativesResponse>(getGetExerciseAlternativesUrl(id),
   {
     ...options,
     method: 'GET'
