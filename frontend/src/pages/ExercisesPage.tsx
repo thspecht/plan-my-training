@@ -111,10 +111,10 @@ export function ExercisesPage() {
         />
       </div>
 
-      <div className="space-y-3 rounded-lg border bg-muted/30 p-4">
+      <div className="space-y-3 rounded-lg border bg-muted/30 p-5">
         <div className="flex items-center gap-3">
-          <span className="text-xs font-medium text-muted-foreground shrink-0">Equipment</span>
-          <div className="flex flex-wrap gap-1.5">
+          <span className="text-sm font-medium text-muted-foreground shrink-0">Equipment</span>
+          <div className="flex flex-wrap gap-2">
             {ALL_EQUIPMENT.map((eq) => {
               const isAllSelected = filterEquipment.size === ALL_EQUIPMENT.length;
               const isActive = filterEquipment.has(eq);
@@ -134,7 +134,7 @@ export function ExercisesPage() {
                       setFilterEquipment(new Set([...filterEquipment, eq]));
                     }
                   }}
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
                     isActive && !isAllSelected
                       ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/30"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -148,16 +148,16 @@ export function ExercisesPage() {
           {filterEquipment.size < ALL_EQUIPMENT.length && (
             <button
               onClick={() => setFilterEquipment(new Set(ALL_EQUIPMENT))}
-              className="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0"
+              className="ml-auto inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors shrink-0"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-4 w-4" />
             </button>
           )}
         </div>
 
         <div className="flex items-start gap-3">
-          <span className="text-xs font-medium text-muted-foreground shrink-0 pt-1">Muscles</span>
-          <div className="flex flex-wrap gap-1.5">
+          <span className="text-sm font-medium text-muted-foreground shrink-0 pt-1.5">Muscles</span>
+          <div className="flex flex-wrap gap-2">
             {ALL_MUSCLE_GROUPS.map((mg) => {
               const isAllSelected = filterMuscleGroups.size === ALL_MUSCLE_GROUPS.length;
               const isActive = filterMuscleGroups.has(mg);
@@ -178,13 +178,13 @@ export function ExercisesPage() {
                       setFilterMuscleGroups(new Set([...filterMuscleGroups, mg]));
                     }
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
                     isActive && !isAllSelected
                       ? tileColor.active + " ring-1 ring-inset"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
-                  <MuscleGroupIcon muscleGroup={mg} size={16} className={isActive && !isAllSelected ? tileColor.icon : "text-muted-foreground/50"} />
+                  <MuscleGroupIcon muscleGroup={mg} size={18} className={isActive && !isAllSelected ? tileColor.icon : "text-muted-foreground/50"} />
                   {formatMuscleGroup(mg)}
                 </button>
               );
@@ -193,9 +193,9 @@ export function ExercisesPage() {
           {filterMuscleGroups.size < ALL_MUSCLE_GROUPS.length && (
             <button
               onClick={() => setFilterMuscleGroups(new Set(ALL_MUSCLE_GROUPS))}
-              className="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0"
+              className="ml-auto inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors shrink-0"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-4 w-4" />
             </button>
           )}
         </div>

@@ -388,13 +388,13 @@ export function RoutinesPage() {
                                   }
                                   setSelectedExercise("");
                                 }}
-                                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
+                                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium ring-1 ring-inset transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
                                   isActive && !isAllSelected
                                     ? tileColor.active
                                     : "bg-muted/50 text-muted-foreground ring-transparent hover:bg-muted"
                                 }`}
                               >
-                                <MuscleGroupIcon muscleGroup={mg} size={16} className={tileColor.icon} />
+                                <MuscleGroupIcon muscleGroup={mg} size={18} className={tileColor.icon} />
                                 {formatMuscleGroup(mg)}
                               </button>
                             );
