@@ -143,7 +143,7 @@ export function ExerciseDetailPage() {
     <div className="max-w-2xl space-y-8">
       <button
         onClick={() => navigate("/")}
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 rounded-md"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to exercises
@@ -246,7 +246,7 @@ export function ExerciseDetailPage() {
                           key={e}
                           type="button"
                           onClick={() => updateMuscleGroup(index, "effectiveness", e)}
-                          className={`px-2.5 py-1 text-[11px] font-medium border-r last:border-r-0 transition-colors ${
+                          className={`px-2.5 py-1 text-[11px] font-medium border-r last:border-r-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:z-10 focus-visible:relative ${
                             mg.effectiveness === e
                               ? EFFECTIVENESS_SEGMENT_COLORS[e]
                               : "bg-background text-muted-foreground hover:bg-muted border-transparent"
@@ -269,7 +269,7 @@ export function ExerciseDetailPage() {
 
                   <button
                     onClick={() => removeMuscleGroup(index)}
-                    className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                    className="rounded-md p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
                   >
                     <X className="h-4 w-4" />
                   </button>

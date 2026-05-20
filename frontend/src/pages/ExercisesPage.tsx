@@ -134,7 +134,7 @@ export function ExercisesPage() {
                       setFilterEquipment(new Set([...filterEquipment, eq]));
                     }
                   }}
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-all ${
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
                     isActive && !isAllSelected
                       ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/30"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -178,7 +178,7 @@ export function ExercisesPage() {
                       setFilterMuscleGroups(new Set([...filterMuscleGroups, mg]));
                     }
                   }}
-                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium transition-all ${
+                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
                     isActive && !isAllSelected
                       ? tileColor.active + " ring-1 ring-inset"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"

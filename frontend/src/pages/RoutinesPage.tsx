@@ -388,7 +388,7 @@ export function RoutinesPage() {
                                   }
                                   setSelectedExercise("");
                                 }}
-                                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium ring-1 ring-inset transition-all ${
+                                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium ring-1 ring-inset transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
                                   isActive && !isAllSelected
                                     ? tileColor.active
                                     : "bg-muted/50 text-muted-foreground ring-transparent hover:bg-muted"
