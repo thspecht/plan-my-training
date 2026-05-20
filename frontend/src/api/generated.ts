@@ -7,13 +7,17 @@
 import type {
   AddExerciseToRoutineDto,
   CreateExerciseDto,
+  CreateMesocycleDto,
   CreateProgramDto,
   CreateRoutineDto,
   ExerciseAlternativeDto,
   ExerciseDto,
   GetWeeklyVolumeParams,
+  MesocycleDto,
+  MuscleBalanceDto,
   MuscleGroupVolumeDto,
   ProgramDto,
+  ProgramExportDto,
   ProgramTemplateDto,
   ReorderRoutineExercisesDto,
   RoutineDto,
@@ -624,6 +628,39 @@ export const removeRoutineFromProgram = async (id: string,
 
 
 
+export type generateMesocycleResponse200 = {
+  data: MesocycleDto
+  status: 200
+}
+
+export type generateMesocycleResponseSuccess = (generateMesocycleResponse200) & {
+  headers: Headers;
+};
+;
+
+export type generateMesocycleResponse = (generateMesocycleResponseSuccess)
+
+export const getGenerateMesocycleUrl = () => {
+
+
+
+
+  return `/api/mesocycles/generate`
+}
+
+export const generateMesocycle = async (createMesocycleDto: CreateMesocycleDto, options?: RequestInit): Promise<generateMesocycleResponse> => {
+
+  return customFetch<generateMesocycleResponse>(getGenerateMesocycleUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(createMesocycleDto)
+  }
+);}
+
+
+
 export type getExercisesResponse200 = {
   data: ExerciseDto[]
   status: 200
@@ -852,6 +889,72 @@ export const getGetProgramVolumeUrl = (id: string,) => {
 export const getProgramVolume = async (id: string, options?: RequestInit): Promise<getProgramVolumeResponse> => {
 
   return customFetch<getProgramVolumeResponse>(getGetProgramVolumeUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type exportProgramResponse200 = {
+  data: ProgramExportDto
+  status: 200
+}
+
+export type exportProgramResponseSuccess = (exportProgramResponse200) & {
+  headers: Headers;
+};
+;
+
+export type exportProgramResponse = (exportProgramResponseSuccess)
+
+export const getExportProgramUrl = (id: string,) => {
+
+
+
+
+  return `/api/programs/${id}/export`
+}
+
+export const exportProgram = async (id: string, options?: RequestInit): Promise<exportProgramResponse> => {
+
+  return customFetch<exportProgramResponse>(getExportProgramUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type getProgramBalanceResponse200 = {
+  data: MuscleBalanceDto
+  status: 200
+}
+
+export type getProgramBalanceResponseSuccess = (getProgramBalanceResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getProgramBalanceResponse = (getProgramBalanceResponseSuccess)
+
+export const getGetProgramBalanceUrl = (id: string,) => {
+
+
+
+
+  return `/api/programs/${id}/balance`
+}
+
+export const getProgramBalance = async (id: string, options?: RequestInit): Promise<getProgramBalanceResponse> => {
+
+  return customFetch<getProgramBalanceResponse>(getGetProgramBalanceUrl(id),
   {
     ...options,
     method: 'GET'

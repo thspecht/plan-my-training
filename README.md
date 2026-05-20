@@ -46,6 +46,14 @@ A desktop application for planning strength training routines, tracking volume p
 - Users can create training routines to plan weekly volume
 - Users can add exercises to routines and define sets and reps per exercise
 - The app calculates and displays total volume per muscle group per routine and per week
+- Volume landmarks (MEV/MAV/MRV) are displayed per muscle group for guidance
+- Users can find exercise substitutions ranked by muscle-targeting similarity
+- Users can reorder exercises within routines via drag-and-drop
+- Users can view their weekly schedule in a calendar layout (row per day)
+- Pre-built program templates (PPL, Upper/Lower, Full Body, Bro Split) can be imported with one click
+- Users can generate mesocycle plans with progressive volume ramping and deload weeks
+- The app analyzes push/pull and upper/lower muscle balance ratios and flags imbalances
+- Users can export/print their workout program in a clean printable format
 
 ## Project Phases
 
@@ -205,18 +213,49 @@ SQLite + iCloud Drive uses file-level sync (not row-level). This means:
 
 ---
 
-## Current Status
+### Phase 10: Feature Enhancements — v1.1.0
+**Status: COMPLETE**
 
-**Active Phase:** Phase 10 — Feature Enhancements (IN PROGRESS)
+Planning-focused enhancements for volume management and program creation.
 
-**What's done:** Full backend with 40+ tests passing (JUnit 5). React frontend with all feature screens, client-side routing, Orval-generated API client, 23 component tests (Vitest). Electron shell with bundled minimal JRE (53MB via jlink), automatic backend spawning, and macOS DMG packaging. iCloud Drive integration for cross-device sync with automatic fallback to local storage. Frontend test infrastructure (Vitest + React Testing Library) configured. All 5 feature enhancements complete.
-
-**Completed (feature/volume-landmarks branch):**
 - [x] Volume Landmarks (MEV/MAV/MRV) — backend endpoint + frontend visualization
 - [x] Exercise Substitution/Alternatives — cosine similarity scoring + frontend UI
 - [x] Drag-and-Drop Routine Reordering — sortOrder field + @dnd-kit frontend
-- [x] Calendar/Schedule View
+- [x] Calendar/Schedule View — row-per-day layout with routine assignments
 - [x] Pre-Built Program Templates — 4 templates (PPL, Upper/Lower, Full Body, Bro Split) with import
+- [x] Program selection in Volume Dashboard
+
+---
+
+### Phase 11: Advanced Planning Features — v1.2.0
+**Status: COMPLETE**
+
+Advanced planning tools for mesocycle periodization, muscle balance analysis, and program export.
+
+- [x] Mesocycle Planner (Volume Ramping) — progressive volume increases across weeks with configurable deload
+- [x] Muscle Balance Analysis — push/pull and upper/lower ratio analysis with imbalance warnings
+- [x] Export/Print Workout Plan — printable program view with browser print dialog
+
+---
+
+## Current Status
+
+**Latest Release:** v1.2.0
+
+**What's done:** Full backend with 77+ tests passing (JUnit 5). React frontend with all feature screens, client-side routing, Orval-generated API client, 33 component tests (Vitest). Electron shell with bundled minimal JRE (53MB via jlink), automatic backend spawning, and macOS DMG packaging. iCloud Drive integration for cross-device sync with automatic fallback to local storage.
+
+**v1.2.0 Features:**
+- **Mesocycle Planner** — Generate week-by-week volume projections for a program with configurable weekly multiplier increments and deload weeks (50% of starting volume). Stateless computation using existing `VolumeService`.
+- **Muscle Balance Analysis** — Calculates push/pull and upper/lower volume ratios. Flags imbalances (>1.5 = HIGH warning, >1.2 = MEDIUM) and per-muscle landmark violations (below MEV or above MRV).
+- **Export/Print Workout Plan** — Full program export view with exercises, sets, reps, and per-routine volume breakdown. Uses browser print dialog with Tailwind print classes (no external PDF dependency).
+
+**v1.1.0 Features:**
+- Volume Landmarks (MEV/MAV/MRV) — backend endpoint + frontend visualization
+- Exercise Substitution/Alternatives — cosine similarity scoring + frontend UI
+- Drag-and-Drop Routine Reordering — sortOrder field + @dnd-kit frontend
+- Calendar/Schedule View — row-per-day layout
+- Pre-Built Program Templates — 4 templates with one-click import
+- Program selection in Volume Dashboard
 
 **Key packaging fixes applied:**
 - Frontend served by Spring Boot (not `file://` URLs) — SPA routing works correctly

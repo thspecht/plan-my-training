@@ -1,6 +1,6 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Dumbbell, ListChecks, FolderOpen, BarChart3, CalendarDays, LayoutTemplate } from "lucide-react";
+import { Dumbbell, ListChecks, FolderOpen, BarChart3, CalendarDays, LayoutTemplate, TrendingUp, Scale, Printer } from "lucide-react";
 
 const navItems = [
   { path: "/", label: "Exercises", icon: Dumbbell },
@@ -8,6 +8,9 @@ const navItems = [
   { path: "/programs", label: "Programs", icon: FolderOpen },
   { path: "/schedule", label: "Schedule", icon: CalendarDays },
   { path: "/volume", label: "Volume", icon: BarChart3 },
+  { path: "/mesocycle", label: "Mesocycle", icon: TrendingUp },
+  { path: "/balance", label: "Balance", icon: Scale },
+  { path: "/export", label: "Export", icon: Printer },
   { path: "/templates", label: "Templates", icon: LayoutTemplate },
 ];
 

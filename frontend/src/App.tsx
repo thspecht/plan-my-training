@@ -9,6 +9,9 @@ import { ProgramsPage } from "@/pages/ProgramsPage";
 import { VolumePage } from "@/pages/VolumePage";
 import { SchedulePage } from "@/pages/SchedulePage";
 import { TemplatesPage } from "@/pages/TemplatesPage";
+import { MesocyclePage } from "@/pages/MesocyclePage";
+import { BalancePage } from "@/pages/BalancePage";
+import { ExportPage } from "@/pages/ExportPage";
 
 function App() {
   const backendReady = useBackendReady();
@@ -28,6 +31,9 @@ function App() {
           <Route path="/volume" element={<VolumePage />} />
           <Route path="/schedule" element={<SchedulePage />} />
           <Route path="/templates" element={<TemplatesPage />} />
+          <Route path="/mesocycle" element={<MesocyclePage />} />
+          <Route path="/balance" element={<BalancePage />} />
+          <Route path="/export" element={<ExportPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
