@@ -181,11 +181,13 @@ export function ExerciseDetailPage() {
               onValueChange={(v) => v && setEquipment(v as ExerciseDtoEquipment)}
             >
               <SelectTrigger id="equipment" className="max-w-sm">
-                <SelectValue />
+                <SelectValue>
+                  {(value: string) => value ? formatEquipment(value) : "Select equipment"}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {EQUIPMENT_VALUES.map((e) => (
-                  <SelectItem key={e} value={e}>
+                  <SelectItem key={e} value={e} label={formatEquipment(e)}>
                     {formatEquipment(e)}
                   </SelectItem>
                 ))}
@@ -228,11 +230,13 @@ export function ExerciseDetailPage() {
                     onValueChange={(v) => v && updateMuscleGroup(index, "muscleGroup", v)}
                   >
                     <SelectTrigger className="w-[180px]">
-                      <SelectValue />
+                      <SelectValue>
+                        {(value: string) => value ? formatMuscleGroup(value) : "Select muscle group"}
+                      </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
                       {MUSCLE_GROUPS.map((g) => (
-                        <SelectItem key={g} value={g}>
+                        <SelectItem key={g} value={g} label={formatMuscleGroup(g)}>
                           {formatMuscleGroup(g)}
                         </SelectItem>
                       ))}
