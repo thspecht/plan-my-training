@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Layout } from "@/components/Layout";
+import { LoadingScreen } from "@/components/LoadingScreen";
+import { useBackendReady } from "@/hooks/useBackendReady";
 import { ExercisesPage } from "@/pages/ExercisesPage";
 import { ExerciseDetailPage } from "@/pages/ExerciseDetailPage";
 import { RoutinesPage } from "@/pages/RoutinesPage";
@@ -7,6 +9,12 @@ import { ProgramsPage } from "@/pages/ProgramsPage";
 import { VolumePage } from "@/pages/VolumePage";
 
 function App() {
+  const backendReady = useBackendReady();
+
+  if (!backendReady) {
+    return <LoadingScreen />;
+  }
+
   return (
     <BrowserRouter>
       <Routes>
