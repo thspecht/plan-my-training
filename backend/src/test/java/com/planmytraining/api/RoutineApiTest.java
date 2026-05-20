@@ -108,9 +108,11 @@ class RoutineApiTest {
         RoutineDto routine = createRoutine("Remove Test Routine");
 
         AddExerciseToRoutineDto addDto = new AddExerciseToRoutineDto(exercise.id(), 3, 10);
-        rest.postForEntity("/api/routines/" + routine.id() + "/exercises", addDto, RoutineDto.class);
+        ResponseEntity<RoutineDto> addResponse = rest.postForEntity(
+                "/api/routines/" + routine.id() + "/exercises", addDto, RoutineDto.class);
+        UUID routineExerciseId = addResponse.getBody().exercises().getFirst().id();
 
-        rest.delete("/api/routines/" + routine.id() + "/exercises/" + exercise.id());
+        rest.delete("/api/routines/" + routine.id() + "/exercises/" + routineExerciseId);
 
         ResponseEntity<RoutineDto> response = rest.getForEntity("/api/routines/" + routine.id(), RoutineDto.class);
         assertTrue(response.getBody().exercises().isEmpty());
