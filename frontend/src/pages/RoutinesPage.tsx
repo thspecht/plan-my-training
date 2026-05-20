@@ -96,7 +96,7 @@ function EquipmentSummary({ exercises, routineExercises }: { exercises: Exercise
 
   if (neededEquipment.size === 0) return null;
 
-  const sorted = [...neededEquipment].sort();
+  const sorted = [...neededEquipment];
 
   return (
     <div className="border-t px-5 py-3">
@@ -136,7 +136,7 @@ function VolumeIndicator({ routineId, exerciseCount, version }: { routineId: str
   const totalVolume = volumes.reduce((sum, v) => sum + (v.volume ?? 0), 0);
   if (totalVolume === 0) return null;
 
-  const sorted = [...volumes].sort((a, b) => (b.volume ?? 0) - (a.volume ?? 0));
+  const sorted = volumes;
 
   return (
     <div className="border-t px-5 py-4 space-y-2">

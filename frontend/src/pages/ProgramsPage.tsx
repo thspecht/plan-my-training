@@ -70,7 +70,7 @@ function ProgramVolumeIndicator({ programId, version }: { programId: string; ver
   const totalVolume = volumes.reduce((sum, v) => sum + (v.volume ?? 0), 0);
   if (totalVolume === 0) return null;
 
-  const sorted = [...volumes].sort((a, b) => (b.volume ?? 0) - (a.volume ?? 0));
+  const sorted = volumes;
 
   return (
     <div className="border-t px-5 py-4 space-y-2">

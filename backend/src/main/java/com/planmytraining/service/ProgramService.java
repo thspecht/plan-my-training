@@ -8,9 +8,11 @@ import com.planmytraining.model.Program;
 import com.planmytraining.model.Routine;
 import com.planmytraining.repository.ProgramRepository;
 import com.planmytraining.repository.RoutineRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
@@ -27,7 +29,7 @@ public class ProgramService {
     }
 
     public List<ProgramDto> findAll() {
-        return programRepository.findAll().stream()
+        return programRepository.findAll(Sort.by("name").ascending()).stream()
                 .map(this::toDto)
                 .toList();
     }
@@ -97,6 +99,7 @@ public class ProgramService {
 
     private RoutineDto routineToDto(Routine routine) {
         var exercises = routine.getExercises().stream()
+                .sorted(Comparator.comparing(re -> re.getExercise().getName(), String.CASE_INSENSITIVE_ORDER))
                 .map(re -> new RoutineExerciseDto(
                         re.getId(),
                         re.getExercise().getId(),
