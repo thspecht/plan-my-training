@@ -221,24 +221,22 @@ export function ExercisesPage() {
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {groupExercises.map((exercise) => (
                   <Link key={exercise.id} to={`/exercises/${exercise.id}`}>
-                    <div className="group rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-sm">
-                      <div className="flex items-center justify-between">
-                        <p className="font-medium text-card-foreground group-hover:text-primary transition-colors">
-                          {exercise.name}
-                        </p>
-                        {exercise.equipment && (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-                            <Dumbbell className="h-3 w-3" />
-                            {formatEquipment(exercise.equipment)}
-                          </span>
-                        )}
-                      </div>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
+                    <div className="group rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-md hover:-translate-y-0.5">
+                      <p className="text-sm font-semibold text-card-foreground group-hover:text-primary transition-colors">
+                        {exercise.name}
+                      </p>
+                      {exercise.equipment && (
+                        <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-muted-foreground/70">
+                          <Dumbbell className="h-2.5 w-2.5" />
+                          {formatEquipment(exercise.equipment)}
+                        </span>
+                      )}
+                      <div className="mt-2.5 flex flex-wrap gap-1">
                         {exercise.muscleGroups?.map((mg) => (
                           <Badge
                             key={mg.muscleGroup}
                             variant="secondary"
-                            className={`text-[11px] border ${EFFECTIVENESS_COLORS[mg.effectiveness ?? "ZERO"]}`}
+                            className={`text-[10px] border ${EFFECTIVENESS_COLORS[mg.effectiveness ?? "ZERO"]}`}
                           >
                             {formatMuscleGroup(mg.muscleGroup ?? "")}
                           </Badge>
