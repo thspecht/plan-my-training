@@ -83,7 +83,11 @@ export function BalancePage() {
         <Label>Program</Label>
         <Select value={selectedProgramId} onValueChange={setSelectedProgramId}>
           <SelectTrigger>
-            <SelectValue placeholder="Select a program" />
+            <SelectValue placeholder="Select a program">
+              {selectedProgramId
+                ? programs.find((p) => p.id === selectedProgramId)?.name
+                : undefined}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             {programs.map((p) => (
