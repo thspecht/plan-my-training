@@ -111,98 +111,93 @@ export function ExercisesPage() {
         />
       </div>
 
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-medium text-muted-foreground">Equipment</span>
+      <div className="space-y-3 rounded-lg border bg-muted/30 p-3">
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-medium text-muted-foreground shrink-0">Equipment</span>
+          <div className="flex flex-wrap gap-1">
+            {ALL_EQUIPMENT.map((eq) => {
+              const isAllSelected = filterEquipment.size === ALL_EQUIPMENT.length;
+              const isActive = filterEquipment.has(eq);
+              return (
+                <button
+                  key={eq}
+                  onClick={() => {
+                    if (isAllSelected) {
+                      setFilterEquipment(new Set([eq]));
+                    } else if (isActive && filterEquipment.size === 1) {
+                      setFilterEquipment(new Set(ALL_EQUIPMENT));
+                    } else if (isActive) {
+                      const next = new Set(filterEquipment);
+                      next.delete(eq);
+                      setFilterEquipment(next);
+                    } else {
+                      setFilterEquipment(new Set([...filterEquipment, eq]));
+                    }
+                  }}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-all ${
+                    isActive && !isAllSelected
+                      ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/30"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  }`}
+                >
+                  {formatEquipment(eq)}
+                </button>
+              );
+            })}
+          </div>
           {filterEquipment.size < ALL_EQUIPMENT.length && (
             <button
               onClick={() => setFilterEquipment(new Set(ALL_EQUIPMENT))}
-              className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+              className="ml-auto inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors shrink-0"
             >
               <RotateCcw className="h-3 w-3" />
-              Reset
             </button>
           )}
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          {ALL_EQUIPMENT.map((eq) => {
-            const isAllSelected = filterEquipment.size === ALL_EQUIPMENT.length;
-            const isActive = filterEquipment.has(eq);
-            return (
-              <button
-                key={eq}
-                onClick={() => {
-                  if (isAllSelected) {
-                    setFilterEquipment(new Set([eq]));
-                  } else if (isActive && filterEquipment.size === 1) {
-                    setFilterEquipment(new Set(ALL_EQUIPMENT));
-                  } else if (isActive) {
-                    const next = new Set(filterEquipment);
-                    next.delete(eq);
-                    setFilterEquipment(next);
-                  } else {
-                    setFilterEquipment(new Set([...filterEquipment, eq]));
-                  }
-                }}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset transition-all ${
-                  isActive && !isAllSelected
-                    ? "bg-primary/10 text-primary ring-primary/30"
-                    : "bg-muted/50 text-muted-foreground ring-transparent hover:bg-muted"
-                }`}
-              >
-                <Dumbbell className="h-3 w-3" />
-                {formatEquipment(eq)}
-              </button>
-            );
-          })}
-        </div>
-      </div>
 
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-medium text-muted-foreground">Muscle Group</span>
+        <div className="flex items-start gap-3">
+          <span className="text-xs font-medium text-muted-foreground shrink-0 pt-0.5">Muscles</span>
+          <div className="flex flex-wrap gap-1">
+            {ALL_MUSCLE_GROUPS.map((mg) => {
+              const isAllSelected = filterMuscleGroups.size === ALL_MUSCLE_GROUPS.length;
+              const isActive = filterMuscleGroups.has(mg);
+              const tileColor = MUSCLE_GROUP_TILE_COLORS[mg];
+              return (
+                <button
+                  key={mg}
+                  onClick={() => {
+                    if (isAllSelected) {
+                      setFilterMuscleGroups(new Set([mg]));
+                    } else if (isActive && filterMuscleGroups.size === 1) {
+                      setFilterMuscleGroups(new Set(ALL_MUSCLE_GROUPS));
+                    } else if (isActive) {
+                      const next = new Set(filterMuscleGroups);
+                      next.delete(mg);
+                      setFilterMuscleGroups(next);
+                    } else {
+                      setFilterMuscleGroups(new Set([...filterMuscleGroups, mg]));
+                    }
+                  }}
+                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium transition-all ${
+                    isActive && !isAllSelected
+                      ? tileColor.active + " ring-1 ring-inset"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  }`}
+                >
+                  <MuscleGroupIcon muscleGroup={mg} size={14} className={isActive && !isAllSelected ? tileColor.icon : "text-muted-foreground/50"} />
+                  {formatMuscleGroup(mg)}
+                </button>
+              );
+            })}
+          </div>
           {filterMuscleGroups.size < ALL_MUSCLE_GROUPS.length && (
             <button
               onClick={() => setFilterMuscleGroups(new Set(ALL_MUSCLE_GROUPS))}
-              className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+              className="ml-auto inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors shrink-0"
             >
               <RotateCcw className="h-3 w-3" />
-              Reset
             </button>
           )}
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {ALL_MUSCLE_GROUPS.map((mg) => {
-            const isAllSelected = filterMuscleGroups.size === ALL_MUSCLE_GROUPS.length;
-            const isActive = filterMuscleGroups.has(mg);
-            const tileColor = MUSCLE_GROUP_TILE_COLORS[mg];
-            return (
-              <button
-                key={mg}
-                onClick={() => {
-                  if (isAllSelected) {
-                    setFilterMuscleGroups(new Set([mg]));
-                  } else if (isActive && filterMuscleGroups.size === 1) {
-                    setFilterMuscleGroups(new Set(ALL_MUSCLE_GROUPS));
-                  } else if (isActive) {
-                    const next = new Set(filterMuscleGroups);
-                    next.delete(mg);
-                    setFilterMuscleGroups(next);
-                  } else {
-                    setFilterMuscleGroups(new Set([...filterMuscleGroups, mg]));
-                  }
-                }}
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium ring-1 ring-inset transition-all ${
-                  isActive && !isAllSelected
-                    ? tileColor.active
-                    : "bg-muted/50 text-muted-foreground ring-transparent hover:bg-muted"
-                }`}
-              >
-                <MuscleGroupIcon muscleGroup={mg} size={20} className={tileColor.icon} />
-                {formatMuscleGroup(mg)}
-              </button>
-            );
-          })}
         </div>
       </div>
 
