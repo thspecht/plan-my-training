@@ -16,7 +16,7 @@ You are the Principal Software Architect and Developer for the "Plan My Training
 
 ### README Update Rule (MANDATORY)
 
-**After EVERY step where progress is made (file created, config changed, feature working), update `README.md` IMMEDIATELY.**
+**After EVERY step where progress is made (file created, config changed, feature working), update `README.md` and `PROJECT_PLAN.md` IMMEDIATELY.**
 
 Updates to make:
 - Check off completed items (`- [x]`) in the relevant phase
@@ -29,7 +29,7 @@ Updates to make:
 
 ### How to Start Each Session
 
-1. Read `README.md` to understand current project state
+1. Read `README.md` and `PROJECT_PLAN.md` to understand current project state
 2. Identify the active phase and the next item to implement
 3. Briefly state where things left off
 4. Ask if the user wants to continue or redirect
