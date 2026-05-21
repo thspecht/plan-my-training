@@ -9,12 +9,13 @@ vi.mock("@/api/generated", () => ({
 }));
 
 import { getPrograms, getProgramBalance } from "@/api/generated";
+import type {MuscleBalanceDto} from "@/api/model";
 
 const mockPrograms = [
   { id: "p1", name: "Push Pull Legs", trainingDaysPerWeek: 6, routines: [] },
 ];
 
-const mockBalance = {
+const mockBalance: MuscleBalanceDto = {
   pushPullRatio: 1.35,
   upperLowerRatio: 2.10,
   volumes: [

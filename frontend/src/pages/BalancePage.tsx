@@ -81,7 +81,7 @@ export function BalancePage() {
 
       <div className="max-w-sm space-y-2">
         <Label>Program</Label>
-        <Select value={selectedProgramId} onValueChange={setSelectedProgramId}>
+        <Select value={selectedProgramId} onValueChange={(v) => v && setSelectedProgramId(v)}>
           <SelectTrigger>
             <SelectValue placeholder="Select a program">
               {selectedProgramId

@@ -88,7 +88,7 @@ export function MesocyclePage() {
       <div className="grid gap-4 rounded-lg border p-6 sm:grid-cols-2 lg:grid-cols-3">
         <div className="space-y-2">
           <Label>Program</Label>
-          <Select value={selectedProgramId} onValueChange={setSelectedProgramId}>
+          <Select value={selectedProgramId} onValueChange={(v) => v && setSelectedProgramId(v)}>
             <SelectTrigger>
               <SelectValue placeholder="Select a program">
                 {selectedProgramId

@@ -9,12 +9,13 @@ vi.mock("@/api/generated", () => ({
 }));
 
 import { getPrograms, exportProgram } from "@/api/generated";
+import type {ProgramExportDto} from "@/api/model";
 
 const mockPrograms = [
   { id: "p1", name: "Push Pull Legs", trainingDaysPerWeek: 6, routines: [] },
 ];
 
-const mockExport = {
+const mockExport: ProgramExportDto = {
   programName: "Push Pull Legs",
   trainingDaysPerWeek: 6,
   routines: [

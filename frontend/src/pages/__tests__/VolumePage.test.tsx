@@ -14,19 +14,20 @@ vi.mock("@/api/generated", () => ({
 }));
 
 import { getRoutines, getPrograms, getVolumeLandmarks, getRoutineVolume } from "@/api/generated";
+import type {MuscleGroupVolumeDto, VolumeLandmarkDto} from "@/api/model";
 
 const mockRoutines = [
   { id: "r1", name: "Push Day", exercises: [] },
   { id: "r2", name: "Pull Day", exercises: [] },
 ];
 
-const mockLandmarks = [
+const mockLandmarks: VolumeLandmarkDto[] = [
   { muscleGroup: "CHEST", mev: 8, mav: 14, mrv: 20 },
   { muscleGroup: "TRICEPS", mev: 4, mav: 10, mrv: 14 },
   { muscleGroup: "FRONT_DELT", mev: 4, mav: 10, mrv: 16 },
 ];
 
-const mockVolumes = [
+const mockVolumes: MuscleGroupVolumeDto[] = [
   { muscleGroup: "CHEST", volume: 12 },
   { muscleGroup: "TRICEPS", volume: 3 },
   { muscleGroup: "FRONT_DELT", volume: 18 },

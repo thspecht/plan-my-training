@@ -10,13 +10,14 @@ vi.mock("@/api/generated", () => ({
 }));
 
 import { getPrograms, generateMesocycle } from "@/api/generated";
+import type {MesocycleDto} from "@/api/model";
 
 const mockPrograms = [
   { id: "p1", name: "Push Pull Legs", trainingDaysPerWeek: 6, routines: [] },
   { id: "p2", name: "Upper Lower", trainingDaysPerWeek: 4, routines: [] },
 ];
 
-const mockMesocycle = {
+const mockMesocycle: MesocycleDto = {
   id: "meso-1",
   programId: "p1",
   programName: "Push Pull Legs",

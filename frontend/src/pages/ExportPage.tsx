@@ -79,7 +79,7 @@ export function ExportPage() {
 
       <div className="max-w-sm space-y-2 print:hidden">
         <Label>Program</Label>
-        <Select value={selectedProgramId} onValueChange={setSelectedProgramId}>
+        <Select value={selectedProgramId} onValueChange={(v) => v && setSelectedProgramId(v)}>
           <SelectTrigger>
             <SelectValue placeholder="Select a program">
               {selectedProgramId

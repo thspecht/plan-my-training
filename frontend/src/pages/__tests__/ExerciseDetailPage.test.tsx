@@ -12,8 +12,9 @@ vi.mock("@/api/generated", () => ({
 }));
 
 import { getExerciseById, getExerciseAlternatives } from "@/api/generated";
+import type {ExerciseAlternativeDto, ExerciseDto} from "@/api/model";
 
-const mockExercise = {
+const mockExercise: ExerciseDto = {
   id: "ex-1",
   name: "Bench Press",
   equipment: "BARBELL",
@@ -23,7 +24,7 @@ const mockExercise = {
   ],
 };
 
-const mockAlternatives = [
+const mockAlternatives: ExerciseAlternativeDto[] = [
   {
     exercise: { id: "ex-2", name: "Incline Bench Press", equipment: "BARBELL", muscleGroups: [] },
     similarityScore: 0.92,

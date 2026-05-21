@@ -96,7 +96,7 @@ export function SchedulePage() {
         </div>
         {programs.length > 1 && (
           <div className="w-full md:w-64">
-            <Select value={selectedProgramId} onValueChange={setSelectedProgramId}>
+            <Select value={selectedProgramId} onValueChange={(v) => v && setSelectedProgramId(v)}>
               <SelectTrigger>
                 <SelectValue placeholder="Select a program">
                   {selectedProgramId

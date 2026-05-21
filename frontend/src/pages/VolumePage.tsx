@@ -4,23 +4,24 @@ import { getRoutines, getPrograms, getRoutineVolume, getWeeklyVolume, getProgram
 import type { RoutineDto, ProgramDto, MuscleGroupVolumeDto, VolumeLandmarkDto } from "@/api/model";
 import { Button } from "@/components/ui/button";
 
-const MUSCLE_GROUP_COLORS: Record<string, string> = {
-  CHEST: "bg-rose-500",
-  BACK: "bg-sky-500",
-  LATS: "bg-sky-400",
-  QUADS: "bg-emerald-500",
-  HAMSTRINGS: "bg-emerald-400",
-  GLUTES: "bg-teal-500",
-  CALVES: "bg-teal-400",
-  FRONT_DELT: "bg-violet-500",
-  SIDE_DELT: "bg-violet-400",
-  REAR_DELT: "bg-violet-300",
-  BICEPS: "bg-amber-500",
-  TRICEPS: "bg-amber-400",
-  FOREARMS: "bg-orange-400",
-  TRAPS: "bg-indigo-400",
-  ABS: "bg-pink-400",
-};
+// TODO: Check if needed. If not, delete it.
+// const MUSCLE_GROUP_COLORS: Record<string, string> = {
+// CHEST: "bg-rose-500",
+// BACK: "bg-sky-500",
+// LATS: "bg-sky-400",
+// QUADS: "bg-emerald-500",
+// HAMSTRINGS: "bg-emerald-400",
+// GLUTES: "bg-teal-500",
+// CALVES: "bg-teal-400",
+// FRONT_DELT: "bg-violet-500",
+// SIDE_DELT: "bg-violet-400",
+// REAR_DELT: "bg-violet-300",
+// BICEPS: "bg-amber-500",
+// TRICEPS: "bg-amber-400",
+// FOREARMS: "bg-orange-400",
+// TRAPS: "bg-indigo-400",
+// ABS: "bg-pink-400",
+//
 
 function getVolumeZone(volume: number, landmark: VolumeLandmarkDto | undefined): "below" | "optimal" | "high" | "excessive" {
   if (!landmark) return "optimal";
